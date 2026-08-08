@@ -210,14 +210,51 @@ def worker_plan(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory, *
     return {"planned": n}
 
 
+def _ffmpeg_derived_clip(source: Path, dest: Path, *, max_sec: float = 45.0) -> bool:
+    """Create a short derived MP4 (VideoToolbox). Never writes over source."""
+    import subprocess
+    import shutil
+
+    ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.resolve() == source.resolve():
+        return False
+    cmd = [
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+        "-ss", "0", "-t", str(max_sec), "-i", str(source),
+        "-map", "0:v:0", "-map", "0:a:0?",
+        "-c:v", "h264_videotoolbox", "-b:v", "4M",
+        "-c:a", "aac", "-b:a", "160k",
+        "-movflags", "+faststart",
+        str(dest),
+    ]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0 or not dest.is_file():
+        # software fallback
+        cmd2 = [
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+            "-ss", "0", "-t", str(max_sec), "-i", str(source),
+            "-map", "0:v:0", "-map", "0:a:0?",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-c:a", "aac", "-b:a", "160k",
+            "-movflags", "+faststart",
+            str(dest),
+        ]
+        r2 = subprocess.run(cmd2, capture_output=True, text=True, timeout=300)
+        return r2.returncode == 0 and dest.is_file()
+    return True
+
+
 def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> dict[str, Any]:
-    """SAFE default: mark RENDERED with staged symlink + command only unless SV_AUTONOMOUS_RENDER=1."""
+    """SAFE default: derived FFmpeg clip or source ref; DaVinci only if SV_AUTONOMOUS_RENDER=1."""
     allow_real = os.environ.get(str((cfg.get("render") or {}).get("require_env_for_real_render") or "SV_AUTONOMOUS_RENDER")) == "1"
+    ffmpeg_fallback = bool((cfg.get("render") or {}).get("fallback_ffmpeg_long", True))
+    # Prefer derived clip in SAFE so QC validates a non-source artifact
+    prefer_derived = os.environ.get("SV_AUTONOMOUS_FFMPEG_FALLBACK", "1") == "1" and ffmpeg_fallback
     n = 0
     for row in db.list_by_status("EDIT_PLANNED", limit=limit):
         aid = row["asset_id"]
         db.transition(aid, "EDITING")
-        plan_path = Path(str(row.get("edit_plan_path") or ""))
         meta = {}
         try:
             meta = json.loads(row.get("meta_json") or "{}")
@@ -229,19 +266,28 @@ def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> d
             import subprocess
 
             cmd = list(mapped["command"])
-            # real render — long; only when env set
             r = subprocess.run(cmd, cwd=str(repo_root()), capture_output=True, text=True)
             if r.returncode != 0:
                 db.transition(aid, "ERROR", error=f"render_failed:{r.returncode}")
                 continue
-            # Studio writes to finished_for_youtube
             out_name = mapped.get("output_name") or aid
             cand = Path("/Volumes/SV_TRANSFER/ready_to_upload/finished_for_youtube") / f"{out_name}.mp4"
             if cand.is_file():
                 render_path = str(cand)
+            meta["render_mode"] = "davinci_folder_studio"
+        elif prefer_derived:
+            src = Path(str(row["path"]))
+            dest = repo_root() / "data" / "autonomous" / "renders" / f"{aid}_preview.mp4"
+            ok = _ffmpeg_derived_clip(src, dest, max_sec=45.0)
+            if ok:
+                render_path = str(dest)
+                meta["render_mode"] = "ffmpeg_derived_preview"
+                meta["studio_command_str"] = mapped.get("command_str")
+                meta["note"] = "Derived preview for QC/pipeline; full Studio encode requires SV_AUTONOMOUS_RENDER=1"
+            else:
+                render_path = str(row["path"])
+                meta["render_mode"] = "safe_source_reference_after_ffmpeg_fail"
         else:
-            # Dry execution evidence: use source path as render reference for QC of source readability
-            # (SAFE mode — not claiming a new encode)
             render_path = str(row["path"])
             meta["render_mode"] = "safe_source_reference"
             meta["studio_command_str"] = mapped.get("command_str")
@@ -254,7 +300,7 @@ def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> d
             },
         )
         n += 1
-    return {"rendered": n, "real_render": allow_real}
+    return {"rendered": n, "real_render": allow_real, "ffmpeg_fallback": prefer_derived}
 
 
 def worker_qc(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 5) -> dict[str, Any]:

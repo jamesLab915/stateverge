@@ -124,3 +124,9 @@ logs/tracking/file_snapshot.json
 docs/tracking/auto_tracking_events.csv
 docs/tracking/github_activity_log.csv
 docs/tracking/tool_usage_stats.csv
+
+# Autonomous derived previews (immutable sources elsewhere)
+data/autonomous/renders/
+data/autonomous/stateverge_autonomous.db
+data/autonomous/*.db-*
+data/autonomous/reports/
