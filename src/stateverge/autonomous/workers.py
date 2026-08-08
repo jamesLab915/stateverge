@@ -11,10 +11,13 @@ from typing import Any
 
 from stateverge.autonomous.config import repo_root, resolve_path
 from stateverge.autonomous.db import AutonomousDB
+from stateverge.autonomous.experiments import apply_assignment_to_decision, maybe_assign_experiment
 from stateverge.autonomous.media_probe import asset_id_for, classify_content, probe
+from stateverge.autonomous.performance import learning_report
 from stateverge.autonomous.qc import qc_media
 from stateverge.autonomous.strategy_brain import decide
 from stateverge.autonomous.strategy_memory import StrategyMemory
+from stateverge.autonomous.understanding import understand_asset
 
 _NYC = repo_root() / "scripts" / "nyc_auto"
 if str(_NYC) not in sys.path:
@@ -81,6 +84,7 @@ def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
             db.transition(aid, "ERROR", error=str(pr.get("error") or "probe_failed"))
             continue
         cc = classify_content(pr, path)
+        understanding = understand_asset(path, pr)
         db.transition(
             aid,
             "ANALYZED",
@@ -92,7 +96,13 @@ def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
                 "codec": pr.get("codec"),
                 "size_bytes": pr.get("size_bytes"),
                 "content_class": cc,
-                "meta_json": json.dumps({"hints": pr.get("hints"), "probed_at": _utc()}),
+                "meta_json": json.dumps(
+                    {
+                        "hints": pr.get("hints"),
+                        "understanding": understanding,
+                        "probed_at": _utc(),
+                    }
+                ),
             },
         )
         done += 1
@@ -117,12 +127,34 @@ def worker_score_decide(
             db.transition(aid, "VALUE_SCORED", fields={"content_class": classify_content(pr, path)})
             row = db.get(aid) or row
         decision = decide(asset=row, probe_row=pr, strategy=strategy)
+        assignment = None
+        if decision["action"] == "MAKE":
+            assignment = maybe_assign_experiment(
+                memory=memory,
+                content_class=str(decision.get("content_class") or ""),
+                strategy=strategy,
+            )
+            decision = apply_assignment_to_decision(decision, assignment)
+        # preserve prior understanding
+        prev_meta: dict[str, Any] = {}
+        try:
+            prev_meta = json.loads(row.get("meta_json") or "{}")
+        except Exception:
+            pass
         fields = {
             "content_class": decision["content_class"],
             "production_type": decision["production_type"],
             "value_score": decision["value_score"],
             "strategy_version": decision.get("strategy_version"),
-            "meta_json": json.dumps({"decision": decision, "at": _utc()}),
+            "experiment_id": decision.get("experiment_id"),
+            "meta_json": json.dumps(
+                {
+                    **prev_meta,
+                    "decision": decision,
+                    "experiment": assignment,
+                    "at": _utc(),
+                }
+            ),
         }
         if decision["action"] == "MAKE":
             db.transition(aid, "SELECTED", fields=fields)
@@ -249,27 +281,60 @@ def worker_metadata(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemor
     for row in db.list_by_status("QC_PASSED", limit=limit):
         aid = row["asset_id"]
         cc = row.get("content_class") or "manhattan_drive"
-        title_family = strategy.get("title_family") or "LOCATION_FIRST"
-        title = f"NYC {cc.replace('_', ' ').title()} Drive | Real Streets"
-        if title_family == "ATMOSPHERE_FIRST":
-            title = f"Relaxing NYC Drive — {cc.replace('_', ' ')}"
-        desc = (
-            f"Real New York City driving footage ({cc}).\n"
-            f"Strategy: {strategy.get('strategy_version')}\n"
-            f"Asset: {aid}\n\n"
-            f"#NYC #Driving #NewYork"
-        )
-        meta = {}
+        meta: dict[str, Any] = {}
         try:
             meta = json.loads(row.get("meta_json") or "{}")
         except Exception:
             pass
+        decision = meta.get("decision") or {}
+        title_family = decision.get("title_family") or strategy.get("title_family") or "LOCATION_FIRST"
+        understanding = meta.get("understanding") or {}
+        locs = [x.get("label") for x in (understanding.get("locations") or []) if (x.get("confidence") or 0) >= 0.55]
+        roads = [x.get("label") for x in (understanding.get("roads") or []) if (x.get("confidence") or 0) >= 0.55]
+        place = locs[0] if locs else (roads[0] if roads else None)
+
+        if title_family == "ATMOSPHERE_FIRST":
+            title = f"Relaxing NYC Drive — {cc.replace('_', ' ')}"
+        elif title_family == "ROUTE_FIRST" and roads:
+            title = f"{' → '.join(roads[:3])} | NYC Drive"
+        elif title_family == "TIME_FIRST":
+            tod = (understanding.get("time_of_day") or [{}])
+            tlabel = tod[0].get("label") if tod else "city"
+            title = f"NYC {str(tlabel).replace('_', ' ').title()} Drive | Real Streets"
+        elif place:
+            title = f"{place} Drive | NYC Real Streets"
+        else:
+            title = f"NYC {cc.replace('_', ' ').title()} Drive | Real Streets"
+
+        route_lines = []
+        if roads:
+            route_lines.append("Roads: " + ", ".join(roads[:8]))
+        if locs:
+            route_lines.append("Locations: " + ", ".join(locs[:8]))
+        if understanding.get("low_confidence"):
+            route_lines.append("(Location inferred with low confidence — not claimed as GPS truth.)")
+
+        chapters = [{"start": 0, "title": "Start"}]
+        dur = float(row.get("duration_sec") or 0)
+        if dur >= 600:
+            chapters.append({"start": int(dur // 3), "title": "Mid route"})
+            chapters.append({"start": int(2 * dur // 3), "title": "Continue"})
+
+        desc = (
+            f"Real New York City driving footage ({cc}).\n"
+            + ("\n".join(route_lines) + "\n" if route_lines else "")
+            + f"\nStrategy: {strategy.get('strategy_version')}\n"
+            f"Asset: {aid}\n"
+            f"Experiment: {row.get('experiment_id') or 'none'}\n\n"
+            f"#NYC #Driving #NewYork"
+        )
         meta["youtube_metadata"] = {
             "title": title[:100],
             "description": desc,
-            "tags": ["NYC", "driving", "New York", cc],
+            "tags": ["NYC", "driving", "New York", cc] + [str(x) for x in (locs + roads)[:6]],
             "title_family": title_family,
-            "thumbnail_strategy": strategy.get("thumbnail_strategy"),
+            "thumbnail_strategy": decision.get("thumbnail_strategy") or strategy.get("thumbnail_strategy"),
+            "chapters": chapters,
         }
         db.transition(aid, "METADATA_READY", fields={"meta_json": json.dumps(meta)})
         n += 1
@@ -353,7 +418,61 @@ def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) 
             n += 1
             lab = str(o.get("label") or "meh")
             labels[lab] = labels.get(lab, 0) + 1
+    # Mirror outcomes into analytics_snapshots (dedupe by video_id+window fingerprint in meta)
+    mirrored = 0
+    if oc.is_file():
+        seen_yt: set[str] = set()
+        with db.connect() as conn:
+            for r in conn.execute(
+                "SELECT DISTINCT youtube_video_id FROM analytics_snapshots WHERE window=?",
+                ("studio_csv",),
+            ).fetchall():
+                seen_yt.add(str(r[0]))
+        for line in oc.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                o = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            vid = str(o.get("video_id") or "")
+            if not vid or vid in seen_yt:
+                continue
+            # link asset if known
+            asset_id = None
+            with db.connect() as conn:
+                hit = conn.execute(
+                    "SELECT asset_id FROM assets WHERE youtube_video_id=? LIMIT 1", (vid,)
+                ).fetchone()
+                if hit:
+                    asset_id = str(hit[0])
+            db.record_analytics(
+                youtube_video_id=vid,
+                asset_id=asset_id,
+                window="studio_csv",
+                views=o.get("views_7d"),
+                ctr=o.get("ctr"),
+                retention=o.get("retention"),
+                raw=o,
+            )
+            seen_yt.add(vid)
+            mirrored += 1
+
+    report = learning_report(oc)
+    # Write human+machine learning report
+    reports = resolve_path((cfg.get("paths") or {}).get("reports") or "data/autonomous/reports", root)
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "learning_latest.json").write_text(
+        json.dumps({**report, "updated_at": _utc()}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
     ver = memory.bump_from_learning(n_outcomes=n, label_counts=labels)
+    # Observations for new evidence are written inside bump_from_learning; add cohort notes once per bump
+    if ver:
+        for text in report.get("observations") or []:
+            memory.append_observation(
+                text, evidence={"report_level": report.get("level")}, level=int(report.get("level") or 1)
+            )
     for row in db.list_by_status("ANALYTICS_PENDING", limit=50):
         try:
             db.transition(row["asset_id"], "LEARNING_PENDING")
@@ -365,4 +484,10 @@ def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) 
             db.transition(row["asset_id"], "LEARNING_COMPLETE")
         except Exception:
             continue
-    return {"ingested_csv": ingested, "outcomes": n, "strategy_version": ver or memory.load().get("strategy_version")}
+    return {
+        "ingested_csv": ingested,
+        "outcomes": n,
+        "analytics_mirrored": mirrored,
+        "learning_level": report.get("level"),
+        "strategy_version": ver or memory.load().get("strategy_version"),
+    }

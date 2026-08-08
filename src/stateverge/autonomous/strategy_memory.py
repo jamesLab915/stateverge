@@ -92,21 +92,30 @@ class StrategyMemory:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def bump_from_learning(self, *, n_outcomes: int, label_counts: dict[str, int]) -> str | None:
-        """Conservative strategy bump when enough outcomes exist."""
+        """Conservative strategy bump when enough outcomes exist (idempotent per fingerprint)."""
         cur = self.load()
         min_n = 8
+        fingerprint = f"n={n_outcomes}|g={label_counts.get('good', 0)}|b={label_counts.get('bad', 0)}|m={label_counts.get('meh', 0)}"
         if n_outcomes < min_n:
-            self.append_observation(
-                f"Cold start: only {n_outcomes} outcomes; no strategy bump",
-                evidence={"n": n_outcomes, "labels": label_counts},
-                level=1,
-            )
+            # Avoid spamming observations every cycle
+            if cur.get("last_learn_fingerprint") != fingerprint:
+                self.append_observation(
+                    f"Cold start: only {n_outcomes} outcomes; no strategy bump",
+                    evidence={"n": n_outcomes, "labels": label_counts},
+                    level=1,
+                )
+                cur2 = dict(cur)
+                cur2["last_learn_fingerprint"] = fingerprint
+                self.current_path.write_text(json.dumps(cur2, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             return None
+        if cur.get("last_learn_fingerprint") == fingerprint and not cur.get("cold_start"):
+            return None  # already applied this evidence set
         good = int(label_counts.get("good") or 0)
         bad = int(label_counts.get("bad") or 0)
         new = dict(cur)
         new["cold_start"] = False
         new["confidence"] = min(0.9, 0.35 + 0.05 * (n_outcomes / 10))
+        new["last_learn_fingerprint"] = fingerprint
         # Slightly raise bar if many bads; lower if many goods
         base = float(cur.get("min_value_score_long") or 70)
         if bad > good:

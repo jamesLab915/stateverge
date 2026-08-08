@@ -14,8 +14,12 @@ cd "$REPO"
 CMD="${1:-once}"
 
 case "$CMD" in
-  once|status|init)
+  once|status|init|health|dashboard)
     exec "$REPO/.venv/bin/python3" -m stateverge.autonomous "$CMD"
+    ;;
+  lineage)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.autonomous lineage "$@"
     ;;
   loop|start)
     exec /usr/bin/caffeinate -is "$REPO/.venv/bin/python3" -m stateverge.autonomous loop --sleep-sec "${2:-120}"
@@ -25,7 +29,7 @@ case "$CMD" in
     echo "stopped autonomous loop (if running)"
     ;;
   *)
-    echo "Usage: $0 once|status|init|loop|stop"
+    echo "Usage: $0 once|status|init|health|dashboard|lineage|loop|stop"
     exit 2
     ;;
 esac

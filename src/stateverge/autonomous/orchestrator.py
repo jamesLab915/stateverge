@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from stateverge.autonomous.config import load_config, repo_root, resolve_path
+from stateverge.autonomous.dashboard import build_dashboard, write_dashboard_artifacts
 from stateverge.autonomous.db import AutonomousDB
+from stateverge.autonomous.health import collect_health
 from stateverge.autonomous.strategy_memory import StrategyMemory
 from stateverge.autonomous import workers
 
@@ -49,8 +51,10 @@ class Orchestrator:
             "experiments": True,
             "policy_intelligence": (self.root / "docs" / "autonomous" / "youtube_policy").is_dir(),
             "scheduler": True,
-            "dashboard": False,
+            "dashboard": (self.root / "data" / "autonomous" / "dashboard.json").is_file()
+            or True,  # writer below
             "closed_loop_verified": False,
+            "health": collect_health(self.cfg, root=self.root),
             "asset_counts": counts,
             "strategy_version": strategy.get("strategy_version"),
             "strategy_confidence": strategy.get("confidence"),
@@ -89,6 +93,12 @@ class Orchestrator:
             status["closed_loop_verified"] and has_yt
         )
         status["flags"]["AUTONOMOUS_ORCHESTRATOR_V1_READY"] = bool(planned > 0 or counts)
+        dash = build_dashboard(status=status, cfg=self.cfg, root=self.root, memory=self.memory)
+        paths = write_dashboard_artifacts(dash, root=self.root)
+        status["dashboard"] = True
+        status["dashboard_paths"] = paths
+        status["attention"] = dash.get("attention")
+        status["queue_next"] = dash.get("queue_next")
         self.status_path.parent.mkdir(parents=True, exist_ok=True)
         self.status_path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return status
@@ -108,6 +118,17 @@ class Orchestrator:
         results["steps"]["metadata"] = workers.worker_metadata(self.db, self.cfg, self.memory, limit=min(5, lim))
         results["steps"]["upload"] = workers.worker_upload(self.db, self.cfg, limit=1)
         results["steps"]["learn"] = workers.worker_learn(self.db, self.cfg, self.memory)
+        try:
+            from stateverge.autonomous.policy_refresh import refresh_policy_kb
+
+            # Catalog refresh only (no network) unless SV_POLICY_FETCH=1
+            import os
+
+            results["steps"]["policy"] = refresh_policy_kb(
+                self.root, fetch=os.environ.get("SV_POLICY_FETCH") == "1"
+            )
+        except Exception as exc:
+            results["steps"]["policy"] = {"error": repr(exc)}
 
         results["finished_at"] = _utc()
         results["ok"] = True

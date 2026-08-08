@@ -1,0 +1,80 @@
+{
+  "version": "youtube_policy_kb_v1",
+  "updated_at": "2026-08-08T10:07:54.611657+00:00",
+  "note": "POLICY ≠ algorithm myths. Internet claims must stay unverified_observation.",
+  "entries": [
+    {
+      "category": "Community Guidelines",
+      "source_url": "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "Spam / deceptive practices",
+      "source_url": "https://support.google.com/youtube/answer/2801973",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "Copyright",
+      "source_url": "https://www.youtube.com/howyoutubeworks/policies/copyright/",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "Music / Content ID",
+      "source_url": "https://support.google.com/youtube/answer/2797370",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "AI / synthetic content",
+      "source_url": "https://support.google.com/youtube/answer/14328491",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "Monetization / reused content",
+      "source_url": "https://support.google.com/youtube/answer/1311392",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "YouTube Data API",
+      "source_url": "https://developers.google.com/youtube/v3/docs",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    },
+    {
+      "category": "Thumbnail / metadata practices",
+      "source_url": "https://support.google.com/youtube/answer/12340300",
+      "retrieved_at": null,
+      "document_hash": null,
+      "fetch_status": "listed_only",
+      "summary": "Official source registered; content not paraphrased into strategy.",
+      "trust": "OFFICIAL"
+    }
+  ],
+  "changes": []
+}
