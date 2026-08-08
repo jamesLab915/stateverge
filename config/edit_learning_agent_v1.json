@@ -1,0 +1,52 @@
+{
+  "version": "edit_learning_agent_v1",
+  "autonomy_mode": "full",
+  "youtube_integration": true,
+  "real_upload": true,
+  "auto_publish": true,
+  "paths": {
+    "decisions": "data/edit_agent/decisions.jsonl",
+    "outcomes": "data/edit_agent/outcomes.jsonl",
+    "clip_window_model": "data/edit_agent/models/clip_window_v1.json",
+    "proposals_dir": "data/edit_agent/proposals",
+    "labels_path": "data/driving_value/labels.json",
+    "driving_value_config": "config/driving_value_engine_v1.json",
+    "long_queue": "data/driving_value/recommended_long_queue.json",
+    "shorts_queue": "data/driving_value/recommended_shorts_queue.json",
+    "rain_queue": "data/driving_value/recommended_rain_night_queue.json",
+    "model_backup_dir": "data/edit_agent/models/backups"
+  },
+  "outcome_thresholds": {
+    "good": { "ctr_min": 0.04, "retention_min": 0.35, "views_7d_min": 80 },
+    "bad": { "ctr_max": 0.015, "retention_max": 0.18, "views_7d_max": 25 }
+  },
+  "clip_window": {
+    "default_short_sec": 15.0,
+    "heuristic_weight": 0.65,
+    "model_weight": 0.35,
+    "min_train_rows": 8,
+    "weight_clamp": [0.5, 1.6]
+  },
+  "long_clean": {
+    "enable_proposal": true,
+    "apply_clean_cuts": true,
+    "proposal_filename": "clean_proposal.json"
+  },
+  "retrain": {
+    "rollback_on_eval_drop": false,
+    "min_mean_eligible_delta": -5.0
+  },
+  "autonomous_cycle": {
+    "ingest_inbox": true,
+    "retrain": true,
+    "apply_queues": true,
+    "propose_day": true,
+    "publish_long": false,
+    "publish_shorts": false,
+    "publish_note": "Learn+queues only by default; nyc_long_daily + nyc_hook_shorts LaunchAgents publish with unlocked permissions (avoids double upload). Set true to have this agent publish too.",
+    "shorts_count": 10,
+    "long_privacy": "scheduled",
+    "shorts_privacy": "unlisted",
+    "shorts_schedule": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "strategy_version": "nyc_driving_heuristic_v1",
+  "updated_at": "2026-08-08T10:04:26.876080+00:00",
+  "confidence": 0.35,
+  "cold_start": true,
+  "exploration_rate": 0.15,
+  "prefer_production": "long",
+  "min_value_score_long": 70.0,
+  "min_duration_sec_long": 900,
+  "default_renderer": "davinci_folder_studio",
+  "default_mode_long": "driving_music",
+  "default_mode_ferry": "ferry_real",
+  "default_mode_shorts": "shorts_cinematic",
+  "audio_policy": "original_or_driving_music",
+  "opening_strategy": "strong_scene_first",
+  "title_family": "LOCATION_FIRST",
+  "thumbnail_strategy": "landmark_or_skyline",
+  "skip_if_duplicate_route": true,
+  "notes": "Cold-start defaults; overwritten by learning when sample size allows.",
+  "lessons": []
+}

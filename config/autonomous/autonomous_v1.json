@@ -1,0 +1,37 @@
+{
+  "version": "autonomous_v1",
+  "mode": "SAFE",
+  "db_path": "data/autonomous/stateverge_autonomous.db",
+  "strategy_dir": "data/strategy",
+  "inbox_dirs": [
+    "/Volumes/SV_CACHE/DJI_素材库",
+    "/Volumes/SV_BACKUP/DJI_素材库"
+  ],
+  "inbox_recursive": true,
+  "video_exts": [".mp4", ".mov", ".m4v"],
+  "min_bytes": 5242880,
+  "min_duration_sec_long": 900,
+  "skip_name_prefixes": [".", "._"],
+  "skip_suffixes": [".lrf"],
+  "max_discover_per_cycle": 40,
+  "max_jobs_per_cycle": 20,
+  "render": {
+    "default_renderer": "davinci_folder_studio",
+    "require_env_for_real_render": "SV_AUTONOMOUS_RENDER",
+    "fallback_ffmpeg_long": true
+  },
+  "upload": {
+    "privacy": "private",
+    "require_mode_for_public": ["FULL_AUTO"],
+    "channel": "nyc_long"
+  },
+  "learning": {
+    "min_outcomes_for_strategy_bump": 8,
+    "exploration_rate": 0.15
+  },
+  "paths": {
+    "system_status": "data/autonomous/system_status.json",
+    "edit_plans": "data/edit_agent/plans",
+    "reports": "data/autonomous/reports"
+  }
+}

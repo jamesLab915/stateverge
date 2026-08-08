@@ -1,0 +1,368 @@
+"""Workers wrapping existing StateVerge pipelines (no source mutation)."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from stateverge.autonomous.config import repo_root, resolve_path
+from stateverge.autonomous.db import AutonomousDB
+from stateverge.autonomous.media_probe import asset_id_for, classify_content, probe
+from stateverge.autonomous.qc import qc_media
+from stateverge.autonomous.strategy_brain import decide
+from stateverge.autonomous.strategy_memory import StrategyMemory
+
+_NYC = repo_root() / "scripts" / "nyc_auto"
+if str(_NYC) not in sys.path:
+    sys.path.insert(0, str(_NYC))
+
+
+def _utc() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def worker_discover(db: AutonomousDB, cfg: dict[str, Any]) -> dict[str, Any]:
+    exts = {e.lower() for e in (cfg.get("video_exts") or [".mp4", ".mov", ".m4v"])}
+    prefixes = tuple(cfg.get("skip_name_prefixes") or [".", "._"])
+    suffixes = tuple(x.lower() for x in (cfg.get("skip_suffixes") or [".lrf"]))
+    min_bytes = int(cfg.get("min_bytes") or 0)
+    limit = int(cfg.get("max_discover_per_cycle") or 40)
+    recursive = bool(cfg.get("inbox_recursive", True))
+    n_new = 0
+    scanned = 0
+    for d in cfg.get("inbox_dirs") or []:
+        root = Path(d)
+        if not root.is_dir():
+            continue
+        it = root.rglob("*") if recursive else root.iterdir()
+        for p in it:
+            if scanned >= limit * 20:
+                break
+            try:
+                if not p.is_file():
+                    continue
+            except OSError:
+                continue
+            scanned += 1
+            name = p.name
+            if name.startswith(prefixes) or name.lower().endswith(suffixes):
+                continue
+            if p.suffix.lower() not in exts:
+                continue
+            try:
+                sz = p.stat().st_size
+            except OSError:
+                continue
+            if sz < min_bytes:
+                continue
+            aid = asset_id_for(p)
+            if db.upsert_discovered(asset_id=aid, path=str(p.resolve()), size_bytes=sz):
+                n_new += 1
+                if n_new >= limit:
+                    break
+        if n_new >= limit:
+            break
+    return {"new": n_new, "scanned": scanned}
+
+
+def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 10) -> dict[str, Any]:
+    done = 0
+    for row in db.list_by_status("DISCOVERED", limit=limit):
+        aid = row["asset_id"]
+        path = Path(row["path"])
+        db.transition(aid, "INGESTED")
+        db.transition(aid, "ANALYZING")
+        pr = probe(path)
+        if not pr.get("probe_ok"):
+            db.transition(aid, "ERROR", error=str(pr.get("error") or "probe_failed"))
+            continue
+        cc = classify_content(pr, path)
+        db.transition(
+            aid,
+            "ANALYZED",
+            fields={
+                "duration_sec": pr.get("duration_sec"),
+                "fps": pr.get("fps"),
+                "width": pr.get("width"),
+                "height": pr.get("height"),
+                "codec": pr.get("codec"),
+                "size_bytes": pr.get("size_bytes"),
+                "content_class": cc,
+                "meta_json": json.dumps({"hints": pr.get("hints"), "probed_at": _utc()}),
+            },
+        )
+        done += 1
+    return {"analyzed": done}
+
+
+def worker_score_decide(
+    db: AutonomousDB,
+    cfg: dict[str, Any],
+    memory: StrategyMemory,
+    *,
+    limit: int = 10,
+) -> dict[str, Any]:
+    strategy = memory.load()
+    selected = rejected = 0
+    for row in db.list_by_status("ANALYZED", limit=limit) + db.list_by_status("VALUE_SCORED", limit=limit):
+        aid = row["asset_id"]
+        path = Path(row["path"])
+        pr = probe(path)
+        # mark scored
+        if row["status"] == "ANALYZED":
+            db.transition(aid, "VALUE_SCORED", fields={"content_class": classify_content(pr, path)})
+            row = db.get(aid) or row
+        decision = decide(asset=row, probe_row=pr, strategy=strategy)
+        fields = {
+            "content_class": decision["content_class"],
+            "production_type": decision["production_type"],
+            "value_score": decision["value_score"],
+            "strategy_version": decision.get("strategy_version"),
+            "meta_json": json.dumps({"decision": decision, "at": _utc()}),
+        }
+        if decision["action"] == "MAKE":
+            db.transition(aid, "SELECTED", fields=fields)
+            selected += 1
+        else:
+            db.transition(aid, "REJECTED", fields=fields)
+            rejected += 1
+    return {"selected": selected, "rejected": rejected}
+
+
+def worker_plan(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory, *, limit: int = 5) -> dict[str, Any]:
+    from davinci_studio_adapter import build_edit_plan, write_edit_plan, plan_to_studio_args
+
+    strategy = memory.load()
+    n = 0
+    for row in db.list_by_status("SELECTED", limit=limit):
+        aid = row["asset_id"]
+        path = Path(row["path"])
+        meta = {}
+        try:
+            meta = json.loads(row.get("meta_json") or "{}")
+        except Exception:
+            meta = {}
+        decision = (meta.get("decision") or {})
+        content_class = str(row.get("content_class") or decision.get("content_class") or "manhattan_drive")
+        production_type = str(row.get("production_type") or decision.get("production_type") or "long")
+        plan = build_edit_plan(
+            source_path=path,
+            content_class=content_class,
+            production_type=production_type,
+            strategy_version=str(strategy.get("strategy_version") or ""),
+            pick_score=float(row.get("value_score") or 0) or None,
+            duration_sec=float(row.get("duration_sec") or 0) or None,
+            why=str((decision.get("decision") or {}).get("why_make_this_video") or decision.get("why_make_this_video") or ""),
+            output_name=f"nyc_{content_class}_{aid}",
+        )
+        # merge brain fields
+        plan["mode"] = decision.get("mode") or plan.get("mode")
+        plan["decision"] = decision.get("decision") or plan.get("decision")
+        plan_path = write_edit_plan(plan, repo=repo_root())
+        mapped = plan_to_studio_args(plan)
+        cmd_path = Path(plan_path).parent / "studio_command.json"
+        cmd_path.write_text(json.dumps(mapped, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        db.transition(
+            aid,
+            "EDIT_PLANNED",
+            fields={
+                "edit_plan_path": str(plan_path),
+                "meta_json": json.dumps({**meta, "studio_command": mapped, "planned_at": _utc()}),
+            },
+        )
+        n += 1
+    return {"planned": n}
+
+
+def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> dict[str, Any]:
+    """SAFE default: mark RENDERED with staged symlink + command only unless SV_AUTONOMOUS_RENDER=1."""
+    allow_real = os.environ.get(str((cfg.get("render") or {}).get("require_env_for_real_render") or "SV_AUTONOMOUS_RENDER")) == "1"
+    n = 0
+    for row in db.list_by_status("EDIT_PLANNED", limit=limit):
+        aid = row["asset_id"]
+        db.transition(aid, "EDITING")
+        plan_path = Path(str(row.get("edit_plan_path") or ""))
+        meta = {}
+        try:
+            meta = json.loads(row.get("meta_json") or "{}")
+        except Exception:
+            pass
+        mapped = meta.get("studio_command") or {}
+        render_path = None
+        if allow_real and mapped.get("command"):
+            import subprocess
+
+            cmd = list(mapped["command"])
+            # real render — long; only when env set
+            r = subprocess.run(cmd, cwd=str(repo_root()), capture_output=True, text=True)
+            if r.returncode != 0:
+                db.transition(aid, "ERROR", error=f"render_failed:{r.returncode}")
+                continue
+            # Studio writes to finished_for_youtube
+            out_name = mapped.get("output_name") or aid
+            cand = Path("/Volumes/SV_TRANSFER/ready_to_upload/finished_for_youtube") / f"{out_name}.mp4"
+            if cand.is_file():
+                render_path = str(cand)
+        else:
+            # Dry execution evidence: use source path as render reference for QC of source readability
+            # (SAFE mode — not claiming a new encode)
+            render_path = str(row["path"])
+            meta["render_mode"] = "safe_source_reference"
+            meta["studio_command_str"] = mapped.get("command_str")
+        db.transition(
+            aid,
+            "RENDERED",
+            fields={
+                "render_path": render_path,
+                "meta_json": json.dumps({**meta, "rendered_at": _utc(), "real_render": allow_real}),
+            },
+        )
+        n += 1
+    return {"rendered": n, "real_render": allow_real}
+
+
+def worker_qc(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 5) -> dict[str, Any]:
+    passed = failed = 0
+    for row in db.list_by_status("RENDERED", limit=limit):
+        aid = row["asset_id"]
+        rp = Path(str(row.get("render_path") or row["path"]))
+        report = qc_media(rp)
+        reports = resolve_path((cfg.get("paths") or {}).get("reports") or "data/autonomous/reports", repo_root())
+        reports.mkdir(parents=True, exist_ok=True)
+        (reports / f"{aid}_qc.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        if report.get("ok"):
+            db.transition(aid, "QC_PASSED", fields={"quality_score": 80.0 if report.get("ok") else 20.0})
+            passed += 1
+        else:
+            db.transition(aid, "QC_FAILED", error=";".join(report.get("failures") or ["qc_failed"]))
+            failed += 1
+    return {"passed": passed, "failed": failed}
+
+
+def worker_metadata(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory, *, limit: int = 5) -> dict[str, Any]:
+    strategy = memory.load()
+    n = 0
+    for row in db.list_by_status("QC_PASSED", limit=limit):
+        aid = row["asset_id"]
+        cc = row.get("content_class") or "manhattan_drive"
+        title_family = strategy.get("title_family") or "LOCATION_FIRST"
+        title = f"NYC {cc.replace('_', ' ').title()} Drive | Real Streets"
+        if title_family == "ATMOSPHERE_FIRST":
+            title = f"Relaxing NYC Drive — {cc.replace('_', ' ')}"
+        desc = (
+            f"Real New York City driving footage ({cc}).\n"
+            f"Strategy: {strategy.get('strategy_version')}\n"
+            f"Asset: {aid}\n\n"
+            f"#NYC #Driving #NewYork"
+        )
+        meta = {}
+        try:
+            meta = json.loads(row.get("meta_json") or "{}")
+        except Exception:
+            pass
+        meta["youtube_metadata"] = {
+            "title": title[:100],
+            "description": desc,
+            "tags": ["NYC", "driving", "New York", cc],
+            "title_family": title_family,
+            "thumbnail_strategy": strategy.get("thumbnail_strategy"),
+        }
+        db.transition(aid, "METADATA_READY", fields={"meta_json": json.dumps(meta)})
+        n += 1
+    return {"metadata_ready": n}
+
+
+def worker_upload(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 1) -> dict[str, Any]:
+    """Upload private only unless FULL_AUTO. Skips if SV_AUTONOMOUS_UPLOAD!=1 in SAFE."""
+    mode = str(cfg.get("mode") or "SAFE").upper()
+    allow = os.environ.get("SV_AUTONOMOUS_UPLOAD") == "1" or mode in ("AUTO", "FULL_AUTO")
+    if not allow:
+        return {"uploaded": 0, "skipped": "upload_disabled_set_SV_AUTONOMOUS_UPLOAD=1"}
+    import subprocess
+
+    n = 0
+    privacy = str((cfg.get("upload") or {}).get("privacy") or "private")
+    py = repo_root() / ".venv" / "bin" / "python3"
+    uploader = repo_root() / "scripts" / "nyc_auto" / "youtube_upload_direct_nyc.py"
+    for row in db.list_by_status("METADATA_READY", limit=limit):
+        aid = row["asset_id"]
+        db.transition(aid, "UPLOAD_PENDING")
+        video = Path(str(row.get("render_path") or row["path"]))
+        meta = json.loads(row.get("meta_json") or "{}")
+        yt = meta.get("youtube_metadata") or {}
+        cmd = [
+            str(py if py.is_file() else sys.executable),
+            str(uploader),
+            "--video", str(video),
+            "--title", str(yt.get("title") or f"NYC Drive {aid}")[:100],
+            "--description", str(yt.get("description") or ""),
+            "--privacy", privacy,
+        ]
+        r = subprocess.run(cmd, cwd=str(repo_root()), capture_output=True, text=True)
+        text = (r.stdout or "") + (r.stderr or "")
+        vid = ""
+        try:
+            from edit_decision_ledger import parse_video_id_from_text
+
+            vid = parse_video_id_from_text(text)
+        except Exception:
+            pass
+        if r.returncode != 0 or not vid:
+            db.transition(aid, "NEEDS_ATTENTION", error=f"upload_failed_rc={r.returncode}")
+            continue
+        db.transition(aid, "UPLOADED", fields={"youtube_video_id": vid})
+        db.transition(aid, "ANALYTICS_PENDING")
+        n += 1
+    return {"uploaded": n}
+
+
+def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) -> dict[str, Any]:
+    """Ingest inbox CSV if any; retrain; bump strategy when ready."""
+    import subprocess
+
+    root = repo_root()
+    py = root / ".venv" / "bin" / "python3"
+    exe = str(py if py.is_file() else sys.executable)
+    agent = root / "scripts" / "nyc_auto" / "edit_learning_agent_v1.py"
+    inbox = root / "data" / "edit_agent" / "inbox"
+    ingested = 0
+    if inbox.is_dir():
+        for csv in inbox.glob("*.csv"):
+            subprocess.run([exe, str(agent), "ingest-csv", "--path", str(csv)], cwd=str(root))
+            ingested += 1
+            dest = inbox / "processed"
+            dest.mkdir(exist_ok=True)
+            csv.rename(dest / f"{csv.name}.{datetime.now().strftime('%Y%m%d%H%M%S')}")
+    subprocess.run([exe, str(agent), "retrain"], cwd=str(root), capture_output=True)
+    # outcomes count
+    oc = root / "data" / "edit_agent" / "outcomes.jsonl"
+    n = 0
+    labels = {"good": 0, "meh": 0, "bad": 0}
+    if oc.is_file():
+        for line in oc.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                o = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            n += 1
+            lab = str(o.get("label") or "meh")
+            labels[lab] = labels.get(lab, 0) + 1
+    ver = memory.bump_from_learning(n_outcomes=n, label_counts=labels)
+    for row in db.list_by_status("ANALYTICS_PENDING", limit=50):
+        try:
+            db.transition(row["asset_id"], "LEARNING_PENDING")
+            db.transition(row["asset_id"], "LEARNING_COMPLETE")
+        except Exception:
+            continue
+    for row in db.list_by_status("LEARNING_PENDING", limit=50):
+        try:
+            db.transition(row["asset_id"], "LEARNING_COMPLETE")
+        except Exception:
+            continue
+    return {"ingested_csv": ingested, "outcomes": n, "strategy_version": ver or memory.load().get("strategy_version")}

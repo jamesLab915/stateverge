@@ -1,6 +1,7 @@
 {
-  "version": "agent_production_assist_v1",
+  "version": "agent_full_autonomy_v1",
   "host_mode": "PRO_ONLY",
+  "autonomy_mode": "full",
   "permissions": {
     "monitor_system": true,
     "restart_server_mode": true,
@@ -25,9 +26,13 @@
     "generate_metadata": true,
     "generate_dry_run_renders": true,
     "real_upload_private": true,
-    "real_upload_public": false,
-    "real_upload_scheduled_public": false,
-    "real_upload": false,
+    "real_upload_unlisted": true,
+    "real_upload_public": true,
+    "real_upload_scheduled_public": true,
+    "real_upload": true,
+    "auto_retrain": true,
+    "auto_apply_edit_learning": true,
+    "auto_publish_without_review": true,
     "delete_raw_media": false,
     "delete_youtube_video": false,
     "format_disks": false,
@@ -39,27 +44,31 @@
   "upload_policy": {
     "allowed": true,
     "default_privacy": "private",
-    "allowed_privacy": ["private"],
-    "public_requires_manual_human_review": true,
-    "schedule_public_requires_manual_human_review": true,
-    "write_review_queue": true
+    "allowed_privacy": ["private", "unlisted", "public"],
+    "prefer_scheduled_public": true,
+    "public_requires_manual_human_review": false,
+    "schedule_public_requires_manual_human_review": false,
+    "write_review_queue": false,
+    "agent_may_schedule_public": true,
+    "agent_may_upload_unlisted": true,
+    "agent_may_upload_public": true
   },
   "idle_work_policy": {
     "enabled": true,
     "only_when_no_active_upload": true,
     "only_when_no_active_ffmpeg_render": true,
-    "only_when_cpu_below_percent": 70,
-    "only_when_disk_free_above_percent": 10,
-    "max_runtime_minutes_per_cycle": 60,
+    "only_when_cpu_below_percent": 85,
+    "only_when_disk_free_above_percent": 8,
+    "max_runtime_minutes_per_cycle": 180,
     "no_raw_delete": true,
     "no_destructive_moves": true
   },
   "required_validation": {
     "py_compile": true,
-    "dry_run": true,
+    "dry_run": false,
     "report": true,
-    "before_after_summary": true,
-    "review_queue_after_upload": true,
-    "manual_confirm_before_upload": true
+    "before_after_summary": false,
+    "review_queue_after_upload": false,
+    "manual_confirm_before_upload": false
   }
 }

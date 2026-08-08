@@ -1,0 +1,131 @@
+{
+  "version": "driving_value_engine_v1",
+  "phase": "autonomous_select",
+  "description": "Train + score NYC Uber/DJI driving footage; export ranked queues for autonomous publish pickers. Engine scores only; edit_learning_agent uploads.",
+  "youtube_integration": false,
+  "feeds_autonomous_publish": true,
+  "export_queues": true,
+  "source_pools": [
+    {
+      "name": "driving",
+      "dirs": ["/Volumes/SV_CACHE/driving"],
+      "recursive": false,
+      "primary_skus": ["long_ambient", "rain_night"]
+    },
+    {
+      "name": "dji",
+      "dirs": [
+        "/Volumes/SV_CACHE/DJI_素材库",
+        "/Volumes/SV_BACKUP/DJI_素材库"
+      ],
+      "recursive": true,
+      "primary_skus": ["long_ambient", "rain_night", "shorts_hook"]
+    }
+  ],
+  "video_exts": [".mov", ".mp4", ".m4v"],
+  "skip_name_prefixes": [".", "._"],
+  "skip_name_suffixes": [".lrf"],
+  "min_catalog_bytes": 5242880,
+  "ffprobe_timeout_sec": 90,
+  "frame_sample": {
+    "enabled": false,
+    "max_frames": 8,
+    "scale_w": 128,
+    "scale_h": 72,
+    "timeout_sec": 90,
+    "skip_if_gb_over": 25,
+    "note": "Bulk catalog stays off; enrich command forces frames on shortlist only."
+  },
+  "enrich": {
+    "top_n_per_sku": 12,
+    "max_total": 24,
+    "max_gb": 18
+  },
+  "state_dir": "data/driving_value",
+  "catalog_cache_path": "data/driving_value/catalog_cache.json",
+  "features_path": "data/driving_value/features.jsonl",
+  "scores_path": "data/driving_value/sku_scores.json",
+  "dataset_split_path": "data/driving_value/dataset_split.json",
+  "model_path": "data/driving_value/models/sku_ranker_v1.json",
+  "eval_path": "data/driving_value/eval_report.json",
+  "summary_path": "data/driving_value/summary.json",
+  "labels_path": "data/driving_value/labels.json",
+  "long_queue_path": "data/driving_value/recommended_long_queue.json",
+  "shorts_queue_path": "data/driving_value/recommended_shorts_queue.json",
+  "rain_queue_path": "data/driving_value/recommended_rain_night_queue.json",
+  "train_artifacts_dir": "/Volumes/SV_CACHE/deliverables/driving_value/train",
+  "used_sources_paths": [
+    "data/nyc_long_daily/used_sources.json"
+  ],
+
+  "skus": {
+    "long_ambient": {
+      "label": "Long ambient drive candidate",
+      "min_duration_sec": 900,
+      "max_duration_sec": 7200,
+      "prefer_max_duration_sec": 2700,
+      "prefer_max_gb": 20,
+      "prefer_max_fps": 60,
+      "require_landscape": true
+    },
+    "shorts_hook": {
+      "label": "Shorts POV hook candidate",
+      "min_duration_sec": 20,
+      "max_duration_sec": 7200,
+      "prefer_clip_sec": 35
+    },
+    "rain_night": {
+      "label": "Rain / night atmosphere candidate",
+      "min_duration_sec": 60,
+      "max_duration_sec": 7200
+    }
+  },
+
+  "scoring_weights": {
+    "long_ambient": {
+      "duration_fit": 28,
+      "resolution": 16,
+      "encode_friendly": 18,
+      "time_of_day_premium": 14,
+      "atmosphere_bonus": 12,
+      "visual_stability": 10,
+      "freshness": 8,
+      "penalty_tiny_or_huge": -20
+    },
+    "shorts_hook": {
+      "duration_usable": 18,
+      "resolution": 14,
+      "night_or_rain": 16,
+      "motion_energy": 12,
+      "freshness": 10,
+      "size_not_absurd": 10,
+      "morning_commute": 8
+    },
+    "rain_night": {
+      "name_or_hour_match": 40,
+      "duration_usable": 20,
+      "resolution": 15,
+      "low_luma": 12,
+      "freshness": 10,
+      "encode_friendly": 10
+    }
+  },
+
+  "time_of_day_buckets": {
+    "dawn": [5, 7],
+    "morning": [7, 11],
+    "midday": [11, 15],
+    "golden": [15, 18],
+    "evening": [18, 21],
+    "night": [21, 5]
+  },
+  "premium_buckets_long": ["dawn", "golden", "evening", "night"],
+  "premium_buckets_shorts": ["night", "golden", "dawn", "morning"],
+
+  "train": {
+    "val_ratio": 0.15,
+    "seed": 42,
+    "min_labeled_proxy": 30,
+    "ranker_version": "heuristic_calibrated_v1"
+  }
+}
