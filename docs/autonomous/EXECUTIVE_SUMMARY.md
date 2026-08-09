@@ -1,37 +1,38 @@
-# Executive Summary — StateVerge Autonomous OS
+# Executive Summary — Closed Loop
 
-## What works automatically now (SAFE)
+## Verified (REAL evidence)
 
-Drop / keep DJI raw under configured inbox → LaunchAgent / `./start_stateverge_autonomous.sh once` runs:
+See `data/autonomous/CLOSED_LOOP_EVIDENCE.json`.
 
-1. Discover (immutable path refs)  
-2. Analyze (ffprobe + understanding with confidence)  
-3. Strategy Brain MAKE/SKIP (+ optional experiment arm)  
-4. Edit plan → DaVinci Folder Studio **command** (modes unchanged)  
-5. SAFE render = source reference (real encode only if `SV_AUTONOMOUS_RENDER=1`)  
-6. QC → metadata (title families, chapters skeleton)  
-7. Upload skipped unless `SV_AUTONOMOUS_UPLOAD=1` / AUTO  
-8. Learn from Studio CSV outcomes → observations / strategy bump when n≥8  
+| Field | Value |
+|-------|-------|
+| Asset | `eed5057d85af7de2` |
+| YouTube | `UbBzFCsrEpI` (private) |
+| Render | `5d0908b7cd80a197` |
+| Analytics rows | 203+ |
+| Learning run | `learn_aa0873118726` |
+| Strategy | `nyc_driving_heuristic_v1` → `v2` |
+| Next decision | used `nyc_driving_heuristic_v2` |
 
-Operator view: Control Center **NYC Auto OS** (`/nyc-autonomous`) or `data/autonomous/dashboard.html`.
+Flags (evidence-gated):
 
-## Cannot auto yet (external / safety)
+- `CLOSED_LOOP_VERIFIED=true`
+- `YOUTUBE_FEEDBACK_LOOP_V1_READY=true`
+- `LEARNING_ENGINE_V1_READY=true`
+- `STATEVERGE_AUTONOMOUS_V1_READY=true`
+- **AUTONOMOUS_LEVEL=3** (analytics+learning). Level 5 requires FULL_AUTO + publish/render envs.
 
-- YouTube OAuth if token invalid  
-- Real DaVinci encode / private upload (env gates)  
-- Live Analytics API (CSV drop works)  
-- `STATEVERGE_AUTONOMOUS_V1_READY` stays **false** until upload lineage exists  
+## What runs automatically
 
-## Agent learned recently
+`./start_stateverge_autonomous.sh once|loop` with rate limits (1 render / 1 upload per cycle).  
+`SV_AUTONOMOUS_UPLOAD=1` enables private upload. Publisher OAuth failure → `NEEDS_ACCOUNT_REAUTH` (system stays ONLINE).
 
-Cold start: outcomes file present but sample size still below Level-3 strategy update threshold. Cohort normalization + experiment templates are live; no production myth rules applied.
+## Data honesty
 
-## Autonomous level
+- Production learning: **REAL_YOUTUBE_DATA** (Data API stats + channel backfill)
+- CTR / retention / watch time: **UNAVAILABLE** until Analytics API enabled on GCP
+- SAFE FFmpeg preview scores ≠ YouTube performance
 
-**SAFE closed-loop skeleton + Layer 2** (understanding / experiments / dashboard / policy catalog).
+## Human only
 
-Verified cycle evidence in `data/autonomous/system_status.json` and `docs/autonomous/progress/`.
-
-Entry: `./start_stateverge_autonomous.sh once|status|health|loop`  
-Docs: `docs/autonomous/`  
-LaunchAgent: `com.stateverge.autonomous` (15 min)
+Enable YouTube Analytics API (optional) for CTR/retention. See `HUMAN_ACTIONS_REQUIRED.md`.

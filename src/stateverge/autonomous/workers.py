@@ -13,7 +13,6 @@ from stateverge.autonomous.config import repo_root, resolve_path
 from stateverge.autonomous.db import AutonomousDB
 from stateverge.autonomous.experiments import apply_assignment_to_decision, maybe_assign_experiment
 from stateverge.autonomous.media_probe import asset_id_for, classify_content, probe
-from stateverge.autonomous.performance import learning_report
 from stateverge.autonomous.qc import qc_media
 from stateverge.autonomous.strategy_brain import decide
 from stateverge.autonomous.strategy_memory import StrategyMemory
@@ -387,55 +386,79 @@ def worker_metadata(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemor
     return {"metadata_ready": n}
 
 
+def worker_recover_stuck(db: AutonomousDB, *, limit: int = 200) -> dict[str, Any]:
+    """Crash recovery: EDITING without progress → EDIT_PLANNED."""
+    n = 0
+    for row in db.list_by_status("EDITING", limit=limit):
+        try:
+            db.transition(row["asset_id"], "EDIT_PLANNED", error="recovered_stuck_editing")
+            n += 1
+        except Exception:
+            db.force_status(row["asset_id"], "EDIT_PLANNED", error="recovered_stuck_editing_force")
+            n += 1
+    return {"recovered_editing": n}
+
+
 def worker_upload(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 1) -> dict[str, Any]:
-    """Upload private only unless FULL_AUTO. Skips if SV_AUTONOMOUS_UPLOAD!=1 in SAFE."""
+    """PRIVATE upload with idempotency. SAFE requires SV_AUTONOMOUS_UPLOAD=1."""
     mode = str(cfg.get("mode") or "SAFE").upper()
     allow = os.environ.get("SV_AUTONOMOUS_UPLOAD") == "1" or mode in ("AUTO", "FULL_AUTO")
     if not allow:
         return {"uploaded": 0, "skipped": "upload_disabled_set_SV_AUTONOMOUS_UPLOAD=1"}
-    import subprocess
+    from stateverge.autonomous.upload_closed import upload_private_once
 
-    n = 0
-    privacy = str((cfg.get("upload") or {}).get("privacy") or "private")
-    py = repo_root() / ".venv" / "bin" / "python3"
-    uploader = repo_root() / "scripts" / "nyc_auto" / "youtube_upload_direct_nyc.py"
-    for row in db.list_by_status("METADATA_READY", limit=limit):
-        aid = row["asset_id"]
-        db.transition(aid, "UPLOAD_PENDING")
-        video = Path(str(row.get("render_path") or row["path"]))
-        meta = json.loads(row.get("meta_json") or "{}")
-        yt = meta.get("youtube_metadata") or {}
-        cmd = [
-            str(py if py.is_file() else sys.executable),
-            str(uploader),
-            "--video", str(video),
-            "--title", str(yt.get("title") or f"NYC Drive {aid}")[:100],
-            "--description", str(yt.get("description") or ""),
-            "--privacy", privacy,
-        ]
-        r = subprocess.run(cmd, cwd=str(repo_root()), capture_output=True, text=True)
-        text = (r.stdout or "") + (r.stderr or "")
-        vid = ""
+    # hard rate: 1 upload per cycle regardless of limit arg
+    _ = limit
+    return upload_private_once(db, cfg)
+
+
+def worker_analytics(db: AutonomousDB, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Backfill + collect REAL_YOUTUBE_DATA for uploaded assets."""
+    from stateverge.autonomous.youtube_analytics import backfill_channel_history, collect_for_video
+    from stateverge.autonomous.youtube_auth import YoutubeAuthError, auth_health
+
+    health = auth_health()
+    if not health.get("ok"):
+        return {
+            "ok": False,
+            "publisher": health.get("publisher"),
+            "attention": health.get("attention"),
+            "error": health.get("error"),
+        }
+    out: dict[str, Any] = {"ok": True, "publisher": "ONLINE"}
+    # historical backfill once if table small
+    n_videos = len(db.list_youtube_videos(limit=5))
+    if n_videos < 20:
         try:
-            from edit_decision_ledger import parse_video_id_from_text
-
-            vid = parse_video_id_from_text(text)
-        except Exception:
-            pass
-        if r.returncode != 0 or not vid:
-            db.transition(aid, "NEEDS_ATTENTION", error=f"upload_failed_rc={r.returncode}")
+            out["backfill"] = backfill_channel_history(
+                db, max_videos=int((cfg.get("analytics") or {}).get("backfill_max") or 100)
+            )
+        except YoutubeAuthError as exc:
+            return {"ok": False, "attention": "NEEDS_ACCOUNT_REAUTH" if exc.reauth_required else exc.kind, "error": exc.message}
+        except Exception as exc:
+            out["backfill_error"] = repr(exc)
+    collected = []
+    for row in db.list_by_status("ANALYTICS_PENDING", limit=10) + db.list_by_status("UPLOADED", limit=5):
+        vid = row.get("youtube_video_id")
+        if not vid:
             continue
-        db.transition(aid, "UPLOADED", fields={"youtube_video_id": vid})
-        db.transition(aid, "ANALYTICS_PENDING")
-        n += 1
-    return {"uploaded": n}
+        try:
+            collected.append(collect_for_video(db, str(vid), asset_id=row["asset_id"]))
+        except Exception as exc:
+            collected.append({"ok": False, "error": repr(exc), "youtube_video_id": vid})
+    out["collected"] = collected
+    out["analytics_rows"] = db.analytics_count()
+    return out
 
 
 def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) -> dict[str, Any]:
-    """Ingest inbox CSV if any; retrain; bump strategy when ready."""
-    import subprocess
+    """REAL_YOUTUBE_DATA learning cycle (CSV heuristics are INTERNAL only, not strategy truth)."""
+    from stateverge.autonomous.learning_cycle import run_learning_cycle
 
     root = repo_root()
+    # Optional CSV ingest remains INTERNAL_HEURISTIC (edit agent), not production strategy driver
+    import subprocess
+
     py = root / ".venv" / "bin" / "python3"
     exe = str(py if py.is_file() else sys.executable)
     agent = root / "scripts" / "nyc_auto" / "edit_learning_agent_v1.py"
@@ -443,82 +466,26 @@ def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) 
     ingested = 0
     if inbox.is_dir():
         for csv in inbox.glob("*.csv"):
-            subprocess.run([exe, str(agent), "ingest-csv", "--path", str(csv)], cwd=str(root))
+            subprocess.run([exe, str(agent), "ingest-csv", "--path", str(csv)], cwd=str(root), capture_output=True)
             ingested += 1
             dest = inbox / "processed"
             dest.mkdir(exist_ok=True)
             csv.rename(dest / f"{csv.name}.{datetime.now().strftime('%Y%m%d%H%M%S')}")
-    subprocess.run([exe, str(agent), "retrain"], cwd=str(root), capture_output=True)
-    # outcomes count
-    oc = root / "data" / "edit_agent" / "outcomes.jsonl"
-    n = 0
-    labels = {"good": 0, "meh": 0, "bad": 0}
-    if oc.is_file():
-        for line in oc.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                o = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            n += 1
-            lab = str(o.get("label") or "meh")
-            labels[lab] = labels.get(lab, 0) + 1
-    # Mirror outcomes into analytics_snapshots (dedupe by video_id+window fingerprint in meta)
-    mirrored = 0
-    if oc.is_file():
-        seen_yt: set[str] = set()
-        with db.connect() as conn:
-            for r in conn.execute(
-                "SELECT DISTINCT youtube_video_id FROM analytics_snapshots WHERE window=?",
-                ("studio_csv",),
-            ).fetchall():
-                seen_yt.add(str(r[0]))
-        for line in oc.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                o = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            vid = str(o.get("video_id") or "")
-            if not vid or vid in seen_yt:
-                continue
-            # link asset if known
-            asset_id = None
-            with db.connect() as conn:
-                hit = conn.execute(
-                    "SELECT asset_id FROM assets WHERE youtube_video_id=? LIMIT 1", (vid,)
-                ).fetchone()
-                if hit:
-                    asset_id = str(hit[0])
-            db.record_analytics(
-                youtube_video_id=vid,
-                asset_id=asset_id,
-                window="studio_csv",
-                views=o.get("views_7d"),
-                ctr=o.get("ctr"),
-                retention=o.get("retention"),
-                raw=o,
-            )
-            seen_yt.add(vid)
-            mirrored += 1
 
-    report = learning_report(oc)
-    # Write human+machine learning report
+    from stateverge.autonomous.experiment_eval import evaluate_experiments
+
+    learn = run_learning_cycle(
+        db,
+        memory,
+        min_videos=int((cfg.get("learning") or {}).get("min_real_videos") or 8),
+    )
+    exp_eval = evaluate_experiments(db, memory)
     reports = resolve_path((cfg.get("paths") or {}).get("reports") or "data/autonomous/reports", root)
     reports.mkdir(parents=True, exist_ok=True)
     (reports / "learning_latest.json").write_text(
-        json.dumps({**report, "updated_at": _utc()}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps({**learn, "csv_ingested_internal": ingested}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
-
-    ver = memory.bump_from_learning(n_outcomes=n, label_counts=labels)
-    # Observations for new evidence are written inside bump_from_learning; add cohort notes once per bump
-    if ver:
-        for text in report.get("observations") or []:
-            memory.append_observation(
-                text, evidence={"report_level": report.get("level")}, level=int(report.get("level") or 1)
-            )
     for row in db.list_by_status("ANALYTICS_PENDING", limit=50):
         try:
             db.transition(row["asset_id"], "LEARNING_PENDING")
@@ -531,9 +498,13 @@ def worker_learn(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory) 
         except Exception:
             continue
     return {
-        "ingested_csv": ingested,
-        "outcomes": n,
-        "analytics_mirrored": mirrored,
-        "learning_level": report.get("level"),
-        "strategy_version": ver or memory.load().get("strategy_version"),
+        "data_source": learn.get("data_source"),
+        "learning_run_id": learn.get("learning_run_id"),
+        "n_videos": learn.get("n_videos"),
+        "strategy_bumped": learn.get("strategy_bumped"),
+        "old_strategy_version": learn.get("old_strategy_version"),
+        "strategy_version": learn.get("new_strategy_version"),
+        "observation": learn.get("observation"),
+        "experiments": exp_eval,
+        "csv_ingested_internal": ingested,
     }

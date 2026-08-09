@@ -1,12 +1,18 @@
 # Human Actions Required
 
-Only blocking items:
+## Blocking for richer analytics (optional — closed loop already verified via Data API)
 
-1. **YouTube OAuth** — if token invalid: run existing `scripts/nyc_auto/reauth_all_youtube.sh` or channel auth scripts.  
-2. **Enable full DaVinci encode** — `export SV_AUTONOMOUS_RENDER=1` (SAFE already makes short FFmpeg previews).  
-3. **Enable private upload** — `export SV_AUTONOMOUS_UPLOAD=1` or set mode AUTO/FULL_AUTO.  
-4. **Drop Studio CSV** into `data/edit_agent/inbox/*.csv` until Analytics API is wired.  
-5. **macOS Full Disk / Resolve permissions** — first-time OS prompts only.  
-6. **Restart Control Center backend** once to load `/api/nyc-autonomous-os/*` and open `/nyc-autonomous`.  
+1. **Enable YouTube Analytics API** on GCP project `323149467590`:  
+   https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=323149467590  
+   Then re-auth with scope `https://www.googleapis.com/auth/yt-analytics.readonly` if requested.
 
-No other decisions required for SAFE autonomous cycles.
+## Optional production gates
+
+2. **DaVinci full encode** — `export SV_AUTONOMOUS_RENDER=1`  
+3. **Scheduled/public publish** — `export SV_AUTONOMOUS_PUBLISH=1` (only after privacy/QC gates)  
+4. **Restart Control Center backend** once if `/nyc-autonomous` API 404  
+
+## Not required right now
+
+- OAuth for upload/readonly: **working** (token refresh OK)  
+- Closed-loop private upload: **done** (see `data/autonomous/CLOSED_LOOP_EVIDENCE.json`)

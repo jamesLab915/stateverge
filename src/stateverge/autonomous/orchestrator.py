@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 import uuid
 from datetime import datetime, timezone
@@ -14,12 +15,52 @@ from stateverge.autonomous.dashboard import build_dashboard, write_dashboard_art
 from stateverge.autonomous.db import AutonomousDB
 from stateverge.autonomous.health import collect_health
 from stateverge.autonomous.strategy_memory import StrategyMemory
+from stateverge.autonomous.youtube_auth import auth_health
 from stateverge.autonomous import workers
 
 
 def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
 
+
+def compute_autonomous_level(status: dict[str, Any]) -> int:
+    """Evidence-based level 0–5 (never claim 5 from closed-loop alone)."""
+    flags = status.get("flags") or {}
+    counts = status.get("asset_counts") or {}
+    mode = str(status.get("mode") or "SAFE").upper()
+    level = 0
+    if status.get("analysis"):
+        level = 0
+    if (
+        counts.get("EDIT_PLANNED", 0)
+        + counts.get("METADATA_READY", 0)
+        + counts.get("QC_PASSED", 0)
+        + counts.get("RENDERED", 0)
+        > 0
+    ):
+        level = 1
+    # Level 2: verified private upload lineage exists
+    if flags.get("CLOSED_LOOP_VERIFIED") or any(
+        counts.get(k, 0) > 0 for k in ("UPLOADED", "PUBLISHED", "LEARNING_COMPLETE", "ANALYTICS_PENDING")
+    ):
+        # confirm youtube id somewhere
+        level = 2
+    if flags.get("YOUTUBE_FEEDBACK_LOOP_V1_READY") and flags.get("LEARNING_ENGINE_V1_READY"):
+        level = 3
+    if level >= 3 and os.environ.get("SV_AUTONOMOUS_PUBLISH") == "1":
+        level = 4
+    # Level 5 only with FULL_AUTO mode + publish+upload+render env + closed loop
+    if (
+        level >= 4
+        and mode == "FULL_AUTO"
+        and os.environ.get("SV_AUTONOMOUS_UPLOAD") == "1"
+        and os.environ.get("SV_AUTONOMOUS_RENDER") == "1"
+        and os.environ.get("SV_AUTONOMOUS_PUBLISH") == "1"
+        and flags.get("STATEVERGE_AUTONOMOUS_V1_READY")
+        and flags.get("CLOSED_LOOP_VERIFIED")
+    ):
+        level = 5
+    return level
 
 class Orchestrator:
     def __init__(self, cfg: dict[str, Any] | None = None):
@@ -33,7 +74,16 @@ class Orchestrator:
         counts = self.db.counts_by_status()
         studio_ready = (self.root / "scripts" / "davinci_studio" / "run_davinci_folder_job.py").is_file()
         strategy = self.memory.load()
-        status = {
+        yt_auth = auth_health()
+        evidence_path = self.root / "data" / "autonomous" / "CLOSED_LOOP_EVIDENCE.json"
+        evidence = None
+        if evidence_path.is_file():
+            try:
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                evidence = None
+        learn = self.db.latest_learning_run()
+        status: dict[str, Any] = {
             "version": "autonomous_v1",
             "updated_at": _utc(),
             "mode": self.cfg.get("mode"),
@@ -46,89 +96,110 @@ class Orchestrator:
             "qc": True,
             "metadata": True,
             "youtube_upload": (self.root / "scripts" / "nyc_auto" / "youtube_upload_direct_nyc.py").is_file(),
-            "analytics": (self.root / "scripts" / "nyc_auto" / "edit_outcome_ingest.py").is_file(),
-            "learning": (self.root / "scripts" / "nyc_auto" / "edit_learning_agent_v1.py").is_file(),
+            "analytics": True,
+            "learning": True,
             "experiments": True,
             "policy_intelligence": (self.root / "docs" / "autonomous" / "youtube_policy").is_dir(),
             "scheduler": True,
-            "dashboard": (self.root / "data" / "autonomous" / "dashboard.json").is_file()
-            or True,  # writer below
-            "closed_loop_verified": False,
-            "health": collect_health(self.cfg, root=self.root),
+            "dashboard": True,
+            "closed_loop_verified": bool(evidence and evidence.get("CLOSED_LOOP_VERIFIED")),
             "asset_counts": counts,
             "strategy_version": strategy.get("strategy_version"),
             "strategy_confidence": strategy.get("confidence"),
+            "strategy_data_source": strategy.get("data_source") or "INTERNAL_HEURISTIC",
+            "youtube_auth": yt_auth,
+            "analytics_rows": self.db.analytics_count(),
+            "latest_learning_run_id": (learn or {}).get("learning_run_id"),
+            "health": collect_health(self.cfg, root=self.root),
             "flags": {
                 "DAVINCI_FOLDER_STUDIO_V1_READY": studio_ready,
                 "AUTONOMOUS_ORCHESTRATOR_V1_READY": True,
                 "YOUTUBE_FEEDBACK_LOOP_V1_READY": False,
                 "LEARNING_ENGINE_V1_READY": False,
                 "STATEVERGE_AUTONOMOUS_V1_READY": False,
+                "CLOSED_LOOP_VERIFIED": bool(evidence and evidence.get("CLOSED_LOOP_VERIFIED")),
             },
             **(extra or {}),
         }
-        # Evidence-based readiness
-        if counts.get("EDIT_PLANNED", 0) > 0 and studio_ready:
-            status["flags"]["AUTONOMOUS_ORCHESTRATOR_V1_READY"] = True
-        oc = self.root / "data" / "edit_agent" / "outcomes.jsonl"
-        if oc.is_file() and oc.stat().st_size > 10:
-            status["flags"]["LEARNING_ENGINE_V1_READY"] = True
-        if status["flags"]["LEARNING_ENGINE_V1_READY"] and counts.get("UPLOADED", 0) + counts.get("PUBLISHED", 0) > 0:
-            status["flags"]["YOUTUBE_FEEDBACK_LOOP_V1_READY"] = True
-        # Closed loop: planned assets + outcomes file + at least one studio_command artifact
-        planned = int(counts.get("EDIT_PLANNED", 0) + counts.get("METADATA_READY", 0) + counts.get("QC_PASSED", 0))
-        has_cmd = any(
-            (self.root / "data" / "edit_agent" / "plans").glob("*/studio_command.json")
-        ) if (self.root / "data" / "edit_agent" / "plans").is_dir() else False
-        status["closed_loop_verified"] = bool(
-            planned > 0
-            and has_cmd
-            and status["flags"]["LEARNING_ENGINE_V1_READY"]
-            and status["davinci_renderer"]
-            and status["edit_plan"]
+        # Evidence gates
+        has_upload = any(counts.get(k, 0) > 0 for k in ("UPLOADED", "PUBLISHED", "ANALYTICS_PENDING", "LEARNING_COMPLETE"))
+        has_yt_id = False
+        with self.db.connect() as conn:
+            hit = conn.execute(
+                "SELECT youtube_video_id FROM assets WHERE youtube_video_id IS NOT NULL AND youtube_video_id!='' LIMIT 1"
+            ).fetchone()
+            has_yt_id = bool(hit)
+        real_learn = bool(learn and str(learn.get("data_source") or "") == "REAL_YOUTUBE_DATA" and learn.get("ok"))
+        status["flags"]["LEARNING_ENGINE_V1_READY"] = real_learn and self.db.analytics_count() >= 8
+        status["flags"]["YOUTUBE_FEEDBACK_LOOP_V1_READY"] = bool(
+            has_yt_id
+            and self.db.analytics_count() >= 1
+            and real_learn
+            and status["flags"]["CLOSED_LOOP_VERIFIED"]
         )
-        # FULL ready requires verified loop + upload lineage evidence (youtube id present)
-        has_yt = any(counts.get(k, 0) > 0 for k in ("UPLOADED", "PUBLISHED", "SCHEDULED"))
         status["flags"]["STATEVERGE_AUTONOMOUS_V1_READY"] = bool(
-            status["closed_loop_verified"] and has_yt
+            status["flags"]["YOUTUBE_FEEDBACK_LOOP_V1_READY"]
+            and status["flags"]["CLOSED_LOOP_VERIFIED"]
+            and evidence
+            and evidence.get("next_asset_decision_strategy")
+            and evidence.get("new_strategy")
+            and evidence.get("next_asset_decision_strategy") == evidence.get("new_strategy")
         )
-        status["flags"]["AUTONOMOUS_ORCHESTRATOR_V1_READY"] = bool(planned > 0 or counts)
+        status["AUTONOMOUS_LEVEL"] = compute_autonomous_level(status)
+        # system stays ONLINE even if publisher degraded
+        sys_health = status["health"].get("system") or "ONLINE"
+        if yt_auth.get("publisher") == "NEEDS_ACCOUNT_REAUTH":
+            status["publisher_status"] = "NEEDS_ACCOUNT_REAUTH"
+            attn = list(status.get("attention") or [])
+            if "NEEDS_ACCOUNT_REAUTH" not in attn:
+                attn.append("NEEDS_ACCOUNT_REAUTH")
+            status["attention"] = attn
+        else:
+            status["publisher_status"] = yt_auth.get("publisher") or "UNKNOWN"
+        status["system"] = sys_health
+
         dash = build_dashboard(status=status, cfg=self.cfg, root=self.root, memory=self.memory)
         paths = write_dashboard_artifacts(dash, root=self.root)
-        status["dashboard"] = True
         status["dashboard_paths"] = paths
-        status["attention"] = dash.get("attention")
+        status["attention"] = list(dict.fromkeys((status.get("attention") or []) + (dash.get("attention") or [])))
         status["queue_next"] = dash.get("queue_next")
         self.status_path.parent.mkdir(parents=True, exist_ok=True)
         self.status_path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return status
 
+    def _limits(self) -> dict[str, int]:
+        lim = self.cfg.get("limits") or {}
+        return {
+            "discover": int(lim.get("max_discover_per_cycle") or self.cfg.get("max_discover_per_cycle") or 10),
+            "analyze": int(lim.get("max_analyze_per_cycle") or 5),
+            "decide": int(lim.get("max_decide_per_cycle") or 5),
+            "plan": int(lim.get("max_plan_per_cycle") or 3),
+            "render": int(lim.get("max_render_per_cycle") or 1),
+            "qc": int(lim.get("max_qc_per_cycle") or 3),
+            "metadata": int(lim.get("max_metadata_per_cycle") or 3),
+            "upload": 1,
+        }
+
     def cycle(self) -> dict[str, Any]:
         run_id = uuid.uuid4().hex[:12]
         started = _utc()
         results: dict[str, Any] = {"run_id": run_id, "started_at": started, "steps": {}}
-        lim = int(self.cfg.get("max_jobs_per_cycle") or 20)
+        L = self._limits()
 
-        results["steps"]["discover"] = workers.worker_discover(self.db, self.cfg)
-        results["steps"]["analyze"] = workers.worker_ingest_analyze(self.db, self.cfg, limit=min(10, lim))
-        results["steps"]["decide"] = workers.worker_score_decide(self.db, self.cfg, self.memory, limit=min(10, lim))
-        results["steps"]["plan"] = workers.worker_plan(self.db, self.cfg, self.memory, limit=min(5, lim))
-        results["steps"]["render"] = workers.worker_render(self.db, self.cfg, limit=min(2, lim))
-        results["steps"]["qc"] = workers.worker_qc(self.db, self.cfg, limit=min(5, lim))
-        results["steps"]["metadata"] = workers.worker_metadata(self.db, self.cfg, self.memory, limit=min(5, lim))
-        results["steps"]["upload"] = workers.worker_upload(self.db, self.cfg, limit=1)
-        results["steps"]["learn"] = workers.worker_learn(self.db, self.cfg, self.memory)
-        try:
-            from stateverge.autonomous.policy_refresh import refresh_policy_kb
-
-            # Catalog refresh only (no network) unless SV_POLICY_FETCH=1
-            import os
-
-            results["steps"]["policy"] = refresh_policy_kb(
-                self.root, fetch=os.environ.get("SV_POLICY_FETCH") == "1"
-            )
-        except Exception as exc:
-            results["steps"]["policy"] = {"error": repr(exc)}
+        results["steps"]["recover"] = workers.worker_recover_stuck(self.db, limit=200)
+        # temporarily override discover limit via cfg copy
+        cfg = dict(self.cfg)
+        cfg["max_discover_per_cycle"] = L["discover"]
+        results["steps"]["discover"] = workers.worker_discover(self.db, cfg)
+        results["steps"]["analyze"] = workers.worker_ingest_analyze(self.db, cfg, limit=L["analyze"])
+        results["steps"]["decide"] = workers.worker_score_decide(self.db, cfg, self.memory, limit=L["decide"])
+        results["steps"]["plan"] = workers.worker_plan(self.db, cfg, self.memory, limit=L["plan"])
+        results["steps"]["render"] = workers.worker_render(self.db, cfg, limit=L["render"])
+        results["steps"]["qc"] = workers.worker_qc(self.db, cfg, limit=L["qc"])
+        results["steps"]["metadata"] = workers.worker_metadata(self.db, cfg, self.memory, limit=L["metadata"])
+        results["steps"]["upload"] = workers.worker_upload(self.db, cfg, limit=1)
+        results["steps"]["analytics"] = workers.worker_analytics(self.db, cfg)
+        results["steps"]["learn"] = workers.worker_learn(self.db, cfg, self.memory)
 
         results["finished_at"] = _utc()
         results["ok"] = True
@@ -137,8 +208,9 @@ class Orchestrator:
             "flags": status.get("flags"),
             "asset_counts": status.get("asset_counts"),
             "strategy_version": status.get("strategy_version"),
+            "AUTONOMOUS_LEVEL": status.get("AUTONOMOUS_LEVEL"),
+            "publisher_status": status.get("publisher_status"),
         }
-        # progress log
         prog = self.root / "docs" / "autonomous" / "progress" / f"{datetime.now().strftime('%Y%m%d')}.jsonl"
         prog.parent.mkdir(parents=True, exist_ok=True)
         with prog.open("a", encoding="utf-8") as fh:
@@ -149,7 +221,19 @@ class Orchestrator:
         while True:
             try:
                 out = self.cycle()
-                print(json.dumps({"heartbeat": _utc(), "run_id": out.get("run_id"), "counts": out.get("system_status", {}).get("asset_counts")}, ensure_ascii=False), flush=True)
+                print(
+                    json.dumps(
+                        {
+                            "heartbeat": _utc(),
+                            "run_id": out.get("run_id"),
+                            "counts": out.get("system_status", {}).get("asset_counts"),
+                            "level": out.get("system_status", {}).get("AUTONOMOUS_LEVEL"),
+                            "publisher": out.get("system_status", {}).get("publisher_status"),
+                        },
+                        ensure_ascii=False,
+                    ),
+                    flush=True,
+                )
             except Exception as exc:
                 self.db.event("orchestrator_error", repr(exc))
                 print(json.dumps({"error": repr(exc), "ts": _utc()}), flush=True)

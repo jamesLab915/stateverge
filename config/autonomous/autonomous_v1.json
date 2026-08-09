@@ -13,8 +13,20 @@
   "min_duration_sec_long": 900,
   "skip_name_prefixes": [".", "._"],
   "skip_suffixes": [".lrf"],
-  "max_discover_per_cycle": 40,
+  "max_discover_per_cycle": 10,
   "max_jobs_per_cycle": 20,
+  "limits": {
+    "max_discover_per_cycle": 10,
+    "max_analyze_per_cycle": 5,
+    "max_decide_per_cycle": 5,
+    "max_plan_per_cycle": 3,
+    "max_render_per_cycle": 1,
+    "max_qc_per_cycle": 3,
+    "max_metadata_per_cycle": 3,
+    "max_upload_per_cycle": 1,
+    "max_uploads_per_day": 3,
+    "max_ffmpeg_previews_per_day": 5
+  },
   "render": {
     "default_renderer": "davinci_folder_studio",
     "require_env_for_real_render": "SV_AUTONOMOUS_RENDER",
@@ -25,9 +37,15 @@
     "require_mode_for_public": ["FULL_AUTO"],
     "channel": "nyc_long"
   },
+  "analytics": {
+    "backfill_max": 100,
+    "windows": ["1h_partial", "24h_partial", "72h", "7d", "28d", "lifetime"]
+  },
   "learning": {
     "min_outcomes_for_strategy_bump": 8,
-    "exploration_rate": 0.15
+    "min_real_videos": 8,
+    "exploration_rate": 0.15,
+    "production_data_source": "REAL_YOUTUBE_DATA"
   },
   "paths": {
     "system_status": "data/autonomous/system_status.json",
