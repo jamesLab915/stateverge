@@ -71,6 +71,62 @@ def worker_discover(db: AutonomousDB, cfg: dict[str, Any]) -> dict[str, Any]:
     return {"new": n_new, "scanned": scanned}
 
 
+def worker_geo_understand(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 5) -> dict[str, Any]:
+    """Non-blocking geo layer. Failures → geo_status UNKNOWN; pipeline continues."""
+    try:
+        from stateverge.geo.pipeline import process_asset
+    except Exception as exc:
+        return {"geo": 0, "error": repr(exc), "degraded": True}
+
+    n_ok = n_fail = n_skip = 0
+    # Prefer freshly discovered / analyzed without geo yet
+    rows = db.list_by_status("DISCOVERED", limit=limit) + db.list_by_status("ANALYZED", limit=limit)
+    seen: set[str] = set()
+    for row in rows:
+        aid = row["asset_id"]
+        if aid in seen:
+            continue
+        seen.add(aid)
+        path = Path(row["path"])
+        try:
+            out = process_asset(path, force=False, dry_run=False, enable_ocr=False, sample=False)
+            # metadata/path-only in autonomous cycle (fast); full OCR via geo-backfill
+            if out.get("skipped"):
+                n_skip += 1
+            elif out.get("ok"):
+                n_ok += 1
+                # merge geo summary into autonomous meta without changing status
+                try:
+                    meta = json.loads(row.get("meta_json") or "{}")
+                except Exception:
+                    meta = {}
+                meta["geo"] = {
+                    "geo_status": out.get("geo_status"),
+                    "summary": out.get("summary"),
+                    "confidence": out.get("confidence"),
+                    "sidecar": out.get("sidecar"),
+                    "at": _utc(),
+                }
+                # update meta only if still same status
+                cur = db.get(aid)
+                if cur and cur.get("status") == row.get("status"):
+                    db.transition(aid, cur["status"], fields={"meta_json": json.dumps(meta)})
+            else:
+                n_fail += 1
+                try:
+                    meta = json.loads(row.get("meta_json") or "{}")
+                except Exception:
+                    meta = {}
+                meta["geo"] = {"geo_status": "UNKNOWN", "error": out.get("error"), "at": _utc()}
+                cur = db.get(aid)
+                if cur:
+                    db.transition(aid, cur["status"], fields={"meta_json": json.dumps(meta)})
+        except Exception as exc:
+            n_fail += 1
+            db.event("geo_understand_error", repr(exc), asset_id=aid)
+    return {"geo_ok": n_ok, "geo_fail": n_fail, "geo_skip": n_skip}
+
+
 def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 10) -> dict[str, Any]:
     done = 0
     for row in db.list_by_status("DISCOVERED", limit=limit):
@@ -84,6 +140,22 @@ def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
             continue
         cc = classify_content(pr, path)
         understanding = understand_asset(path, pr)
+        # attach existing geo sidecar if present (non-blocking)
+        geo_summary = None
+        try:
+            from stateverge.geo.db import GeoDB
+            from stateverge.autonomous.config import repo_root as _rr
+
+            gdb = GeoDB(_rr() / "data" / "geo" / "db" / "geo_index.sqlite")
+            grow = gdb.get_asset(aid)
+            if grow:
+                geo_summary = {
+                    "geo_status": grow.get("geo_status"),
+                    "confidence": grow.get("confidence"),
+                    "sidecar_path": grow.get("sidecar_path"),
+                }
+        except Exception:
+            geo_summary = None
         db.transition(
             aid,
             "ANALYZED",
@@ -99,6 +171,7 @@ def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
                     {
                         "hints": pr.get("hints"),
                         "understanding": understanding,
+                        "geo": geo_summary,
                         "probed_at": _utc(),
                     }
                 ),

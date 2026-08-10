@@ -191,6 +191,11 @@ class Orchestrator:
         cfg = dict(self.cfg)
         cfg["max_discover_per_cycle"] = L["discover"]
         results["steps"]["discover"] = workers.worker_discover(self.db, cfg)
+        # geo_understand is best-effort; never blocks analyze
+        try:
+            results["steps"]["geo_understand"] = workers.worker_geo_understand(self.db, cfg, limit=min(3, L["analyze"]))
+        except Exception as exc:
+            results["steps"]["geo_understand"] = {"degraded": True, "error": repr(exc)}
         results["steps"]["analyze"] = workers.worker_ingest_analyze(self.db, cfg, limit=L["analyze"])
         results["steps"]["decide"] = workers.worker_score_decide(self.db, cfg, self.memory, limit=L["decide"])
         results["steps"]["plan"] = workers.worker_plan(self.db, cfg, self.memory, limit=L["plan"])

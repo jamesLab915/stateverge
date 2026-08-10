@@ -42,6 +42,35 @@ def build_dashboard(
             except json.JSONDecodeError:
                 pass
 
+    geo_block: dict[str, Any] = {"available": False}
+    try:
+        from stateverge.geo.scan import health as geo_health
+
+        gh = geo_health()
+        by = (gh.get("counts") or {}).get("by_geo_status") or {}
+        geo_block = {
+            "available": True,
+            "total": (gh.get("counts") or {}).get("total"),
+            "confirmed": by.get("CONFIRMED", 0),
+            "likely": by.get("LIKELY", 0),
+            "uncertain": by.get("UNCERTAIN", 0),
+            "unknown": by.get("UNKNOWN", 0),
+            "failed": by.get("FAILED", 0),
+            "regions": gh.get("regions"),
+        }
+        try:
+            from stateverge.geo.db import GeoDB
+
+            gdb = GeoDB(root / "data" / "geo" / "db" / "geo_index.sqlite")
+            geo_block["top_highways"] = gdb.top_tags("highway", limit=8)
+            geo_block["top_bridges"] = gdb.top_tags("bridge", limit=8)
+            geo_block["top_tunnels"] = gdb.top_tags("tunnel", limit=8)
+            geo_block["boroughs"] = gdb.top_tags("borough", limit=8)
+        except Exception:
+            pass
+    except Exception as exc:
+        geo_block = {"available": False, "error": repr(exc)}
+
     dash = {
         "version": "autonomous_dashboard_v1",
         "updated_at": _utc(),
@@ -58,6 +87,7 @@ def build_dashboard(
             "uploaded": counts.get("UPLOADED", 0) + counts.get("PUBLISHED", 0),
             "rejected": counts.get("REJECTED", 0),
         },
+        "geo": geo_block,
         "queue_next": _infer_next(counts),
         "performance": {
             "outcomes": report.get("n_outcomes"),
@@ -131,6 +161,7 @@ code{{background:#f4f4f5;padding:.1rem .3rem;border-radius:4px}}
 <div class="grid">
 {''.join(f'<div class="card"><div style="color:#71717a;font-size:.75rem">{k}</div><div style="font-size:1.4rem;font-weight:600">{v}</div></div>' for k,v in today.items())}
 </div>
+<div class="card"><h3>Geo Intelligence</h3><pre>{json.dumps(dash.get("geo") or {{}}, indent=2)}</pre></div>
 <div class="card"><h3>Flags</h3><pre>{json.dumps(flags, indent=2)}</pre></div>
 <div class="card"><h3>Attention</h3><ul>{''.join(f'<li>{a}</li>' for a in attn) or '<li>none</li>'}</ul></div>
 <div class="card"><h3>Agent learned</h3><ul>{''.join(f'<li>{a}</li>' for a in learned[-6:]) or '<li>cold start</li>'}</ul></div>
