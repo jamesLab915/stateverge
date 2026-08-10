@@ -130,3 +130,24 @@ data/autonomous/renders/
 data/autonomous/stateverge_autonomous.db
 data/autonomous/*.db-*
 data/autonomous/reports/
+
+# Geo understand derived data (never commit maps/frames/DBs)
+data/geo/maps/osm/**
+!data/geo/maps/osm/.gitkeep
+data/geo/maps/processed/**
+data/geo/maps/cache/**
+data/geo/db/*.sqlite
+data/geo/db/*.sqlite-*
+data/geo/frames/
+data/geo/detections/
+data/geo/tracks/
+data/geo/routes/
+data/geo/sidecars/**
+!data/geo/sidecars/.gitkeep
+data/geo/reports/
+data/geo/logs/**
+!data/geo/logs/.gitkeep
+data/geo/quarantine/
+data/geo/assets/
+*.osm.pbf
+*.osm.pbf.md5

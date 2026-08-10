@@ -1,0 +1,43 @@
+{
+  "version": "geo_v1",
+  "pipeline_version": "geo_understand_v1",
+  "geo_root": "data/geo",
+  "db_path": "data/geo/db/geo_index.sqlite",
+  "regions": {
+    "new-york": {
+      "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+      "states": ["New York"]
+    },
+    "new-jersey": {
+      "url": "https://download.geofabrik.de/north-america/us/new-jersey-latest.osm.pbf",
+      "states": ["New Jersey"]
+    },
+    "connecticut": {
+      "url": "https://download.geofabrik.de/north-america/us/connecticut-latest.osm.pbf",
+      "states": ["Connecticut"]
+    },
+    "pennsylvania": {
+      "url": "https://download.geofabrik.de/north-america/us/pennsylvania-latest.osm.pbf",
+      "states": ["Pennsylvania"]
+    }
+  },
+  "default_regions": ["new-york", "new-jersey"],
+  "sampler": {
+    "interval_sec": 20,
+    "max_width": 1280,
+    "burst_fps": 1.0,
+    "max_frames_per_asset": 40,
+    "keep_frames_hours": 72
+  },
+  "workers": {
+    "video": 1,
+    "metadata": 2,
+    "ocr": 1
+  },
+  "pause_when_ffmpeg_render": true,
+  "confidence": {
+    "confirmed_min": 0.85,
+    "likely_min": 0.65,
+    "uncertain_min": 0.45
+  }
+}
