@@ -21,6 +21,30 @@ case "$CMD" in
     shift
     exec "$REPO/.venv/bin/python3" -m stateverge.autonomous lineage "$@"
     ;;
+  geo-status|geo-health)
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo health
+    ;;
+  geo-scan)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo scan "$@"
+    ;;
+  geo-backfill)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo backfill "$@"
+    ;;
+  geo-asset)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo asset "$@"
+    ;;
+  geo-search)
+    shift
+    # allow: geo-search "Williamsburg Bridge"
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo search "$@"
+    ;;
+  geo-map)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.geo map "$@"
+    ;;
   loop|start)
     exec /usr/bin/caffeinate -is "$REPO/.venv/bin/python3" -m stateverge.autonomous loop --sleep-sec "${2:-120}"
     ;;
@@ -29,7 +53,7 @@ case "$CMD" in
     echo "stopped autonomous loop (if running)"
     ;;
   *)
-    echo "Usage: $0 once|status|init|health|dashboard|lineage|loop|stop"
+    echo "Usage: $0 once|status|init|health|dashboard|lineage|loop|stop|geo-status|geo-health|geo-scan|geo-backfill|geo-asset|geo-search|geo-map"
     exit 2
     ;;
 esac
