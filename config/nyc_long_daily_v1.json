@@ -1,0 +1,175 @@
+{
+  "version": "nyc_long_daily_v1",
+  "cadence": "daily_one",
+  "source_dir": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
+  "source_dirs": [
+    "/Volumes/Stateverge/DJI_素材库",
+    "/Volumes/SV_BACKUP/DJI_素材库",
+    "/Volumes/SV_CACHE/DJI_素材库",
+    "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
+    "/Volumes/Stateverge/MASTER_IMPORT/FROM_4TB_SSD_1/DJI_素材库",
+    "/Volumes/SV_TRANSFER/01_ASSET_LIBRARY/DJI_素材库"
+  ],
+  "source_recursive": true,
+  "default_audio_mode": "original",
+  "cleaned_fallback_to_original": true,
+  "min_video_sec": 900,
+  "max_video_sec": 7200,
+  "min_video_bytes": 52428800,
+  "prefer_max_fps": 60,
+  "prefer_max_duration_sec": 2700,
+  "prefer_max_source_gb": 20,
+  "single_source_only": true,
+  "source_state_path": "data/nyc_long_daily/used_sources.json",
+  "source_fail_state_path": "data/nyc_long_daily/failed_sources.json",
+  "source_fail_skip_after": 1,
+  "use_driving_value_ranker": true,
+  "driving_value_queue_path": "data/driving_value/recommended_long_queue.json",
+  "driving_value_fallback_legacy": true,
+  "long_clean": {
+    "enable_proposal": true,
+    "apply_clean_cuts": true,
+    "proposal_filename": "clean_proposal.json"
+  },
+  "autonomy_mode": "full",
+  "auto_upload": false,
+
+  "music_root": "/Volumes/SV_CACHE/04_AUDIO/music",
+  "music_root_fallbacks": ["/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music"],
+  "music_min_track_sec": 60,
+  "music_state_path": "data/nyc_long_daily/used_music.json",
+  "category_rotation": "round_robin",
+  "category_state_path": "data/nyc_long_daily/category_cursor.json",
+  "single_type_pools": [
+    { "name": "piano_meditative",   "dir": "stateverge_suno/02_ambient_deep_focus/03_piano_meditative" },
+    { "name": "ambient_atmospheric","dir": "stateverge_suno/02_ambient_deep_focus/01_ambient_atmospheric" },
+    { "name": "cinematic_orchestral","dir": "stateverge_suno/02_ambient_deep_focus/02_cinematic_orchestral" },
+    { "name": "nature_soundscape",  "dir": "stateverge_suno/02_ambient_deep_focus/06_nature_soundscape" },
+    { "name": "sleep_overnight",    "dir": "stateverge_suno/02_ambient_deep_focus/01_sleep_overnight" },
+    { "name": "lo_fi_chill",        "dir": "stateverge_suno/02_ambient_deep_focus/04_lo_fi_chill" },
+    { "name": "world_ambient",      "dir": "stateverge_suno/02_ambient_deep_focus/08_world_ambient" }
+  ],
+
+  "strip_original_audio": false,
+  "demucs_model": "htdemucs",
+  "demucs_device": "cpu",
+  "demucs_shifts": 0,
+  "demucs_timeout_sec": 14400,
+  "cleaned_mode": "no_vocals",
+  "cleaned_mode_note": "no_vocals=two-stem remove speech (default, preserves city/road). other=4-stem ambience-only (aggressive, often damages driving audio). gentle=4-stem blend keeping most ambience while softening music beds.",
+  "cleaned_stem": "no_vocals",
+  "cleaned_loudnorm_I": -18,
+  "cleaned_highpass_hz": 35,
+  "cleaned_allow_no_vocals_fallback": true,
+  "audio_extract_timeout_sec": 3600,
+  "music_loudnorm_I": -16,
+  "music_crossfade_sec": 2.0,
+  "music_fade_in_sec": 2.0,
+  "music_fade_out_sec": 4.0,
+
+  "privacy": "scheduled",
+  "publish_hour_local": 19,
+  "publish_minute_local": 0,
+  "timezone": "America/New_York",
+
+  "reencode_video": true,
+  "encoder": "vt",
+  "video_codec": "h264",
+  "video_bitrate": "25M",
+  "fps": 30,
+  "audio_bitrate": "256k",
+  "mux_timeout_sec": 14400,
+  "encode_hwaccel": true,
+
+  "output_dir": "/Volumes/SV_CACHE/long_daily_build",
+  "deliverables_dir": "/Volumes/SV_CACHE/deliverables/nyc_long_daily",
+  "token_path": "data/youtube/token.json",
+  "python_bin": ".venv/bin/python3",
+
+  "category_label_zh": {
+    "piano_meditative": "\u51a5\u60f3\u94a2\u7434",
+    "ambient_atmospheric": "\u73af\u5883\u6c1b\u56f4",
+    "cinematic_orchestral": "\u7535\u5f71\u7ba1\u5f26",
+    "nature_soundscape": "\u81ea\u7136\u97f3\u666f",
+    "sleep_overnight": "\u52a9\u7720\u591c\u66f2",
+    "lo_fi_chill": "Lo-Fi \u8f7b\u677e",
+    "world_ambient": "\u4e16\u754c\u73af\u5883"
+  },
+  "category_label_en": {
+    "piano_meditative": "Meditative Piano",
+    "ambient_atmospheric": "Ambient Atmospheres",
+    "cinematic_orchestral": "Cinematic Orchestral",
+    "nature_soundscape": "Nature Soundscape",
+    "sleep_overnight": "Sleep / Overnight",
+    "lo_fi_chill": "Lo-Fi Chill",
+    "world_ambient": "World Ambient"
+  },
+  "title_music_hook": {
+    "piano_meditative": "Piano",
+    "ambient_atmospheric": "Ambient Soundscape",
+    "cinematic_orchestral": "Cinematic Score",
+    "nature_soundscape": "Nature Sounds",
+    "sleep_overnight": "Sleep Music",
+    "lo_fi_chill": "Lo-Fi Beats",
+    "world_ambient": "World Ambient"
+  },
+  "title_templates_with_place": [
+    "Relaxing {place} {tod} Drive for Sleep & Study ({dur})",
+    "POV: {place} {tod} Drive Through NYC | Soft {music} ({dur})",
+    "Calm {tod} Ride Through {place} | No Talking ({dur})",
+    "{place} Night Drive | Soft {music} NYC Ambience ({dur})",
+    "Real NYC: {place} {tod} Drive — Soft {music} ({dur})"
+  ],
+  "title_templates_generic": [
+    "Relaxing {tod} Drive Through NYC for Sleep ({dur})",
+    "POV: {tod} Drive Across New York City | Soft {music} ({dur})",
+    "Calm NYC {tod} Streets | Focus & Study Ambience ({dur})",
+    "New York City {tod} Drive | Soft Background Music ({dur})",
+    "No Talking NYC {tod} Drive | Soft {music} ({dur})"
+  ],
+  "title_templates_rain": [
+    "Rainy Night Drive Through NYC for Sleep ({dur})",
+    "POV: Driving NYC in the Rain | Soft {music} ({dur})",
+    "Relaxing Rainy NYC {tod} Drive | Wet Streets ({dur})"
+  ],
+  "title_templates_cleaned": [
+    "Relaxing {tod} Drive Through NYC | Real City Sounds ({dur})",
+    "POV: New York City {tod} Drive — No Talking ({dur})",
+    "Calm NYC {tod} Streets | Real Ambience for Sleep ({dur})",
+    "Real Sound NYC {tod} Drive | City Noise Only ({dur})",
+    "New York {tod} Drive POV | Relaxing Cabin Ambience ({dur})",
+    "Peaceful {tod} Ride Across NYC | No Music No Talking ({dur})"
+  ],
+  "title_templates_cleaned_with_place": [
+    "Relaxing {place} {tod} Drive | Real NYC Sounds ({dur})",
+    "POV: Driving {place} at {tod} — No Talking ({dur})",
+    "{place} {tod} Drive Through NYC | Real City Ambience ({dur})",
+    "Calm Ride Through {place} | NYC Real Sound ({dur})"
+  ],
+  "title_templates_cleaned_rain": [
+    "Rainy Night Drive Through NYC | Real Rain Sounds ({dur})",
+    "POV: NYC in the Rain — Real Sound, No Talking ({dur})",
+    "Relaxing Rainy NYC Drive for Sleep ({dur})",
+    "Wet Streets NYC {tod} Drive | Real City Rain ({dur})"
+  ],
+  "title_templates_original": [
+    "NYC {tod} Drive | Real Sound 原声 ({dur})",
+    "POV: {tod} Drive Through New York City | Real Sound ({dur})",
+    "Relaxing {tod} NYC Drive | Street & Cabin Ambience ({dur})",
+    "Real New York {tod} Drive | Just the City ({dur})"
+  ],
+  "title_templates_original_with_place": [
+    "NYC {tod} Drive · {place} | Real Sound 原声 ({dur})",
+    "POV: {place} {tod} Drive | Real NYC Sound ({dur})",
+    "Relaxing {place} {tod} Drive Through NYC ({dur})"
+  ],
+  "title_templates_mix": [
+    "POV: {tod} NYC Drive — Real Sound + Soft {music} ({dur})",
+    "Relaxing NYC {tod} Drive | City Noise + Soft {music} ({dur})",
+    "Calm {tod} Drive Through NYC | Soft {music} Under Rain ({dur})"
+  ],
+  "tags": [
+    "NYC", "New York", "relaxing", "NYC ambient", "city drive",
+    "real sound", "4K", "driving", "StateVerge", "\u7ebd\u7ea6", "\u653e\u677e", "\u539f\u58f0"
+  ]
+}

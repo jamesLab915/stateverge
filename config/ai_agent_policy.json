@@ -19,6 +19,7 @@
     "ops_report_summary",
     "upgrade_proposal",
     "title_ab_test",
+    "driving_video_title",
     "asset_classification_summary"
   ],
   "blocked_tasks": [
