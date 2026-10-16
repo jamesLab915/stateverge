@@ -411,7 +411,19 @@ def _load_credentials(token_path: Path, client_secrets: Path):
         raise FileNotFoundError(f"Missing client secrets: {client_secrets}")
     if not token_path.is_file():
         raise FileNotFoundError(f"Missing token. Run youtube_auth_init.py first: {token_path}")
-    creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+    # Load whatever scope the token file actually has on disk rather than the
+    # hardcoded default. Passing a narrower scope here silently downgrades any
+    # broader grant (e.g. from --scopes full) on the next refresh, since the
+    # scope list passed to Credentials(...) governs future refreshes, not just
+    # the initial load — this caused a real incident where a manually
+    # full-scope-reauthorized token got its effective scope clobbered back to
+    # upload+readonly on first refresh, producing confusing 403s that looked
+    # like the reauth had failed when it had actually succeeded.
+    try:
+        saved_scopes = json.loads(token_path.read_text(encoding="utf-8")).get("scopes")
+    except (OSError, json.JSONDecodeError):
+        saved_scopes = None
+    creds = Credentials.from_authorized_user_file(str(token_path), saved_scopes or SCOPES)
     try:
         if creds.expired and creds.refresh_token:
             creds.refresh(Request())

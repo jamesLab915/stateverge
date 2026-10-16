@@ -20,7 +20,7 @@ if str(_NYC_AUTO) not in sys.path:
     sys.path.insert(0, str(_NYC_AUTO))
 
 from stateverge_paths import CODE_ROOT  # noqa: E402
-from youtube_scopes import SCOPES  # noqa: E402
+from youtube_scopes import FULL_SCOPES, SCOPES  # noqa: E402
 
 DEFAULT_SECRETS = CODE_ROOT / ".secrets" / "youtube" / "client_secrets.json"
 DEFAULT_TOKEN = CODE_ROOT / "data" / "youtube" / "token.json"
@@ -90,10 +90,18 @@ def main() -> int:
         default=DEFAULT_TOKEN,
         help="Where to save authorized user token (Shorts: data/youtube/token_shorts.json)",
     )
+    parser.add_argument(
+        "--scopes",
+        choices=("default", "full"),
+        default="default",
+        help="'full' adds the bare youtube scope (channels.update, videos.update status/etc.) "
+        "on top of upload+readonly, for bulk privacy/branding edits.",
+    )
     args = parser.parse_args()
 
     secrets = args.client_secrets.expanduser().resolve()
     token_out = args.token.expanduser().resolve()
+    scopes = {"full": FULL_SCOPES}.get(args.scopes, SCOPES)
 
     if not secrets.is_file():
         print(
@@ -111,7 +119,7 @@ def main() -> int:
             credentials_valid=False,
             channel_title="",
             channel_id="",
-            scopes=list(SCOPES),
+            scopes=list(scopes),
             status="client_secrets_missing",
             error="client_secrets_not_found",
         )
@@ -128,7 +136,7 @@ def main() -> int:
         return 1
 
     token_out.parent.mkdir(parents=True, exist_ok=True)
-    flow = InstalledAppFlow.from_client_secrets_file(str(secrets), SCOPES)
+    flow = InstalledAppFlow.from_client_secrets_file(str(secrets), scopes)
     creds = flow.run_local_server(port=0, prompt="consent")
     token_out.write_text(creds.to_json(), encoding="utf-8")
     print(f"OK: token saved to {token_out}")
@@ -144,7 +152,7 @@ def main() -> int:
         from google.oauth2.credentials import Credentials
         from googleapiclient.discovery import build
 
-        loaded = Credentials.from_authorized_user_file(str(token_out), SCOPES)
+        loaded = Credentials.from_authorized_user_file(str(token_out), scopes)
         if loaded.expired and loaded.refresh_token:
             loaded.refresh(Request())
         creds_valid = bool(loaded.valid)
@@ -179,7 +187,7 @@ def main() -> int:
         credentials_valid=creds_valid,
         channel_title=ch_title,
         channel_id=ch_id,
-        scopes=list(SCOPES),
+        scopes=list(scopes),
         status=status,
         error=err_msg,
     )
