@@ -301,6 +301,15 @@ def resolve_package_snippet(
     meta_path = package_dir / "youtube_metadata.json"
     yt_meta = _load_youtube_metadata_json(package_dir)
 
+    def _meta_has_core(m: dict[str, Any]) -> bool:
+        if str(m.get("title") or "").strip() or str(m.get("description") or "").strip():
+            return True
+        sn = m.get("snippet")
+        if isinstance(sn, dict):
+            if str(sn.get("title") or "").strip() or str(sn.get("description") or "").strip():
+                return True
+        return False
+
     def tags_from_meta(m: dict[str, Any]) -> list[str]:
         t = m.get("tags")
         if not isinstance(t, list):
@@ -316,7 +325,7 @@ def resolve_package_snippet(
         return out
 
     missing_core = (not meta_path.is_file()) or (
-        not (str(yt_meta.get("title") or "").strip()) and not (str(yt_meta.get("description") or "").strip())
+        not _meta_has_core(yt_meta) and not yt_meta.get("metadata_generated")
     )
     if missing_core:
         try:
@@ -563,12 +572,40 @@ def upload_from_package_directory(
     dedupe_status: str = "",
     dedupe_key: str = "",
     automation_job_id: str = "",
+    publish_at: str = "",
 ) -> UploadResult:
     package_dir = package_dir.expanduser().resolve()
     project_id = package_dir.name
     agent_warnings: list[str] = []
+    publish_at = (publish_at or "").strip()
+    # Scheduled publish requires a private video that YouTube flips public at publishAt.
+    if publish_at:
+        privacy = "private"
+        allow_public = False
+        force_private = False
     orig_privacy = (privacy or "private").strip().lower()
-    if agent_upload or force_private:
+    # Full autonomy: agent may keep unlisted/public/scheduled; legacy mode still forces private.
+    force_agent_private = bool(force_private)
+    try:
+        from agent_autonomy import is_full_autonomy, should_force_private_for_agent, agent_may_privacy
+
+        if agent_upload and is_full_autonomy():
+            force_agent_private = should_force_private_for_agent(
+                privacy=orig_privacy, publish_at=publish_at
+            )
+            if orig_privacy == "public" and agent_may_privacy("public") and not publish_at:
+                allow_public = True
+            if orig_privacy == "unlisted" and agent_may_privacy("unlisted"):
+                allow_public = False  # unlisted does not need allow_public
+                privacy = "unlisted"
+                force_agent_private = False
+        elif agent_upload:
+            force_agent_private = True
+    except Exception:
+        if agent_upload:
+            force_agent_private = True
+
+    if force_agent_private and (agent_upload or force_private):
         if orig_privacy not in ("private", "unlisted", "public"):
             privacy = "private"
         elif orig_privacy != "private":
@@ -577,6 +614,9 @@ def upload_from_package_directory(
         else:
             privacy = "private"
         allow_public = False
+    elif agent_upload and not force_agent_private:
+        privacy = orig_privacy if orig_privacy in ("private", "unlisted", "public") else "private"
+        agent_warnings.append("full_autonomy_privacy_honored")
     tok = (token_path or DEFAULT_TOKEN).expanduser().resolve()
     sec = (client_secrets or DEFAULT_SECRETS).expanduser().resolve()
     token_path_used = token_path_used or str(tok)
@@ -664,6 +704,17 @@ def upload_from_package_directory(
             )
 
     source_hint = read_project_source_path(project_id)
+    ymeta_boot = _load_youtube_metadata_json(package_dir)
+    if str(ymeta_boot.get("video_type") or "").strip().lower() == "short":
+        channel_type = "short"
+    elif channel_type == "long":
+        try:
+            from shorts_upload_helpers import infer_video_type
+
+            if infer_video_type(video_path) == "short":
+                channel_type = "short"
+        except Exception:
+            pass
     ct_norm = str(channel_type or "").strip().lower()
     is_short_upload = ct_norm in ("short", "shorts", "short_form", "nyc_short")
     if is_short_upload:
@@ -727,8 +778,14 @@ def upload_from_package_directory(
         suffix = " #Shorts"
         if len(tit) + len(suffix) <= TITLE_MAX:
             tit = f"{tit}{suffix}"
-    if is_short_upload and "#shorts" not in desc.lower():
-        desc = f"{desc.rstrip()}\n\n#Shorts".strip()
+    if is_short_upload:
+        if "#shorts" not in desc.lower():
+            desc = f"{desc.rstrip()}\n\n#Shorts".strip()
+        # YouTube Shorts shelf: #Shorts on the first line helps classification on the same channel.
+        if not desc.lstrip().lower().startswith("#shorts"):
+            desc = f"#Shorts\n\n{desc.lstrip()}"
+        if not any(str(t).strip().lower() == "shorts" for t in tags):
+            tags = ["Shorts", *tags]
     if len(tit) > TITLE_MAX:
         _youtube_log([f"[{project_id}] WARN title_truncated {len(tit)}->{TITLE_MAX}"])
         tit = tit[:TITLE_MAX]
@@ -739,7 +796,8 @@ def upload_from_package_directory(
     detail = (
         f"[{ts}] package={package_dir}\n"
         f"  video={video_path}\n"
-        f"  privacy={priv} dry_run={dry_run}\n"
+        f"  privacy={priv} dry_run={dry_run}"
+        + (f" publishAt={publish_at}" if publish_at else "") + "\n"
         f"  title={tit}\n"
         f"  tags({len(tags)}) thumbnail={thumb}\n"
     )
@@ -798,6 +856,10 @@ def upload_from_package_directory(
                 "selfDeclaredMadeForKids": bool(made_for_kids),
             },
         }
+        if publish_at:
+            body["status"]["privacyStatus"] = "private"
+            body["status"]["publishAt"] = publish_at
+            _youtube_log([f"[{project_id}] scheduled publishAt={publish_at}"])
         resp = _execute_video_insert_with_retries(youtube, body, video_path, notify_subscribers)
         vid = str(resp.get("id") or "")
 
@@ -1098,13 +1160,44 @@ def main() -> int:
 
     agent_upload = bool(args.agent_upload)
     review_queue = bool(args.review_queue)
-    force_private = bool(args.force_private) or agent_upload
-    if agent_upload and args.allow_public:
-        print("ERROR: --agent-upload cannot be combined with --allow-public", file=sys.stderr)
-        return 3
-    if agent_upload and args.privacy != "private":
-        print("WARNING: --agent-upload forces privacy=private", file=sys.stderr)
-        args.privacy = "private"
+    force_private = bool(args.force_private)
+    try:
+        from agent_autonomy import is_full_autonomy, write_review_queue_default, agent_may_privacy
+
+        if is_full_autonomy():
+            if args.review_queue is True and not write_review_queue_default():
+                # BooleanOptionalAction: respect explicit --no-review-queue; default off in autonomy
+                pass
+            if not write_review_queue_default() and "--review-queue" not in sys.argv:
+                review_queue = False
+            if agent_upload and args.privacy == "public" and agent_may_privacy("public"):
+                # allowed under full autonomy
+                pass
+            elif agent_upload and args.allow_public and not agent_may_privacy("public"):
+                print("ERROR: --agent-upload cannot be combined with --allow-public", file=sys.stderr)
+                return 3
+            if agent_upload and not force_private:
+                force_private = False
+            else:
+                force_private = bool(args.force_private) or (
+                    agent_upload and args.privacy == "private" and not (args.publish_at or "").strip()
+                )
+        else:
+            force_private = bool(args.force_private) or agent_upload
+            if agent_upload and args.allow_public:
+                print("ERROR: --agent-upload cannot be combined with --allow-public", file=sys.stderr)
+                return 3
+            if agent_upload and args.privacy != "private":
+                print("WARNING: --agent-upload forces privacy=private", file=sys.stderr)
+                args.privacy = "private"
+    except Exception:
+        force_private = bool(args.force_private) or agent_upload
+        if agent_upload and args.allow_public:
+            print("ERROR: --agent-upload cannot be combined with --allow-public", file=sys.stderr)
+            return 3
+        if agent_upload and args.privacy != "private":
+            print("WARNING: --agent-upload forces privacy=private", file=sys.stderr)
+            args.privacy = "private"
 
     token_path, path_warnings = resolve_long_form_upload_token(args.token)
     client_secrets = resolve_client_secrets(args.client_secrets)

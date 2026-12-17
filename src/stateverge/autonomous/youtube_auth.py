@@ -66,7 +66,16 @@ def get_youtube_credentials(*, write_refreshed: bool = True):
         raise YoutubeAuthError("credential_missing", f"missing token: {token_path}", reauth_required=True)
     if not secrets.is_file():
         raise YoutubeAuthError("credential_missing", f"missing client_secrets: {secrets}", reauth_required=True)
-    creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+    # Read the scopes the token was actually granted. Passing a fixed SCOPES
+    # list here overrides them on the credentials object, and the refresh below
+    # then writes that downgrade back to disk - silently stripping any wider
+    # grant (youtube, yt-analytics.readonly) the token was authorized with.
+    try:
+        import json as _json
+        stored = _json.loads(token_path.read_text(encoding="utf-8")).get("scopes")
+    except Exception:
+        stored = None
+    creds = Credentials.from_authorized_user_file(str(token_path), stored or SCOPES)
     if not creds.valid:
         if creds.expired and creds.refresh_token:
             try:

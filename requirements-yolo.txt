@@ -1,0 +1,3 @@
+# YOLOv8 police detection (optional; for detect_police_clips.py --detect yolo)
+ultralytics>=8.0.0
+opencv-python>=4.8.0

@@ -41,7 +41,7 @@ from suno_workspace import (
 )
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-PROFILE_DIR  = Path.home() / "StateVerge" / "data" / "suno_browser_profile"
+PROFILE_DIR  = Path(os.environ.get("SUNO_PROFILE_DIR") or (Path.home() / "StateVerge" / "data" / "suno_browser_profile"))
 INBOX_DIR    = Path("/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno")
 LIBRARY_ROOT = Path("/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno")
 PROMPTS_FILE = Path(__file__).parent / "suno_prompts.json"
@@ -1621,6 +1621,14 @@ def main():
         help="Target mode: download only, no submit/wait",
     )
     parser.add_argument(
+        "--allow-download",
+        action="store_true",
+        help=(
+            "Allow downloading songs from Suno. Without it the run is generate-only (implies --submit-only): "
+            "downloads are limited, so the owner downloads only after confirming the song quality."
+        ),
+    )
+    parser.add_argument(
         "--bulk-submit",
         action="store_true",
         help="Submit all target entries first, then one shared wait (implies --submit-only)",
@@ -1650,6 +1658,13 @@ def main():
     if args.submit_only and args.download_only:
         log("❌  --submit-only 与 --download-only 不能同时使用")
         sys.exit(1)
+    if not args.allow_download:
+        if args.download_only:
+            log("❌  下载需要显式 --allow-download（下载次数有限，须主人确认歌曲质量后才下载）")
+            sys.exit(1)
+        if not args.submit_only:
+            log("ℹ️  仅生成模式：不下载歌曲（需要下载请在主人确认质量后加 --allow-download）")
+        args.submit_only = True
     if args.bulk_submit:
         args.submit_only = True
     if args.no_generation_wait:

@@ -354,6 +354,106 @@ def expand_short_url(short_url: str, page) -> str:
     return page.url
 
 
+def _relpath(p: Path) -> str:
+    """Best-effort path relative to the repo root, else absolute string.
+
+    Output may live on an external volume (e.g. --out /Volumes/...), in which
+    case relative_to(REPO_ROOT) would raise; fall back to the absolute path.
+    """
+    try:
+        return str(p.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(p)
+
+
+# Fast, native in-page extractor. Replaces the slow Python-side scan of giant
+# inline scripts (which could spin the CPU for minutes). Walks the live reactive
+# __INITIAL_STATE__ for title/desc/tags/images and any video masterUrl, with an
+# HTML-regex fallback for masterUrls that only live in inline script text.
+_EXTRACT_JS = r"""
+() => {
+  const res = { title:"", desc:"", author:"", tags:[], images:[], videos:[], walled:false };
+  const seen = new WeakSet();
+  function visit(o, d) {
+    if (d > 16 || o == null || typeof o !== 'object') return;
+    if (seen.has(o)) return; seen.add(o);
+    if (Array.isArray(o)) { for (const x of o) visit(x, d + 1); return; }
+    if (typeof o.masterUrl === 'string' && o.masterUrl)
+      res.videos.push({ u: o.masterUrl, br: o.avgBitrate || 0 });
+    if ((Array.isArray(o.imageList) || o.video) && (o.title !== undefined || o.desc !== undefined)) {
+      if (!res.title && typeof o.title === 'string') res.title = o.title;
+      if (!res.desc && typeof o.desc === 'string') res.desc = o.desc;
+      if (o.user && !res.author && typeof o.user.nickname === 'string') res.author = o.user.nickname;
+      if (Array.isArray(o.tagList)) for (const t of o.tagList) {
+        if (t && t.name && res.tags.indexOf(t.name) < 0) res.tags.push(t.name);
+      }
+      if (Array.isArray(o.imageList)) for (const im of o.imageList) {
+        const u = im.urlDefault || im.urlSizeLarge || im.urlPre || im.url;
+        if (u && res.images.indexOf(u) < 0) res.images.push(u);
+      }
+    }
+    for (const k in o) { try { visit(o[k], d + 1); } catch (e) {} }
+  }
+  try { visit(window.__INITIAL_STATE__, 0); } catch (e) {}
+  if (res.videos.length === 0) {
+    try {
+      const html = document.documentElement.innerHTML;
+      const re = /"masterUrl"\s*:\s*"([^"]+)"/g; let m;
+      while ((m = re.exec(html))) {
+        let u = m[1].replace(/\\u002[fF]/g, '/').replace(/\\\//g, '/');
+        res.videos.push({ u: u, br: 0 });
+      }
+    } catch (e) {}
+  }
+  if (res.videos.length === 0 && res.images.length === 0) {
+    const body = (document.body && document.body.innerText) || '';
+    res.walled = /登录后推荐|扫码登录|手机号登录|登录后查看/.test(body);
+  }
+  return res;
+}
+"""
+
+
+def extract_note_inpage(page) -> dict:
+    """Run the native extractor and normalize its result.
+
+    Returns {images, videos, text_data, walled}. `videos` is de-duplicated and
+    sorted highest-bitrate first; only the single best variant is downloaded by
+    the caller to avoid grabbing the same clip multiple times.
+    """
+    try:
+        raw = page.evaluate(_EXTRACT_JS) or {}
+    except Exception as e:  # noqa: BLE001
+        log(f"  WARN in-page extract failed: {e}")
+        raw = {}
+    images = list(dict.fromkeys(raw.get("images") or []))
+
+    seen: set[str] = set()
+    variants: list[dict] = []
+    for v in raw.get("videos") or []:
+        u = v.get("u") if isinstance(v, dict) else None
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        variants.append({"u": u, "br": (v.get("br") or 0) if isinstance(v, dict) else 0})
+    variants.sort(key=lambda v: v["br"], reverse=True)
+    videos = [variants[0]["u"]] if variants else []
+
+    tags = [t for t in (raw.get("tags") or []) if isinstance(t, str)]
+    text_data = {
+        "title": (raw.get("title") or "").strip(),
+        "desc": (raw.get("desc") or "").strip(),
+        "tags": tags,
+        "author": (raw.get("author") or "").strip(),
+    }
+    return {
+        "images": [u for u in images if isinstance(u, str) and u.startswith("http")],
+        "videos": videos,
+        "text_data": text_data,
+        "walled": bool(raw.get("walled")),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Per-note grab
 # ---------------------------------------------------------------------------
@@ -389,67 +489,56 @@ def grab_note(url: str, context, out_root: Path) -> dict:
                 "(captcha, login wall, or new layout); continuing anyway")
         page.wait_for_timeout(1000)
 
-        bundle = page.evaluate(_GET_STATE_JS)
-        note = find_note_data(bundle)
+        # Fast login-wall / rate-limit guard: if the note never hydrated and the
+        # page is showing the login prompt, bail out immediately instead of
+        # letting find_note_data churn for minutes over the login bundle.
+        try:
+            walled = page.evaluate(
+                r"""() => {
+                  const st = window.__INITIAL_STATE__;
+                  const n = st && st.note;
+                  let m = n && n.noteDetailMap;
+                  m = m && (m._rawValue || m._value || m);
+                  const keys = m ? Object.keys(m).filter(k => k && k !== 'undefined') : [];
+                  if (keys.length) return false;  // note hydrated, proceed
+                  const body = (document.body && document.body.innerText) || '';
+                  return /登录后推荐|扫码登录|手机号登录|登录后查看/.test(body);
+                }"""
+            )
+        except Exception:  # noqa: BLE001
+            walled = False
+        if walled:
+            return {
+                "src_url": src_url,
+                "ok": False,
+                "error": "login wall / rate-limited (session needs re-login; "
+                         "slow down request rate). Run: xhs_grab.py --login",
+                "note_id": extract_note_id_from_url(page.url)
+                or extract_note_id_from_url(url) or "unknown",
+            }
 
         note_id = (
-            (note or {}).get("noteId")
-            or extract_note_id_from_url(page.url)
+            extract_note_id_from_url(page.url)
             or extract_note_id_from_url(url)
             or "unknown"
         )
 
-        if not note:
-            # Dump everything we saw to disk so we can iterate without re-grabbing.
-            debug_dir = out_root / note_id / "_debug"
-            try:
-                debug_dir.mkdir(parents=True, exist_ok=True)
-                (debug_dir / "page_url.txt").write_text(page.url, encoding="utf-8")
-                try:
-                    html = page.content()
-                    (debug_dir / "page.html").write_text(html, encoding="utf-8")
-                except Exception:  # noqa: BLE001
-                    pass
-                try:
-                    page.screenshot(path=str(debug_dir / "page.png"), full_page=True)
-                except Exception:  # noqa: BLE001
-                    pass
-                try:
-                    safe_bundle = bundle if isinstance(bundle, dict) else {"raw": str(bundle)}
-                    src_keys = list((safe_bundle.get("sources") or {}).keys())
-                    (debug_dir / "state_keys.json").write_text(
-                        json.dumps({
-                            "window_keys": safe_bundle.get("window_keys", []),
-                            "source_keys": src_keys,
-                        }, ensure_ascii=False, indent=2),
-                        encoding="utf-8",
-                    )
-                    (debug_dir / "state_bundle.json").write_text(
-                        json.dumps(safe_bundle, ensure_ascii=False, indent=2)[:5_000_000],
-                        encoding="utf-8",
-                    )
-                except Exception as e:  # noqa: BLE001
-                    log(f"  WARN debug dump partial: {e}")
-                log(f"  debug bundle written -> {debug_dir.relative_to(REPO_ROOT)}/")
-            except Exception as e:  # noqa: BLE001
-                log(f"  WARN could not write debug bundle: {e}")
-            return {
-                "src_url": src_url,
-                "ok": False,
-                "error": "no note state found (login wall, captcha, or layout changed) — "
-                         f"see {debug_dir.relative_to(REPO_ROOT)}/",
-                "note_id": note_id,
-            }
+        extracted = extract_note_inpage(page)
+        images = extracted["images"]
+        videos = extracted["videos"]
+        text_data = extracted["text_data"]
+        title = text_data.get("title", "")
 
-        images, videos, title = collect_media_urls(note)
-        text_data = collect_text_data(note)
-        if title and not text_data.get("title"):
-            text_data["title"] = title
         if not images and not videos:
+            if extracted["walled"]:
+                err = ("login wall / rate-limited (session needs re-login; "
+                       "slow down request rate). Run: xhs_grab.py --login")
+            else:
+                err = "no media URLs found (captcha or layout changed)"
             return {
                 "src_url": src_url,
                 "ok": False,
-                "error": "no media URLs in note state",
+                "error": err,
                 "note_id": note_id,
                 "title": title,
             }
@@ -467,14 +556,14 @@ def grab_note(url: str, context, out_root: Path) -> dict:
             ext = guess_ext(u, ".jpg")
             dest = target_dir / f"img_{i:03d}{ext}"
             _download(u, dest, context)
-            downloaded.append(str(dest.relative_to(REPO_ROOT)))
+            downloaded.append(_relpath(dest))
             log(f"  + img {i:03d} {dest.stat().st_size / 1024:.1f} KiB  {dest.name}")
 
         for i, u in enumerate(videos, start=1):
             ext = guess_ext(u, ".mp4")
             dest = target_dir / f"video_{i:02d}{ext}"
             _download(u, dest, context)
-            downloaded.append(str(dest.relative_to(REPO_ROOT)))
+            downloaded.append(_relpath(dest))
             log(f"  + video {i:02d} {dest.stat().st_size / (1024 * 1024):.2f} MiB  "
                 f"{dest.name}")
 
@@ -504,7 +593,7 @@ def grab_note(url: str, context, out_root: Path) -> dict:
             "title": text_data.get("title") or title,
             "images": len(images),
             "videos": len(videos),
-            "out_dir": str(target_dir.relative_to(REPO_ROOT)),
+            "out_dir": _relpath(target_dir),
             "target_dir": str(target_dir),
         }
     finally:
@@ -514,13 +603,51 @@ def grab_note(url: str, context, out_root: Path) -> dict:
             pass
 
 
+_DL_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+
+
 def _download(url: str, dest: Path, context) -> None:
-    """Cookies-aware download via Playwright's APIRequest context."""
-    response = context.request.get(url, timeout=60000)
-    if response.status >= 400:
-        raise RuntimeError(f"HTTP {response.status} fetching {url}")
+    """Cookies-aware, streaming download.
+
+    XHS videos can be several hundred MB. Playwright's APIResponse.body()
+    buffers the whole payload as a base64 string over the protocol and blows
+    up past V8's ~512 MB string limit ("Cannot create a string longer than
+    0x1fffffe8 characters"). So we stream to disk with `requests`, reusing the
+    logged-in cookies, and only fall back to Playwright for small assets.
+    """
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(response.body())
+    try:
+        import requests  # noqa: PLC0415
+
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        headers = {
+            "User-Agent": _DL_UA,
+            "Referer": "https://www.xiaohongshu.com/",
+            "Accept": "*/*",
+            "Accept-Encoding": "identity",
+        }
+        with requests.get(url, headers=headers, cookies=cookies, stream=True,
+                           timeout=180, allow_redirects=True) as r:
+            if r.status_code >= 400:
+                raise RuntimeError(f"HTTP {r.status_code} fetching {url}")
+            with open(dest, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    if chunk:
+                        f.write(chunk)
+        return
+    except Exception as stream_err:  # noqa: BLE001
+        # Fall back to Playwright for small files / odd CDNs.
+        try:
+            response = context.request.get(url, timeout=60000)
+            if response.status >= 400:
+                raise RuntimeError(f"HTTP {response.status} fetching {url}")
+            dest.write_bytes(response.body())
+            return
+        except Exception:  # noqa: BLE001
+            raise stream_err
 
 
 # ---------------------------------------------------------------------------
@@ -606,6 +733,13 @@ def cmd_grab(
         try:
             for i, url in enumerate(urls, start=1):
                 log(f"[{i}/{len(urls)}] -> {url}")
+                nid = extract_note_id_from_url(url)
+                if nid and (out_root / nid / "_meta.json").is_file():
+                    log(f"  skip (already downloaded) note={nid}")
+                    results.append({"src_url": url, "ok": True, "note_id": nid,
+                                    "images": 0, "videos": 0,
+                                    "out_dir": str((out_root / nid)), "skipped": True})
+                    continue
                 try:
                     r = grab_note(url.strip(), context, out_root)
                 except Exception as e:  # noqa: BLE001

@@ -77,7 +77,6 @@ def main() -> int:
     xfer = get_sv_transfer(verbose=False)
     cache = get_sv_cache(verbose=False)
     roots = [
-        xfer / "00_INBOX" / "iphone",
         cache / "inbox",
         xfer / "ready_to_upload",
     ]

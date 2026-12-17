@@ -174,6 +174,8 @@ class AutonomousDB:
         """Insert if new. Returns True if inserted."""
         now = _utc()
         with self.connect() as conn:
+            if conn.execute("SELECT asset_id FROM assets WHERE asset_id=?", (asset_id,)).fetchone():
+                return False
             cur = conn.execute("SELECT asset_id FROM assets WHERE path=?", (path,))
             if cur.fetchone():
                 return False

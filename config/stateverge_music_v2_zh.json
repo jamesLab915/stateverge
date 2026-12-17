@@ -1,0 +1,33 @@
+{
+  "brand": "StateVerge Music V2",
+  "tagline": "温柔 · 真实 · 克制 · 高级感",
+  "language": "zh",
+  "audio_root": "/Volumes/SV_BACKUP/suno/stateverge_music_v2_zh",
+  "catalog_json": "/Users/ziweizhang/StateVerge/scripts/suno/stateverge_music_v2_zh_catalog.json",
+  "output_dir": "/Volumes/SV_CACHE/renders/stateverge_music_v2_zh",
+  "cache_dir": "/Volumes/SV_CACHE/stateverge_music_v2_zh_cache",
+  "artists": {
+    "james_sv": "James-SV",
+    "fiona_sv": "Fiona-SV"
+  },
+  "default_artist": "fiona_sv",
+  "whisper_language": "zh",
+  "whisper_model_size": "medium",
+  "subtitle_font_size": 48,
+  "quote_font_size": 44,
+  "title_font_size": 72,
+  "title_card_seconds": 10,
+  "quote_interval_min_sec": 20,
+  "quote_interval_max_sec": 30,
+  "quote_hold_seconds": 5,
+  "ending_card_seconds": 6,
+  "footage_roots": [
+    "/Volumes/SV_CACHE/ferry"
+  ],
+  "exclude_driving_footage": true,
+  "youtube_title_format": "{title} | StateVerge Music V2",
+  "content_safety": {
+    "forbidden_themes": ["政治", "仇恨", "暴力", "色情", "自残", "极端负面"],
+    "tone": ["温柔", "克制", "治愈", "陪伴", "希望"]
+  }
+}

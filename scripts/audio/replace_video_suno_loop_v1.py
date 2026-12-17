@@ -21,7 +21,7 @@ for _p in (_SCRIPTS, _NYC):
 from audio.audio_fade_helpers import resolve_music_fade  # noqa: E402
 from nyc_long_schedule_v1 import _collect_music_candidates, _newest  # noqa: E402
 
-SUNO_ROOT = Path("/Volumes/SV_CACHE/inbox/suno")
+SUNO_ROOT = Path("/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno")
 SOUNO_ROOT = Path("/Volumes/SV_CACHE/inbox/souno")
 
 FFMPEG = os.environ.get("FFMPEG_BIN") or shutil.which("ffmpeg") or "ffmpeg"

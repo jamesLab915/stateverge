@@ -157,7 +157,7 @@ def _sample_titles() -> dict[str, str]:
             job_id="diagnose_driving",
         )
         ferry = build_content_routing_bundle(
-            {"path": "/Volumes/SV_TRANSFER/00_INBOX/iphone/ferry/sample.mov"},
+            {"path": "/Volumes/SV_CACHE/inbox/ferry/sample.mov"},
             job_id="diagnose_ferry",
         )
         unknown = build_content_routing_bundle({"path": "/tmp/nyc_generic_clip.mov"}, job_id="diagnose_unknown")

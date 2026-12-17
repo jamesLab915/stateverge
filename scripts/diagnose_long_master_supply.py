@@ -246,10 +246,29 @@ def _pick_master_sources(
             keyed.append((float(p.stat().st_mtime), p))
         except OSError:
             keyed.append((0.0, p))
+    # Shared pick scores from driving_value / edit_agent queues (fail-open).
+    score_boost: dict[str, float] = {}
+    try:
+        nyc = Path(__file__).resolve().parent / "nyc_auto"
+        if nyc.is_dir() and str(nyc) not in sys.path:
+            sys.path.insert(0, str(nyc))
+        from clip_window_ranker import score_path_from_queues
+
+        for _mt, p in keyed:
+            sc = float(score_path_from_queues(p) or 0.0)
+            if sc > 0:
+                score_boost[str(p)] = sc
+    except Exception:
+        score_boost = {}
     if prefer:
-        keyed.sort(key=lambda x: prefer_sort_key(x[1], prefer, mtime=x[0]))
+        keyed.sort(
+            key=lambda x: (
+                prefer_sort_key(x[1], prefer, mtime=x[0]),
+                -score_boost.get(str(x[1]), 0.0),
+            )
+        )
     else:
-        keyed.sort(key=lambda x: (-x[0], str(x[1])))
+        keyed.sort(key=lambda x: (-score_boost.get(str(x[1]), 0.0), -x[0], str(x[1])))
 
     if may15_ferry_only and prefer and mono_source_type == "ferry":
         pref_paths = {str(x[1]) for x in keyed if matches_prefer_date(x[1], prefer, mtime=x[0])}
@@ -308,6 +327,7 @@ def _pick_master_sources(
                     "width": int(pol.get("width") or 0),
                     "height": int(pol.get("height") or 0),
                     "prefer_date_match": prefer_hit,
+                    "edit_pick_score": score_boost.get(str(p), 0.0),
                 }
             )
             total_l += dur

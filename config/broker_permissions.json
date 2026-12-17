@@ -1,0 +1,11 @@
+{
+  "version": "broker_agent_permissions_v1",
+  "real_trading": false,
+  "robinhood_place_orders": false,
+  "moomoo_place_orders": false,
+  "moomoo_simulate_only": true,
+  "log_credentials": false,
+  "allowed_order_types": ["market", "limit"],
+  "max_order_notional_usd": 0,
+  "require_manual_confirm_before_order": true
+}

@@ -28,14 +28,28 @@ def _xfer() -> Path:
         return Path("/Volumes/SV_TRANSFER")
 
 
+def _music_lib() -> Path:
+    try:
+        from utils.storage_paths import get_sv_audio_music_root  # type: ignore
+
+        return get_sv_audio_music_root(verbose=False)
+    except Exception:
+        return Path("/Volumes/SV_CACHE/04_AUDIO/music")
+
+
 NYC_CATS = ("ambient", "calm_piano", "cinematic", "dark_documentary", "night_drive")
 
 
-def music_root(xfer: Path) -> Path:
-    return xfer / "04_AUDIO" / "music" / "nyc_long"
+def music_root(xfer: Path | None = None) -> Path:
+    # Prefer SV_CACHE music library; accept legacy TRANSFER tree if present.
+    if xfer is not None:
+        legacy = xfer / "04_AUDIO" / "music" / "nyc_long"
+        if legacy.is_dir() and not (_music_lib() / "nyc_long").is_dir():
+            return legacy
+    return _music_lib() / "nyc_long"
 
 
-def index_path(xfer: Path) -> Path:
+def index_path(xfer: Path | None = None) -> Path:
     return music_root(xfer) / "metadata" / "music_index.json"
 
 

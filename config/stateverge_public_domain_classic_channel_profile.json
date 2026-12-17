@@ -1,0 +1,29 @@
+{
+  "youtube_channel_id": "UCPMR3ZdvTRb0BcJBTH1Olzg",
+  "title": "StateVerge Public Domain Classic",
+  "description": "Public Domain Classics Reimagined • NYC Cinematic Music\n\nWelcome to StateVerge Public Domain Classic — timeless hymns, classical piano, folk, and vintage jazz reimagined with AI and paired with real New York City visuals.\n\nStudy music · worship · relaxation · 4K NYC ambience — city lights, quiet streets, and gentle strength.\n\nEach upload discloses altered or synthetic audio. Compositions are in the public domain; arrangements are original to this channel.\n\nNew videos regularly.\n\nFilmed and produced by StateVerge.\n\n#StateVerge #PublicDomain #ClassicalMusic #Hymns #StudyMusic #NYCMusic #AIMusic #RelaxingMusic #CinematicMusic",
+  "keywords": "StateVerge, Public Domain Classic, Classical Music, Hymns, Study Music, NYC Music, Lo-Fi Classical, Worship Music, Folk Music, Jazz, Relaxing Music, 4K NYC, Cinematic Music, New York City, StateVerge",
+  "default_language": "en",
+  "country": "US",
+  "tagline": "Public Domain Classics Reimagined • NYC Cinematic Music",
+  "burn_in_watermark": {
+    "png": "assets/branding/stateverge_watermark_sv/transparent_png/sv_watermark_transparent.png",
+    "position": "bottom_right",
+    "opacity": 0.82,
+    "scale": 1.0
+  },
+  "subtitle_style": {
+    "font_family": "Montserrat",
+    "lyrics_font_size": 46,
+    "title_font_size": 92,
+    "inspiration_font_size": 54,
+    "dual_layer": true,
+    "opening_inspiration_above_title": true,
+    "title_card_seconds": 10,
+    "reference": "国语 MV 验收同款：封面大字歌名 + 鸡汤文 + 底部歌词"
+  },
+  "banner_image": "assets/branding/stateverge_public_domain_classic_channel/stateverge_pd_classic_banner_2560x1440.png",
+  "avatar_image": "assets/branding/stateverge_public_domain_classic_channel/stateverge_pd_classic_avatar_800x800.png",
+  "repurposed_from": "國語音樂 / StateVerge Light",
+  "oauth_token_path": "data/youtube/token_public_domain_classic.json"
+}

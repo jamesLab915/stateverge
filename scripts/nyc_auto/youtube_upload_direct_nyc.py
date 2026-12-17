@@ -48,6 +48,13 @@ def main() -> int:
     )
     ap.add_argument("--privacy", choices=("private", "unlisted", "public"), default="unlisted")
     ap.add_argument("--allow-public", action="store_true")
+    ap.add_argument(
+        "--publish-at",
+        default="",
+        help="RFC3339 UTC timestamp (e.g. 2026-06-29T23:00:00Z) for scheduled publish. "
+        "Forces the video private until YouTube flips it public at this time.",
+    )
+    ap.add_argument("--thumbnail", type=Path, default=None, help="Optional JPG/PNG to set as the video thumbnail.")
     ap.add_argument("--token", type=Path, default=None)
     ap.add_argument("--client-secrets", type=Path, default=None)
     ap.add_argument("--dry-run", action="store_true")
@@ -75,7 +82,8 @@ def main() -> int:
     print(f"video={video}")
     print(f"token_path_used={token_used}")
     print(f"client_secrets_path_used={sec_used}")
-    print(f"privacy={args.privacy} dry_run={args.dry_run}")
+    print(f"privacy={args.privacy} dry_run={args.dry_run}"
+          + (f" publish_at={args.publish_at}" if args.publish_at else ""))
     for w in warns:
         print(f"WARNING: {w}")
 
@@ -93,6 +101,15 @@ def main() -> int:
     if tags_line:
         (pkg / "tags.txt").write_text(tags_line, encoding="utf-8")
 
+    thumb_path = None
+    if args.thumbnail:
+        tp = args.thumbnail.expanduser().resolve()
+        if not tp.is_file():
+            print(f"ERROR: thumbnail not a file: {tp}", file=sys.stderr)
+            return 2
+        thumb_path = pkg / "thumbnail_text.jpg"
+        shutil.copyfile(tp, thumb_path)
+
     res = upload_from_package_directory(
         pkg,
         privacy=args.privacy,
@@ -103,10 +120,12 @@ def main() -> int:
         dry_run=args.dry_run,
         token_path=token_path,
         client_secrets=sec,
+        thumbnail=thumb_path,
         force_reupload=args.force_reupload,
         allow_test_assets=False,
         token_path_used=token_used,
         client_secrets_path_used=sec_used,
+        publish_at=args.publish_at.strip(),
     )
 
     if res.ok:

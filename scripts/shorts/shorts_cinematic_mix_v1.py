@@ -7,7 +7,7 @@ applies a short hook fade + treble emphasis on the first second when duration al
 mixes, loudnorm, and muxes CFR30 H.264 + AAC (no ``-c:v copy``).
 
 **Default music library root** matches ``stateverge_calm_ambient_mix_v1``:
-``<SV_TRANSFER>/04_AUDIO/music`` (see that script header for Envato layout notes).
+``/Volumes/SV_CACHE/04_AUDIO/music`` (see that script header for Envato layout notes).
 
 ``selection_keywords_matched`` reflects path tokens on ``--input-video`` only; the
 clip is still processed regardless of matches (metadata for editorial context).
@@ -155,12 +155,11 @@ def discover_default_music_library_root() -> Path:
         _src = _REPO_ROOT / "src"
         if _src.is_dir() and str(_src) not in sys.path:
             sys.path.insert(0, str(_src))
-        from utils.storage_paths import get_sv_transfer  # type: ignore
+        from utils.storage_paths import get_sv_audio_music_root  # type: ignore
 
-        xfer = get_sv_transfer(verbose=False)
+        return get_sv_audio_music_root(verbose=False)
     except Exception:
-        xfer = Path("/Volumes/SV_TRANSFER")
-    return xfer / "04_AUDIO" / "music"
+        return Path("/Volumes/SV_CACHE/04_AUDIO/music")
 
 
 def _walk_music_files(root: Path) -> list[Path]:
@@ -362,7 +361,7 @@ def main() -> int:
     ap.add_argument(
         "--music-library-root",
         default=None,
-        help="Music library root. Default: SV_TRANSFER/04_AUDIO/music.",
+        help="Music library root. Default: SV_CACHE/04_AUDIO/music.",
     )
     ap.add_argument("--output-video", default=None, help="Optional explicit output MP4 path.")
     ap.add_argument(

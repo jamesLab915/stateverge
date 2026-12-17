@@ -44,27 +44,33 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from agents.scripture_quotes import pick_scripture_caption, wrap_scripture_lines  # noqa: E402
+if str(REPO / "scripts") not in sys.path:
+    sys.path.insert(0, str(REPO / "scripts"))
+from ai.ai_titles import generate_title  # noqa: E402
 
 VENV_PY = REPO / ".venv-youtube" / "bin" / "python3"
-OUT_DIR = Path("/Volumes/SV_CACHE/music_shorts_deliverables")
+OUT_DIR = Path("/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/music_shorts_deliverables")
 WORK_ROOT = OUT_DIR / "_work"
 
 try:
     from utils.footage_paths import mv_footage_root, shorts_footage_roots
 except Exception:
     def mv_footage_root(*, verbose: bool = False) -> Path:  # type: ignore[misc]
-        return Path("/Volumes/SV_CACHE/ferry")
+        return Path("/Volumes/Stateverge/VIDEO_LIBRARY/from_8tb/ferry")
 
     def shorts_footage_roots(*, verbose: bool = False) -> list[Path]:  # type: ignore[misc]
-        return [Path("/Volumes/SV_CACHE/driving"), Path("/Volumes/SV_CACHE/ferry")]
+        return [
+            Path("/Volumes/Stateverge/VIDEO_LIBRARY/from_8tb/driving"),
+            Path("/Volumes/Stateverge/VIDEO_LIBRARY/from_8tb/ferry"),
+        ]
 
 FERRY_DIR = mv_footage_root()
 FOOTAGE_DIRS = shorts_footage_roots()
 
 LEDGER_PATHS = {
-    "music": Path("/Volumes/SV_CACHE/stateverge_music_channel_auto/ledger/mv_publish_ledger.json"),
-    "music_zh": Path("/Volumes/SV_CACHE/stateverge_music_zh_channel_auto/ledger/mv_publish_ledger.json"),
-    "pd_classic": Path("/Volumes/SV_CACHE/stateverge_public_domain_classic_channel_auto/ledger/mv_publish_ledger.json"),
+    "music": Path("/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/stateverge_music_channel_auto/ledger/mv_publish_ledger.json"),
+    "music_zh": Path("/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/stateverge_music_zh_channel_auto/ledger/mv_publish_ledger.json"),
+    "pd_classic": Path("/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/stateverge_public_domain_classic_channel_auto/ledger/mv_publish_ledger.json"),
 }
 
 
@@ -476,10 +482,13 @@ def produce_short(
     human = humanize_title(mv.stem, lang)
     if title:
         final_title = title
-    elif lang == "zh":
-        final_title = f"{human}｜{cfg['brand']} #Shorts"
     else:
-        final_title = f"{human} | {cfg['brand']} #Shorts"
+        # Owner rule: every title is written by OpenAI; no template fallback (raises TitleGenerationError).
+        final_title = generate_title(
+            "short_zh" if lang == "zh" else "short_en",
+            {"song_title": human, "bible_verse_on_screen": chosen_quote, "channel": cfg["brand"]},
+            must_include=[human, "#Shorts"],
+        )
     full_song_url = lookup_full_song_url(mv, channel)
     if lang == "zh":
         if full_song_url:

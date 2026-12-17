@@ -1,0 +1,44 @@
+{
+  "version": "stateverge_music_en_copy_v2",
+  "brand": "quiet songs for heavy seasons",
+  "positioning": "faith-touched companion music — never preachy",
+  "channel_name": "StateVerge Music",
+  "youtube_channel_id": "UCmnxvL9-ei3jM2Br3wBhuUQ",
+  "channel_url": "https://www.youtube.com/channel/UCmnxvL9-ei3jM2Br3wBhuUQ",
+  "title_templates": {
+    "healing_grace": "\"{song_title}\" · {artist} · Quiet Song for Rest · Sleep Music",
+    "city_night": "\"{song_title}\" · NYC at Night · {artist} · Peaceful Sleep Music",
+    "still_waters": "\"{song_title}\" · for letting go · {artist} · Rest Music",
+    "light_ahead": "\"{song_title}\" · for the long drive · {artist} · Peaceful Music"
+  },
+  "description_template": "{opening_line}\n\nA quiet song for heavy seasons. 🌃\n\n\"{song_title}\" — an original by StateVerge Music,\nperformed by {artist}.\nFilmed across {nyc_location}.\n\n{carry_lines}\n\nFor: rest · sleep · grief · burnout · long quiet evenings\n\nIf you're walking through a hard season right now —\nthis one's for you.\n\n✦ Written & produced with AI · Real NYC footage · No samples\n\n─────────────────\n🎧 More from {playlist_name} → {playlist_url}\n✦ All of StateVerge Music → {channel_url}\n─────────────────\n\n#StateVergeMusic #JamesSV #FionaSV #QuietMusic #OriginalMusic #SleepMusic #RestMusic #PeacefulMusic #HealingMusic #FaithMusic",
+  "opening_lines": {
+    "healing_grace": "For the moments when even rest feels heavy.",
+    "city_night": "The city is still moving. You're allowed to be still.",
+    "still_waters": "Not every hard season ends in a breakthrough. Sometimes it just ends in peace.",
+    "light_ahead": "For the long drives — the ones with no destination, and the ones you took to get away from yourself."
+  },
+  "carry_lines_default": "Faith-touched companion music — quiet, honest, and never preachy.\nReal New York footage, sung by James-SV and Fiona-SV.",
+  "pinned_comments": [
+    "for the tired ones tonight. you don't have to be okay. this one's for you. 🌃",
+    "some seasons don't ask you to fight. they ask you to rest. 🕊",
+    "if you found this at 2am — i hope it stays with you.",
+    "share this with someone going through a hard season. sometimes music says what we can't."
+  ],
+  "tags_required": [
+    "StateVergeMusic",
+    "JamesSV",
+    "FionaSV",
+    "QuietMusic",
+    "OriginalMusic"
+  ],
+  "tags_by_scene": {
+    "healing_grace": ["SleepMusic", "RestMusic", "PeacefulMusic", "HealingMusic"],
+    "city_night": ["SleepMusic", "LateNightMusic", "NYCMusic", "NightMusic"],
+    "still_waters": ["RestMusic", "PeacefulMusic", "PrayerMusic", "LettingGo"],
+    "light_ahead": ["DrivingMusic", "RoadTripMusic", "MorningMusic", "PeacefulMusic"]
+  },
+  "tags_faith_low_weight": ["FaithMusic", "HymnMusic"],
+  "seo_avoid": ["lofi", "ChristianPop", "WorshipMusic", "Meditation", "Spotify"],
+  "seo_primary": ["sleep music", "music for sleep", "songs for rest", "rest music", "peaceful music"]
+}

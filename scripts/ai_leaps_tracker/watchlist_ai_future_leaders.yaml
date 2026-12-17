@@ -1,0 +1,81 @@
+# AI Trend + Quality + Valuation + LEAPS tracker universe
+# Tier: A = quality + AI beneficiary + re-rating room; B = higher beta / optional
+# catalyst: manual note for daily report (update as narratives evolve)
+
+meta:
+  version: 1
+  theme: "2026-2030 AI beneficiaries — not momentum chase"
+
+weights:
+  ai_strategic: 0.40
+  quality: 0.25
+  valuation: 0.20
+  leaps_pricing: 0.15
+
+filters:
+  min_dte: 730
+  max_ask: 0.05
+  min_otm_pct: 0.0
+  min_market_cap: 2_000_000_000
+  max_drawdown_for_hot_exclude: 0.15   # within 15% of 52w high → de-prioritize
+  min_drawdown_for_value: 0.20        # prefer ≥20% off 52w high for valuation score
+
+ai_future_leaders:
+  infrastructure:
+    trend_label: "AI infra / compute bottleneck"
+    symbols:
+      AMD: { tier: A, catalyst: "MI300/MI400, datacenter share" }
+      AVGO: { tier: A, catalyst: "custom silicon, networking" }
+      MU: { tier: A, catalyst: "HBM memory cycle" }
+      ANET: { tier: A, catalyst: "AI datacenter networking" }
+      VRT: { tier: A, catalyst: "datacenter power/cooling" }
+
+  edge_ai:
+    trend_label: "Inference / edge AI"
+    symbols:
+      QCOM: { tier: A, catalyst: "on-device AI, AI phones/PC" }
+      AAPL: { tier: A, catalyst: "Apple Intelligence, edge SoC" }
+      ARM: { tier: A, catalyst: "AI PC / mobile IP" }
+
+  enterprise_agents:
+    trend_label: "Enterprise software + AI agents"
+    symbols:
+      ADBE: { tier: A, catalyst: "Firefly monetization, Creative Cloud AI" }
+      CRM: { tier: A, catalyst: "Agentforce, enterprise workflow" }
+      HUBS: { tier: B, catalyst: "AI CRM automation" }
+      TEAM: { tier: B, catalyst: "Atlassian Intelligence" }
+
+  cybersecurity:
+    trend_label: "Cybersecurity + AI security"
+    symbols:
+      PANW: { tier: A, catalyst: "platformization, AI security" }
+      CRWD: { tier: A, catalyst: "cloud-native security scale" }
+
+  robotics:
+    trend_label: "Physical AI / robotics"
+    symbols:
+      ABB: { tier: A, catalyst: "industrial automation" }
+      SYM: { tier: B, catalyst: "warehouse automation" }
+
+  healthcare_ai:
+    trend_label: "Healthcare AI"
+    symbols:
+      DHR: { tier: A, catalyst: "life sciences tools, diagnostics" }
+      ISRG: { tier: A, catalyst: "robotic surgery, clinical workflow" }
+      TEM: { tier: B, catalyst: "precision oncology data/AI" }
+
+  optional:
+    trend_label: "High elasticity / optional"
+    symbols:
+      SOFI: { tier: B, catalyst: "AI + fintech automation" }
+      PLTR: { tier: B, catalyst: "AIP, gov + enterprise AI" }
+      NOK: { tier: B, catalyst: "network infra, edge upgrade cycle" }
+
+# Symbols to skip for LEAPS scan (too hot / wrong thesis for this tracker)
+exclude_symbols:
+  - NVDA
+  - META
+  - MSFT
+  - GOOGL
+  - AMZN
+  - TSLA

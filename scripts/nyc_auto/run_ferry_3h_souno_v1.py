@@ -22,7 +22,7 @@ from nyc_ferry_prefer_date_v1 import ENV_PREFER_SOURCE_DATE, resolve_prefer_date
 
 LOG_PATH = Path.home() / "StateVerge_Control_Center" / "logs" / "ferry_3h_souno_run.json"
 # suno inbox includes all subdirs (bounded recursive scan in schedule helpers).
-SUNO_ROOT = Path("/Volumes/SV_CACHE/inbox/suno")
+SUNO_ROOT = Path("/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno")
 SOUNO_ROOT = Path("/Volumes/SV_CACHE/inbox/souno")
 MIN_TOTAL_SEC = 10800.0
 

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ t('ops') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('ops') }}</h1>
+  <article>
+    <h2>{{ t('cost_zero') }}</h2>
+    <p>{{ t('paid_blocked') }}</p>
+    <p>AI stop: {{ 'yes' if ai_stop else 'no' }}</p>
+    <p>{{ t('published') }}: {{ published }} · {{ t('outline') }}: {{ outline_days }}</p>
+  </article>
+  <article>
+    <h2>{{ video.channel }}</h2>
+    <p>{{ video.tagline }}</p>
+    <p>{{ video.status }} · batch {{ video.batch_allowed }}</p>
+    <p>{{ video.reason_zh if lang == 'zh' else video.reason_en }}</p>
+    <p class="muted">{{ video.spec.main }} / {{ video.spec.shorts }}</p>
+  </article>
+  {% for person in characters %}
+    <article>
+      <h2>{{ person.name }}</h2>
+      <p>{{ person.look_zh if lang == 'zh' else person.look_en }}</p>
+      <p class="muted">{{ person.voice_zh if lang == 'zh' else person.voice_en }}</p>
+    </article>
+  {% endfor %}
+  <article>
+    <h2>DRAFT → VALIDATING → NEEDS_REVIEW → APPROVED → PUBLISHED</h2>
+    <p class="muted">自动生产、审核队列和运营日报还没有启动。已发布课文是人工写入的原创内容。</p>
+  </article>
+{% endblock %}

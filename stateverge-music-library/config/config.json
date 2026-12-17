@@ -1,0 +1,21 @@
+{
+  "db_path": "data/music_library.db",
+  "output_dir": "output",
+  "log_dir": "logs",
+  "footage_root": "/path/to/your/nyc-footage",
+  "footage_paths": {
+    "night_driving":       "night_driving/",
+    "skyline_timelapse":   "skyline_timelapse/",
+    "ferry_harbor":        "ferry_harbor/",
+    "brooklyn_waterfront": "brooklyn_waterfront/",
+    "daytime_manhattan":   "daytime_manhattan/",
+    "hoboken_hudson":      "hoboken_hudson/",
+    "governors_island":    "governors_island/",
+    "rainy_street":        "rainy_street/"
+  },
+  "video_versions": {
+    "short_mv" : {"duration_min": 4,  "suffix": "_short"},
+    "extended" : {"duration_min": 10, "suffix": "_10min"},
+    "one_hour" : {"duration_min": 60, "suffix": "_1hr"}
+  }
+}

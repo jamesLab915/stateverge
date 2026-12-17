@@ -94,8 +94,9 @@ def _roll_state_for_today(state: dict[str, Any], today: str) -> dict[str, Any]:
 
 
 def _is_extended_day(d: date, every_n: int) -> bool:
+    # every_n < 1 means extended 3h cadence is disabled.
     if every_n < 1:
-        every_n = 3
+        return False
     epoch = date(1970, 1, 1)
     return ((d - epoch).days % every_n) == 0
 
@@ -103,7 +104,7 @@ def _is_extended_day(d: date, every_n: int) -> bool:
 def get_today_plan(*, on_date: date | None = None) -> dict[str, Any]:
     cfg = load_schedule_config()
     d = on_date or date.today()
-    every_n = int(cfg.get("every_n_days_3h") or 3)
+    every_n = int(cfg.get("every_n_days_3h", 3))
     td = cfg.get("target_duration_sec") or {}
     sec_1h = int(td.get("standard") or 3600)
     sec_3h = int(td.get("extended") or 10800)
@@ -112,7 +113,7 @@ def get_today_plan(*, on_date: date | None = None) -> dict[str, Any]:
         jobs.append({"kind": "1h", "duration_sec": sec_1h})
     state = _roll_state_for_today(load_schedule_state(), d.isoformat())
     extended_by_epoch = _is_extended_day(d, every_n)
-    extended_by_state = int(state.get("days_since_3h") or 0) >= every_n
+    extended_by_state = every_n >= 1 and int(state.get("days_since_3h") or 0) >= every_n
     if extended_by_epoch or extended_by_state:
         jobs.append({"kind": "3h", "duration_sec": sec_3h})
     return {
@@ -224,10 +225,10 @@ def pick_long_music_file(
         w.append(f"suno_category_pick_failed:{type(exc).__name__}")
 
     roots = c.get("music_roots_priority") or [
-        "/Volumes/SV_CACHE/inbox/suno",
-        "/Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno",
         "/Volumes/SV_CACHE/inbox/souno",
-        "/Volumes/SV_TRANSFER/04_AUDIO/music/nyc_long",
+        "/Volumes/SV_CACHE/04_AUDIO/music/nyc_long",
     ]
     for raw in roots:
         root = Path(str(raw)).expanduser()
@@ -248,7 +249,7 @@ def primary_music_root(cfg: dict[str, Any] | None = None) -> str:
         p = Path(str(raw)).expanduser()
         if p.is_dir():
             return str(p)
-    return str(roots[0]) if roots else "/Volumes/SV_CACHE/inbox/suno"
+    return str(roots[0]) if roots else "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno"
 
 
 def record_production(kind: str) -> dict[str, Any]:

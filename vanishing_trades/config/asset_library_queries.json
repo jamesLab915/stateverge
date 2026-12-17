@@ -1,0 +1,234 @@
+{
+  "version": "v2",
+  "description": "公域素材库检索词（扩充版，目标约 300+ 条）",
+  "queries": [
+    {
+      "group": "电话通信",
+      "terms": [
+        "telephone switchboard operator",
+        "telephone operator",
+        "telegraph operator",
+        "long distance telephone"
+      ]
+    },
+    {
+      "group": "铁路蒸汽",
+      "terms": [
+        "steam locomotive",
+        "railroad train station",
+        "steam train documentary",
+        "railway freight train"
+      ]
+    },
+    {
+      "group": "街头城市",
+      "terms": [
+        "city street 1950s america",
+        "street scenes documentary",
+        "prelinger city life",
+        "urban america documentary"
+      ]
+    },
+    {
+      "group": "工厂劳动",
+      "terms": [
+        "factory documentary prelinger",
+        "industrial america",
+        "assembly line",
+        "steel mill industrial"
+      ]
+    },
+    {
+      "group": "报纸传媒",
+      "terms": [
+        "newspaper history",
+        "newsboy",
+        "printing press news",
+        "journalism newsreel"
+      ]
+    },
+    {
+      "group": "家庭日常",
+      "terms": [
+        "american home 1950s",
+        "kitchen family",
+        "suburb 1950s",
+        "housewife home life"
+      ]
+    },
+    {
+      "group": "交通出行",
+      "terms": [
+        "streetcar trolley",
+        "bus transit",
+        "gas station service",
+        "highway driving 1950s"
+      ]
+    },
+    {
+      "group": "Prelinger精选",
+      "terms": [
+        "collection:prelinger",
+        "prelinger industrial",
+        "prelinger education",
+        "prelinger automobile",
+        "prelinger safety"
+      ]
+    },
+    {
+      "group": "战争纪实",
+      "terms": [
+        "world war II documentary",
+        "military newsreel",
+        "army training film",
+        "navy training film"
+      ]
+    },
+    {
+      "group": "农业乡村",
+      "terms": [
+        "farm agriculture 1950s",
+        "harvest wheat",
+        "rural america documentary",
+        "dairy farm milk"
+      ]
+    },
+    {
+      "group": "商业零售",
+      "terms": [
+        "department store",
+        "supermarket grocery",
+        "shopping 1950s",
+        "mail order catalog"
+      ]
+    },
+    {
+      "group": "航空飞行",
+      "terms": [
+        "aviation airplane documentary",
+        "airport passenger",
+        "flight training film",
+        "commercial aviation"
+      ]
+    },
+    {
+      "group": "航运港口",
+      "terms": [
+        "ship harbor documentary",
+        "freighter cargo ship",
+        "navy ship footage",
+        "fishing boat commercial"
+      ]
+    },
+    {
+      "group": "采矿能源",
+      "terms": [
+        "coal mine documentary",
+        "oil refinery industrial",
+        "power plant electricity",
+        "natural gas pipeline"
+      ]
+    },
+    {
+      "group": "纺织制衣",
+      "terms": [
+        "textile factory",
+        "sewing garment factory",
+        "cotton mill",
+        "fashion industry 1950s"
+      ]
+    },
+    {
+      "group": "医疗护理",
+      "terms": [
+        "hospital nurse doctor",
+        "public health film",
+        "medical training film",
+        "ambulance emergency"
+      ]
+    },
+    {
+      "group": "办公职员",
+      "terms": [
+        "office secretary typing",
+        "business workplace",
+        "corporate training film",
+        "bank teller office"
+      ]
+    },
+    {
+      "group": "建筑营造",
+      "terms": [
+        "construction building",
+        "carpenter woodworking",
+        "road construction highway",
+        "bridge building"
+      ]
+    },
+    {
+      "group": "汽车工业",
+      "terms": [
+        "automobile factory",
+        "car assembly plant",
+        "driving safety film",
+        "used car dealer"
+      ]
+    },
+    {
+      "group": "餐饮食品",
+      "terms": [
+        "restaurant diner",
+        "food processing plant",
+        "bakery bread making",
+        "canning food factory"
+      ]
+    },
+    {
+      "group": "教育校园",
+      "terms": [
+        "high school classroom",
+        "college university campus",
+        "vocational training school",
+        "library reading"
+      ]
+    },
+    {
+      "group": "娱乐休闲",
+      "terms": [
+        "movie theater audience",
+        "amusement park",
+        "sports stadium crowd",
+        "dance ballroom"
+      ]
+    },
+    {
+      "group": "政府公共",
+      "terms": [
+        "civil defense film",
+        "post office mail",
+        "fire department training",
+        "police law enforcement training"
+      ]
+    },
+    {
+      "group": "科技发明",
+      "terms": [
+        "invention technology film",
+        "electronics vacuum tube",
+        "computer early mainframe",
+        "radio broadcasting studio"
+      ]
+    },
+    {
+      "group": "天气灾害",
+      "terms": [
+        "flood disaster documentary",
+        "tornado storm footage",
+        "earthquake damage",
+        "hurricane civil defense"
+      ]
+    }
+  ],
+  "per_query_limit": 12,
+  "max_total": 300
+}

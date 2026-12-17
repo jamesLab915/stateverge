@@ -18,7 +18,11 @@ for _p in (_SCRIPTS, _NYC):
 import auto_publish_queue as apq  # noqa: E402
 
 try:
-    from utils.shorts_paths import shorts_materials_dir  # noqa: E402
+    from utils.shorts_paths import (
+        iter_shorts_material_files,
+        shorts_material_roots,
+        shorts_materials_dir,
+    )  # noqa: E402
     from utils.storage_paths import get_sv_cache, get_sv_transfer, get_transfer_ready_to_upload  # noqa: E402
 except Exception:  # noqa: BLE001
 
@@ -32,7 +36,20 @@ except Exception:  # noqa: BLE001
         return Path("/Volumes/SV_TRANSFER/ready_to_upload")
 
     def shorts_materials_dir(*, verbose: bool = False) -> Path:  # type: ignore[misc]
-        return Path("/Volumes/SV_CACHE/air")
+        return Path("/Volumes/SV_CACHE/driving")
+
+    def shorts_material_roots(*, verbose: bool = False) -> list[Path]:  # type: ignore[misc]
+        return [Path("/Volumes/SV_CACHE/driving"), Path("/Volumes/SV_CACHE/ferry")]
+
+    def iter_shorts_material_files(root: Path):  # type: ignore[misc]
+        if not root.is_dir():
+            return
+        if root.name in ("iphone air", "素材2"):
+            for p in root.iterdir():
+                if p.is_file():
+                    yield p
+        else:
+            yield from (p for p in root.rglob("*") if p.is_file())
 
 
 CONTROL_LOGS = Path.home() / "StateVerge_Control_Center" / "logs"
@@ -55,18 +72,32 @@ def _ffprobe_has_video(path: Path) -> bool:
     return bool(hv)
 
 
-def _list_files(root: Path, exts: set[str]) -> list[Path]:
+def _list_files(root: Path, exts: set[str], *, root_only: bool = False) -> list[Path]:
     out: list[Path] = []
     if not root.is_dir():
         return out
     try:
-        for p in root.rglob("*"):
-            if not p.is_file() or p.name.startswith("._"):
+        if root_only:
+            paths = (p for p in root.iterdir() if p.is_file())
+        else:
+            paths = iter_shorts_material_files(root) if root.name in ("driving", "ferry", "iphone air", "素材2") else (
+                p for p in root.rglob("*") if p.is_file()
+            )
+        for p in paths:
+            if p.name.startswith("._"):
                 continue
             if p.suffix.lower() in exts:
                 out.append(p)
     except OSError:
         pass
+    return out
+
+
+def _count_by_root(roots: list[Path], exts: set[str]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for root in roots:
+        flat = root.name in ("driving", "ferry", "iphone air", "素材2")
+        out[str(root)] = len(_list_files(root, exts, root_only=flat))
     return out
 
 
@@ -76,9 +107,9 @@ def main() -> int:
     ready = get_transfer_ready_to_upload(verbose=False)
     shorts_primary = ready / "shorts_clips"
     shorts_fb = Path.home() / "StateVerge" / "data" / "shorts_runtime" / "shorts_ready_clips"
-    iphone = xfer / "00_INBOX" / "iphone"
     cache_inbox = cache / "inbox"
     materials = shorts_materials_dir(verbose=False)
+    highlight_roots = shorts_material_roots(verbose=False)
 
     sv_transfer_mounted = xfer.is_dir()
     sv_cache_mounted = cache.is_dir()
@@ -96,9 +127,13 @@ def main() -> int:
 
     inbox_videos: list[Path] = []
     inbox_images: list[Path] = []
-    for root in (iphone, cache_inbox, materials):
-        inbox_videos.extend(_list_files(root, VIDEO_EXTS))
-        inbox_images.extend(_list_files(root, IMAGE_EXTS))
+    for root in highlight_roots:
+        inbox_videos.extend(_list_files(root, VIDEO_EXTS, root_only=True))
+        inbox_images.extend(_list_files(root, IMAGE_EXTS, root_only=True))
+    cache_inbox_videos = _list_files(cache_inbox, VIDEO_EXTS, root_only=False)
+
+    per_root_videos = _count_by_root(highlight_roots, VIDEO_EXTS)
+    per_root_images = _count_by_root(highlight_roots, IMAGE_EXTS)
 
     src_paths = [str(p) for p in ready_all]
     candidate_nonempty = bool(src_paths)
@@ -117,16 +152,24 @@ def main() -> int:
         )
     elif ready_has_video == 0 and inbox_videos:
         next_action = (
-            "Inbox has video files; use your Shorts ingest or place compliant vertical clips into shorts_clips."
+            f"Highlight pool has {len(inbox_videos)} root-level video(s) under driving + ferry; "
+            "run shorts_cut_upload_job or auto_publish_queue to render from highlight pool."
         )
 
     summary: dict[str, Any] = {
         "generated_at": _utc(),
         "ready_shorts_count": ready_shorts_count,
         "ready_shorts_has_video_count": ready_has_video,
+        "highlight_video_count": len(inbox_videos),
+        "highlight_image_count": len(inbox_images),
+        "highlight_videos_by_root": per_root_videos,
+        "highlight_images_by_root": per_root_images,
+        "cache_inbox_video_count_recursive": len(cache_inbox_videos),
         "inbox_video_count": len(inbox_videos),
         "inbox_image_count": len(inbox_images),
         "shorts_materials_dir": str(materials),
+        "shorts_material_roots": [str(p) for p in highlight_roots],
+        "shorts_scan_policy": "root_only for driving and ferry",
         "shorts_materials_mounted": materials.is_dir(),
         "candidate_source_paths_nonempty": candidate_nonempty,
         "sample_ready_paths": src_paths[:12],
@@ -143,9 +186,15 @@ def main() -> int:
         "",
         f"- ready_shorts_count: **{summary['ready_shorts_count']}**",
         f"- ready_shorts_has_video_count: **{summary['ready_shorts_has_video_count']}**",
+        f"- highlight_video_count (root-only): **{summary['highlight_video_count']}**",
+        f"- highlight_image_count (root-only): **{summary['highlight_image_count']}**",
+        f"- highlight_videos_by_root: `{json.dumps(summary['highlight_videos_by_root'], ensure_ascii=False)}`",
+        f"- cache_inbox_video_count_recursive: **{summary['cache_inbox_video_count_recursive']}**",
         f"- inbox_video_count: **{summary['inbox_video_count']}**",
         f"- inbox_image_count: **{summary['inbox_image_count']}**",
         f"- shorts_materials_dir: `{summary['shorts_materials_dir']}`",
+        f"- shorts_supplemental_roots: `{summary['shorts_supplemental_roots']}`",
+        f"- shorts_scan_policy: **{summary['shorts_scan_policy']}**",
         f"- shorts_materials_mounted: **{summary['shorts_materials_mounted']}**",
         f"- candidate_source_paths_nonempty: **{summary['candidate_source_paths_nonempty']}**",
         f"- sv_transfer_mounted: **{summary['sv_transfer_mounted']}**",

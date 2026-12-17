@@ -11,13 +11,21 @@ from typing import Any
 from youtube_token_paths import (
     OFFICIAL_LONG_TOKEN_PATH,
     OFFICIAL_MUSIC_TOKEN_PATH,
+    OFFICIAL_MUSIC_ZH_TOKEN_PATH,
+    OFFICIAL_PD_CLASSIC_TOKEN_PATH,
+    OFFICIAL_NYC_SHORTS_TOKEN_PATH,
     OFFICIAL_SHORTS_TOKEN_PATH,
+    OFFICIAL_SLEEP_TOKEN_PATH,
+    OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH,
     OFFICIAL_ZHANG_ZIWEI_TOKEN_PATH,
 )
 
 UPLOADER_LONG = "NYC_LONG"
-UPLOADER_SHORTS = "SHORTS"  # legacy label — slot repurposed for 张子维
+UPLOADER_SHORTS = "NYC_SHORTS"
 UPLOADER_MUSIC = "STATEVERGE_MUSIC"
+UPLOADER_MUSIC_ZH = "STATEVERGE_MUSIC_ZH"
+UPLOADER_PD_CLASSIC = "STATEVERGE_PUBLIC_DOMAIN_CLASSIC"
+UPLOADER_SLEEP = "STATEVERGE_SLEEP"
 UPLOADER_ZHANG_ZIWEI = "ZHANG_ZIWEI"
 
 SHORTS_PATH_MARKERS = ("shorts", "shorts_clips", "youtube_shorts", "shorts_uploads")
@@ -60,33 +68,75 @@ def validate_music_channel_token(token_path: Path) -> tuple[bool, str]:
         return False, "token_path_unresolvable"
     if longp is not None and got == longp:
         return False, "music_queue_must_not_use_long_token_json"
-    if ziwei is not None and got == ziwei:
-        return False, "music_queue_must_not_use_zhang_ziwei_token"
+    light = _resolve(OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH)
+    if light is not None and got == light:
+        return False, "music_queue_must_not_use_stateverge_light_token"
+    music_zh = _resolve(OFFICIAL_MUSIC_ZH_TOKEN_PATH)
+    if music_zh is not None and got == music_zh:
+        return False, "music_en_must_not_use_token_music_zh"
+    pd_classic = _resolve(OFFICIAL_PD_CLASSIC_TOKEN_PATH)
+    if pd_classic is not None and got == pd_classic:
+        return False, "music_en_must_not_use_token_public_domain_classic"
     if got != want:
         return False, "music_token_not_official_path"
     return True, ""
 
 
-def validate_zhang_ziwei_channel_token(token_path: Path) -> tuple[bool, str]:
-    """张子维 MV uploads must use repurposed ``token_shorts.json`` only."""
+def validate_music_zh_channel_token(token_path: Path) -> tuple[bool, str]:
+    """StateVerge Music 国语 MV uploads must use ``token_music_zh.json`` only."""
     got = _resolve(token_path)
-    want = _resolve(OFFICIAL_ZHANG_ZIWEI_TOKEN_PATH)
+    want = _resolve(OFFICIAL_MUSIC_ZH_TOKEN_PATH)
+    longp = _resolve(OFFICIAL_LONG_TOKEN_PATH)
+    music_en = _resolve(OFFICIAL_MUSIC_TOKEN_PATH)
+    light = _resolve(OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH)
+    if got is None or want is None:
+        return False, "token_path_unresolvable"
+    if longp is not None and got == longp:
+        return False, "music_zh_must_not_use_long_token_json"
+    if music_en is not None and got == music_en:
+        return False, "music_zh_must_not_use_token_music_en"
+    pd_classic = _resolve(OFFICIAL_PD_CLASSIC_TOKEN_PATH)
+    if pd_classic is not None and got == pd_classic:
+        return False, "music_zh_must_not_use_token_public_domain_classic"
+    if light is not None and got == light:
+        return False, "music_zh_must_not_use_stateverge_light_token"
+    if got != want:
+        return False, "music_zh_token_not_official_path"
+    return True, ""
+
+
+def validate_stateverge_light_channel_token(token_path: Path) -> tuple[bool, str]:
+    """StateVerge Light (Shorts) uploads must use ``token_shorts.json`` only."""
+    got = _resolve(token_path)
+    want = _resolve(OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH)
     longp = _resolve(OFFICIAL_LONG_TOKEN_PATH)
     music = _resolve(OFFICIAL_MUSIC_TOKEN_PATH)
     if got is None or want is None:
         return False, "token_path_unresolvable"
     if longp is not None and got == longp:
-        return False, "zhang_ziwei_queue_must_not_use_long_token_json"
+        return False, "stateverge_light_must_not_use_long_token_json"
     if music is not None and got == music:
-        return False, "zhang_ziwei_queue_must_not_use_token_music"
+        return False, "stateverge_light_must_not_use_token_music"
     if got != want:
-        return False, "zhang_ziwei_token_not_official_path"
+        return False, "stateverge_light_token_not_official_path"
+    if not got.is_file():
+        return False, "missing_token_shorts"
     return True, ""
 
 
+def validate_zhang_ziwei_channel_token(token_path: Path) -> tuple[bool, str]:
+    """Deprecated alias → ``validate_stateverge_light_channel_token``."""
+    return validate_stateverge_light_channel_token(token_path)
+
+
+def validate_nyc_shorts_channel_token(token_path: Path) -> tuple[bool, str]:
+    """Legacy alias → StateVerge Light (``token_shorts.json``)."""
+    return validate_stateverge_light_channel_token(token_path)
+
+
 def validate_shorts_channel_token(token_path: Path) -> tuple[bool, str]:
-    """Legacy Shorts slot — repurposed for 张子维; Real NYC Shorts uploads disabled."""
-    return False, "shorts_channel_repurposed_for_zhang_ziwei"
+    """Legacy alias → ``validate_stateverge_light_channel_token``."""
+    return validate_stateverge_light_channel_token(token_path)
 
 
 def _video_rotation_deg(st: dict[str, Any]) -> int:
@@ -270,6 +320,139 @@ def assert_music_upload_context(video_path: Path, token_path: Path) -> dict[str,
     return None
 
 
+def assert_music_zh_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    """StateVerge Music 国语 MV — dedicated ``token_music_zh.json`` only."""
+    ok, reason = validate_music_zh_channel_token(token_path)
+    if not ok:
+        return {
+            "status": "blocked",
+            "block_reason": "channel_guard_failed",
+            "channel_guard_detail": reason,
+            "video_type": "music_mv_zh",
+            "channel": UPLOADER_MUSIC_ZH,
+        }
+    return None
+
+
+def validate_pd_classic_channel_token(token_path: Path) -> tuple[bool, str]:
+    """Public Domain Classic uploads must use ``token_public_domain_classic.json`` only."""
+    got = _resolve(token_path)
+    want = _resolve(OFFICIAL_PD_CLASSIC_TOKEN_PATH)
+    longp = _resolve(OFFICIAL_LONG_TOKEN_PATH)
+    music_en = _resolve(OFFICIAL_MUSIC_TOKEN_PATH)
+    music_zh = _resolve(OFFICIAL_MUSIC_ZH_TOKEN_PATH)
+    light = _resolve(OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH)
+    if got is None or want is None:
+        return False, "token_path_unresolvable"
+    if longp is not None and got == longp:
+        return False, "pd_classic_must_not_use_long_token_json"
+    if music_en is not None and got == music_en:
+        return False, "pd_classic_must_not_use_token_music_en"
+    if music_zh is not None and got == music_zh:
+        return False, "pd_classic_must_not_use_token_music_zh"
+    if light is not None and got == light:
+        return False, "pd_classic_must_not_use_stateverge_light_token"
+    if got != want:
+        return False, "pd_classic_token_not_official_path"
+    return True, ""
+
+
+def assert_pd_classic_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    """StateVerge Public Domain Classic — dedicated token only."""
+    ok, reason = validate_pd_classic_channel_token(token_path)
+    if not ok:
+        return {
+            "status": "blocked",
+            "block_reason": "channel_guard_failed",
+            "channel_guard_detail": reason,
+            "video_type": "public_domain_classic_mv",
+            "channel": UPLOADER_PD_CLASSIC,
+        }
+    return None
+
+
+def _assert_channel_short_upload_context(
+    video_path: Path,
+    token_path: Path,
+    *,
+    channel: str,
+    token_ok: bool,
+    token_reason: str,
+) -> dict[str, Any] | None:
+    if not token_ok:
+        return {
+            "status": "blocked",
+            "block_reason": "channel_guard_failed",
+            "channel_guard_detail": token_reason,
+            "video_type": "short",
+            "channel": channel,
+            "upload_surface": "channel_short",
+        }
+    fmt_block = _shorts_format_block(video_path, channel=channel, upload_surface="channel_short")
+    if fmt_block:
+        return fmt_block
+    return None
+
+
+def assert_music_channel_short_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    ok, reason = validate_music_channel_token(token_path)
+    return _assert_channel_short_upload_context(
+        video_path, token_path, channel=UPLOADER_MUSIC, token_ok=ok, token_reason=reason
+    )
+
+
+def assert_music_zh_channel_short_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    ok, reason = validate_music_zh_channel_token(token_path)
+    return _assert_channel_short_upload_context(
+        video_path, token_path, channel=UPLOADER_MUSIC_ZH, token_ok=ok, token_reason=reason
+    )
+
+
+def assert_pd_classic_channel_short_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    ok, reason = validate_pd_classic_channel_token(token_path)
+    return _assert_channel_short_upload_context(
+        video_path, token_path, channel=UPLOADER_PD_CLASSIC, token_ok=ok, token_reason=reason
+    )
+
+
+def validate_sleep_channel_token(token_path: Path) -> tuple[bool, str]:
+    got = _resolve(token_path)
+    want = _resolve(OFFICIAL_SLEEP_TOKEN_PATH)
+    longp = _resolve(OFFICIAL_LONG_TOKEN_PATH)
+    if got is None or want is None:
+        return False, "token_path_unresolvable"
+    if longp is not None and got == longp:
+        return False, "sleep_must_not_use_long_token_json"
+    if got != want:
+        return False, "sleep_token_not_official_path"
+    return True, ""
+
+
+def assert_sleep_channel_short_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
+    ok, reason = validate_sleep_channel_token(token_path)
+    return _assert_channel_short_upload_context(
+        video_path, token_path, channel=UPLOADER_SLEEP, token_ok=ok, token_reason=reason
+    )
+
+
+def validate_zhang_ziwei_mv_file(video_path: Path) -> tuple[bool, str, dict[str, Any]]:
+    """Return (ok, detail_reason, probe_dict) for 16:9 cinematic MV (not Shorts)."""
+    if not video_path.is_file():
+        return False, "video_missing", {"path": str(video_path)}
+    probe = probe_youtube_shorts_format(video_path)
+    if probe.get("error"):
+        return False, str(probe["error"]), probe
+    if probe.get("portrait"):
+        return False, "zhang_ziwei_mv_must_be_landscape", probe
+    w, h = int(probe.get("width") or 0), int(probe.get("height") or 0)
+    if w < 1280 or h < 720:
+        return False, "zhang_ziwei_mv_resolution_too_low", probe
+    dur = float(probe.get("duration_sec") or 0)
+    if dur < 30.0:
+        return False, "zhang_ziwei_mv_duration_too_short", probe
+    return True, "", probe
+
+
 def assert_zhang_ziwei_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
     """张子维 国语 MV — ``token_shorts.json`` repurposed slot; horizontal cinematic only."""
     ok, reason = validate_zhang_ziwei_channel_token(token_path)
@@ -281,31 +464,40 @@ def assert_zhang_ziwei_upload_context(video_path: Path, token_path: Path) -> dic
             "video_type": "zhang_ziwei_mv",
             "channel": UPLOADER_ZHANG_ZIWEI,
         }
-    fmt_block = _shorts_format_block(
-        video_path, channel=UPLOADER_ZHANG_ZIWEI, upload_surface="zhang_ziwei_mv"
-    )
-    if fmt_block:
-        fmt_block["block_reason"] = "zhang_ziwei_mv_must_be_landscape"
-        fmt_block["channel_guard_detail"] = (
+    ok, reason, probe = validate_zhang_ziwei_mv_file(video_path)
+    if ok:
+        return None
+    return {
+        "status": "blocked",
+        "block_reason": reason,
+        "channel_guard_detail": (
             "张子维频道为 16:9 电影感 MV，禁止竖屏 Shorts 格式"
-        )
-        return fmt_block
-    return None
+            if reason == "zhang_ziwei_mv_must_be_landscape"
+            else reason
+        ),
+        "video_type": "zhang_ziwei_mv",
+        "channel": UPLOADER_ZHANG_ZIWEI,
+        "upload_surface": "zhang_ziwei_mv",
+        "mv_format_probe": probe,
+    }
 
 
 def assert_shorts_upload_context(video_path: Path, token_path: Path) -> dict[str, Any] | None:
-    """Real NYC Shorts 已停用 — ``token_shorts.json`` 划归张子维国语 MV 频道。"""
-    return {
-        "status": "blocked",
-        "block_reason": "shorts_channel_repurposed",
-        "channel_guard_detail": (
-            "token_shorts.json 已用于国语音乐频道（张子维 MV）；"
-            "请使用 youtube_upload_direct_zhang_ziwei.py"
-        ),
-        "video_type": "short",
-        "channel": UPLOADER_SHORTS,
-        "replacement_channel": UPLOADER_ZHANG_ZIWEI,
-    }
+    """Dedicated NYC Shorts channel — ``token_nyc_shorts.json`` + vertical ≤60s."""
+    ok, reason = validate_nyc_shorts_channel_token(token_path)
+    if not ok:
+        return {
+            "status": "blocked",
+            "block_reason": "channel_guard_failed",
+            "channel_guard_detail": reason,
+            "video_type": "short",
+            "channel": UPLOADER_SHORTS,
+            "fix_command": "python3 scripts/nyc_auto/youtube_auth_nyc_shorts.py",
+        }
+    fmt_block = _shorts_format_block(video_path, channel=UPLOADER_SHORTS)
+    if fmt_block:
+        return fmt_block
+    return None
 
 
 def blocked_envelope_to_json(obj: dict[str, Any]) -> str:

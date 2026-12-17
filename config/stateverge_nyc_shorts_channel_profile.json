@@ -1,0 +1,6 @@
+{
+  "title": "StateVerge Light",
+  "description": "NYC vertical Shorts — StateVerge Light YouTube channel (formerly Real NYC Shorts).",
+  "oauth_token_path": "data/youtube/token_shorts.json",
+  "note": "Alias profile; canonical registry: data/youtube/channels_registry.json"
+}

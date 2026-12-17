@@ -6,10 +6,10 @@ picks a calm-ish track from the Envato / channel music library (bounded scan),
 mixes with ffmpeg (amix + loudnorm), and muxes CFR30 H.264 + AAC (no ``-c:v copy``).
 
 **Default music library root** (when ``--music-library-root`` is omitted):
-``<SV_TRANSFER>/04_AUDIO/music`` via ``utils.storage_paths.get_sv_transfer()`` when
-importable; else ``/Volumes/SV_TRANSFER/04_AUDIO/music``. This matches
-``music_selector.default_music_index_path`` / ``envato_music_importer`` layout
-(``04_AUDIO/music/nyc_long/...``). If that directory is missing, the script
+``/Volumes/SV_CACHE/04_AUDIO/music`` via ``utils.storage_paths.get_sv_audio_music_root()``
+when importable. This matches ``music_selector.default_music_index_path`` /
+``envato_music_importer`` layout (``04_AUDIO/music/nyc_long/...``). If that
+directory is missing, the script
 fail-opens with warnings and ambience-only output when possible.
 
 Fail-open: always writes JSON under ``.../reports/``, exits **0** even on errors.
@@ -150,17 +150,16 @@ def _mp4_usable(p: Path) -> bool:
 
 
 def discover_default_music_library_root() -> Path:
-    """Resolve SV_TRANSFER/04_AUDIO/music (Envato channel tree root)."""
+    """Resolve SV_CACHE/04_AUDIO/music (Envato + Suno channel tree root)."""
     try:
         _src = _REPO_ROOT / "src"
         if _src.is_dir() and str(_src) not in sys.path:
             sys.path.insert(0, str(_src))
-        from utils.storage_paths import get_sv_transfer  # type: ignore
+        from utils.storage_paths import get_sv_audio_music_root  # type: ignore
 
-        xfer = get_sv_transfer(verbose=False)
+        return get_sv_audio_music_root(verbose=False)
     except Exception:
-        xfer = Path("/Volumes/SV_TRANSFER")
-    return xfer / "04_AUDIO" / "music"
+        return Path("/Volumes/SV_CACHE/04_AUDIO/music")
 
 
 def _walk_music_files(root: Path) -> list[Path]:
@@ -410,7 +409,7 @@ def main() -> int:
     ap.add_argument(
         "--music-library-root",
         default=None,
-        help="Music library root (Envato tree). Default: SV_TRANSFER/04_AUDIO/music.",
+        help="Music library root (Envato tree). Default: SV_CACHE/04_AUDIO/music.",
     )
     ap.add_argument("--output-video", default=None, help="Optional explicit output MP4 path.")
     ap.add_argument(

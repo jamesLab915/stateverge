@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('journal') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('journal') }}</h1>
+  {% if error %}<p class="warn">分钟数要在 0 到 240 之间。</p>{% endif %}
+  <form class="card" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>{{ t('minutes') }}<input name="minutes" type="number" min="0" max="240" value="0"></label>
+    <button type="submit">{{ t('save') }}</button>
+  </form>
+  {% if logs %}
+    <table>
+      <tbody>
+        {% for row in logs %}
+          <tr>
+            <td>{{ row.day }}</td>
+            <td>{{ row.minutes }} min</td>
+            <td>{{ row.correct }}/{{ row.correct + row.incorrect }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{{ t('empty') }}</p>
+  {% endif %}
+{% endblock %}

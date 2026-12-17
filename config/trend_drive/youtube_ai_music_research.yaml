@@ -1,0 +1,63 @@
+# Trend Drive — YouTube AI music niche research (independent from main driving research)
+version: trend_drive_youtube_ai_music_v1
+
+research:
+  max_results_per_query: 20
+  max_videos_detail_fetch: 100
+  min_views_threshold: 2000
+  recency_days_prefer: 540
+  output_subdir: reports/ai_music
+
+search_queries:
+  ai_instrumental_drive:
+    - "AI generated driving music instrumental"
+    - "suno ai phonk instrumental"
+    - "AI lofi night drive beats"
+    - "generative music highway POV instrumental"
+    - "AI music no copyright instrumental study"
+  ai_channel_naming:
+    - "AI music channel song titles"
+    - "suno v4 instrumental youtube"
+    - "AI beats channel night drive"
+    - "generative phonk mix youtube"
+  ai_sleep_study:
+    - "AI generated sleep music piano rain"
+    - "AI ambient study music 4k"
+
+competitor_channels:
+  - label: "Beatify"
+    youtube_channel_id: "UC8BkF1x0L8Z8Z8Z8Z8Z8Z8Z"
+    optional: true
+  - label: "PHONKONAUT"
+    youtube_channel_id: "UCplaceholder"
+    optional: true
+
+title_pattern_rules:
+  - id: ai_disclosure
+    regex: "(?i)(AI|generated|suno|udio|generative)"
+    weight: 1.4
+  - id: instrumental_tag
+    regex: "(?i)(instrumental|no vocals|beats|phonk|lofi|ambient)"
+    weight: 1.3
+  - id: drive_pov
+    regex: "(?i)(POV|night drive|highway|windshield|driving)"
+    weight: 1.5
+  - id: mix_number
+    regex: "(?i)(mix|vol\\.?|playlist|#\\d+)"
+    weight: 1.1
+  - id: mood_word
+    regex: "(?i)(dark|chill|focus|study|sleep|drift|cinematic)"
+    weight: 1.2
+  - id: abstract_title
+    regex: "(?i)(ritual|replay|echo|neon|midnight|blacktop|overpass|horizon)"
+    weight: 1.3
+
+niche_keywords:
+  ai_phonk_drive: ["phonk", "drift", "cowbell", "808", "AI", "suno", "night drive", "highway"]
+  ai_lofi_drive: ["lofi", "lo-fi", "AI", "night drive", "chill beats", "study"]
+  ai_ambient_sleep: ["AI", "sleep", "ambient", "rain", "piano", "generative"]
+  ai_naming_patterns: ["mix", "playlist", "instrumental", "POV", "type", "vol"]
+
+brief_defaults:
+  differentiation_min_axes: 6
+  title_style: abstract_compound

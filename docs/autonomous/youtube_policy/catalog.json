@@ -1,7 +1,7 @@
 {
   "version": "youtube_policy_kb_v1",
-  "updated_at": "2026-08-08T10:07:54.611657+00:00",
-  "note": "POLICY ≠ algorithm myths. Internet claims must stay unverified_observation.",
+  "updated_at": "2026-10-03T16:27:53.383877+00:00",
+  "note": "POLICY != algorithm myths. Internet claims must stay unverified_observation. Entries marked fetched_and_encoded were retrieved from the official URL and their constraints are safe to enforce as hard publish gates; listed_only entries are not yet read.",
   "entries": [
     {
       "category": "Community Guidelines",
@@ -10,16 +10,37 @@
       "document_hash": null,
       "fetch_status": "listed_only",
       "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "trust": "OFFICIAL",
+      "constraints": []
     },
     {
       "category": "Spam / deceptive practices",
       "source_url": "https://support.google.com/youtube/answer/2801973",
-      "retrieved_at": null,
-      "document_hash": null,
-      "fetch_status": "listed_only",
-      "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "retrieved_at": "2026-10-03T16:26:52.619386+00:00",
+      "document_hash": "7368b2f0fccf40108c75b65b309eefb459fec6e70245f4f9afb16ca906177925",
+      "fetch_status": "fetched_and_encoded",
+      "summary": "Nine prohibited practices. Directly relevant here: 'Automated or synthetic mass-production — using automated tools or AI to churn out high volumes of similar content with minimal changes'. Also 'Malicious clickbait' (misleading titles/thumbnails/descriptions) and 'Engagement manipulation' (repetitive or templated content aimed at artificially inflating engagement). Stated consequences: monetization suspension, content removal, strikes, channel termination (3 strikes / 90 days).",
+      "trust": "OFFICIAL",
+      "constraints": [
+        {
+          "id": "no_mass_production",
+          "rule": "Do not bulk-publish near-identical videos with minimal differentiation.",
+          "enforceable": true,
+          "measurable_as": [
+            "duplicate_title_rate",
+            "uploads_per_day_per_channel",
+            "distinct_source_assets_per_day"
+          ]
+        },
+        {
+          "id": "no_misleading_metadata",
+          "rule": "Titles/thumbnails/descriptions must match the actual content.",
+          "enforceable": true,
+          "measurable_as": [
+            "title_truth_rules_violations"
+          ]
+        }
+      ]
     },
     {
       "category": "Copyright",
@@ -28,7 +49,8 @@
       "document_hash": null,
       "fetch_status": "listed_only",
       "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "trust": "OFFICIAL",
+      "constraints": []
     },
     {
       "category": "Music / Content ID",
@@ -37,16 +59,27 @@
       "document_hash": null,
       "fetch_status": "listed_only",
       "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "trust": "OFFICIAL",
+      "constraints": []
     },
     {
       "category": "AI / synthetic content",
       "source_url": "https://support.google.com/youtube/answer/14328491",
-      "retrieved_at": null,
-      "document_hash": null,
-      "fetch_status": "listed_only",
-      "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "retrieved_at": "2026-10-03T16:26:52.619428+00:00",
+      "document_hash": "6d332f357435a8cbbd98708d9b9e91bc3937e995e47f773b1b80187d5e557007",
+      "fetch_status": "fetched_and_encoded",
+      "summary": "Disclosure required when AI meaningfully alters or generates photorealistic content, explicitly including when it 'creates music that's the main focus of the video'. Not required for clearly unrealistic content, beauty filters, colour adjustment, or production assistance. Disclosure is made via the AI-use setting in Studio (API: status.containsSyntheticMedia). Non-disclosure may lead to a manually applied label, content removal, or YPP suspension.",
+      "trust": "OFFICIAL",
+      "constraints": [
+        {
+          "id": "declare_synthetic_media",
+          "rule": "Any upload whose main focus is AI-generated music must set status.containsSyntheticMedia=true.",
+          "enforceable": true,
+          "measurable_as": [
+            "uploads_missing_containsSyntheticMedia"
+          ]
+        }
+      ]
     },
     {
       "category": "Monetization / reused content",
@@ -55,16 +88,27 @@
       "document_hash": null,
       "fetch_status": "listed_only",
       "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "trust": "OFFICIAL",
+      "constraints": []
     },
     {
       "category": "YouTube Data API",
-      "source_url": "https://developers.google.com/youtube/v3/docs",
-      "retrieved_at": null,
-      "document_hash": null,
-      "fetch_status": "listed_only",
-      "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "source_url": "https://developers.google.com/youtube/v3/docs/videos",
+      "retrieved_at": "2026-10-03T16:26:52.619477+00:00",
+      "document_hash": "fddf38c147b9803ec49e5f9eebd1e02a7c9db09667e2870db1e9ca245eca9a04",
+      "fetch_status": "fetched_and_encoded",
+      "summary": "Writable status fields on videos.insert: privacyStatus, publishAt, license, embeddable, publicStatsViewable, selfDeclaredMadeForKids, containsSyntheticMedia. The A/S disclosure field is status.containsSyntheticMedia (boolean) — a sentence in the description does not satisfy the requirement.",
+      "trust": "OFFICIAL",
+      "constraints": [
+        {
+          "id": "disclosure_field_is_api_level",
+          "rule": "A/S disclosure must be the status.containsSyntheticMedia field, not description prose.",
+          "enforceable": true,
+          "measurable_as": [
+            "uploads_missing_containsSyntheticMedia"
+          ]
+        }
+      ]
     },
     {
       "category": "Thumbnail / metadata practices",
@@ -73,8 +117,15 @@
       "document_hash": null,
       "fetch_status": "listed_only",
       "summary": "Official source registered; content not paraphrased into strategy.",
-      "trust": "OFFICIAL"
+      "trust": "OFFICIAL",
+      "constraints": []
     }
   ],
-  "changes": []
+  "changes": [
+    {
+      "ts": "2026-10-03T16:27:53.383877+00:00",
+      "change": "Encoded 3 official policy entries with document hashes and enforceable constraints.",
+      "by": "knowledge ingest + review"
+    }
+  ]
 }

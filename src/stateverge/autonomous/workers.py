@@ -18,6 +18,26 @@ from stateverge.autonomous.strategy_brain import decide
 from stateverge.autonomous.strategy_memory import StrategyMemory
 from stateverge.autonomous.understanding import understand_asset
 
+try:
+    from utils.storage_roots import (
+        get_output_root,
+        identity_path,
+        raw_inbox_dirs,
+        resolve_media_path,
+    )
+except Exception:  # pragma: no cover
+    def identity_path(path):  # type: ignore
+        return Path(path)
+
+    def resolve_media_path(path):  # type: ignore
+        return Path(path)
+
+    def raw_inbox_dirs():  # type: ignore
+        return []
+
+    def get_output_root():  # type: ignore
+        return Path("/Volumes/SV_TRANSFER")
+
 _NYC = repo_root() / "scripts" / "nyc_auto"
 if str(_NYC) not in sys.path:
     sys.path.insert(0, str(_NYC))
@@ -36,7 +56,10 @@ def worker_discover(db: AutonomousDB, cfg: dict[str, Any]) -> dict[str, Any]:
     recursive = bool(cfg.get("inbox_recursive", True))
     n_new = 0
     scanned = 0
-    for d in cfg.get("inbox_dirs") or []:
+    inbox = list(cfg.get("inbox_dirs") or [])
+    if not inbox:
+        inbox = [str(p) for p in raw_inbox_dirs()]
+    for d in inbox:
         root = Path(d)
         if not root.is_dir():
             continue
@@ -61,8 +84,10 @@ def worker_discover(db: AutonomousDB, cfg: dict[str, Any]) -> dict[str, Any]:
                 continue
             if sz < min_bytes:
                 continue
-            aid = asset_id_for(p)
-            if db.upsert_discovered(asset_id=aid, path=str(p.resolve()), size_bytes=sz):
+            physical = resolve_media_path(p)
+            ident = identity_path(physical)
+            aid = asset_id_for(ident)
+            if db.upsert_discovered(asset_id=aid, path=str(ident), size_bytes=sz):
                 n_new += 1
                 if n_new >= limit:
                     break
@@ -87,7 +112,7 @@ def worker_geo_understand(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
         if aid in seen:
             continue
         seen.add(aid)
-        path = Path(row["path"])
+        path = resolve_media_path(Path(row["path"]))
         try:
             out = process_asset(path, force=False, dry_run=False, enable_ocr=False, sample=False)
             # metadata/path-only in autonomous cycle (fast); full OCR via geo-backfill
@@ -131,7 +156,7 @@ def worker_ingest_analyze(db: AutonomousDB, cfg: dict[str, Any], *, limit: int =
     done = 0
     for row in db.list_by_status("DISCOVERED", limit=limit):
         aid = row["asset_id"]
-        path = Path(row["path"])
+        path = resolve_media_path(Path(row["path"]))
         db.transition(aid, "INGESTED")
         db.transition(aid, "ANALYZING")
         pr = probe(path)
@@ -192,7 +217,7 @@ def worker_score_decide(
     selected = rejected = 0
     for row in db.list_by_status("ANALYZED", limit=limit) + db.list_by_status("VALUE_SCORED", limit=limit):
         aid = row["asset_id"]
-        path = Path(row["path"])
+        path = resolve_media_path(Path(row["path"]))
         pr = probe(path)
         # mark scored
         if row["status"] == "ANALYZED":
@@ -244,7 +269,7 @@ def worker_plan(db: AutonomousDB, cfg: dict[str, Any], memory: StrategyMemory, *
     n = 0
     for row in db.list_by_status("SELECTED", limit=limit):
         aid = row["asset_id"]
-        path = Path(row["path"])
+        path = resolve_media_path(Path(row["path"]))
         meta = {}
         try:
             meta = json.loads(row.get("meta_json") or "{}")
@@ -343,12 +368,12 @@ def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> d
                 db.transition(aid, "ERROR", error=f"render_failed:{r.returncode}")
                 continue
             out_name = mapped.get("output_name") or aid
-            cand = Path("/Volumes/SV_TRANSFER/ready_to_upload/finished_for_youtube") / f"{out_name}.mp4"
+            cand = get_output_root() / "ready_to_upload" / "finished_for_youtube" / f"{out_name}.mp4"
             if cand.is_file():
                 render_path = str(cand)
             meta["render_mode"] = "davinci_folder_studio"
         elif prefer_derived:
-            src = Path(str(row["path"]))
+            src = resolve_media_path(Path(str(row["path"])))
             dest = repo_root() / "data" / "autonomous" / "renders" / f"{aid}_preview.mp4"
             ok = _ffmpeg_derived_clip(src, dest, max_sec=45.0)
             if ok:
@@ -357,10 +382,10 @@ def worker_render(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 2) -> d
                 meta["studio_command_str"] = mapped.get("command_str")
                 meta["note"] = "Derived preview for QC/pipeline; full Studio encode requires SV_AUTONOMOUS_RENDER=1"
             else:
-                render_path = str(row["path"])
+                render_path = str(resolve_media_path(Path(str(row["path"]))))
                 meta["render_mode"] = "safe_source_reference_after_ffmpeg_fail"
         else:
-            render_path = str(row["path"])
+            render_path = str(resolve_media_path(Path(str(row["path"]))))
             meta["render_mode"] = "safe_source_reference"
             meta["studio_command_str"] = mapped.get("command_str")
         db.transition(
@@ -379,7 +404,7 @@ def worker_qc(db: AutonomousDB, cfg: dict[str, Any], *, limit: int = 5) -> dict[
     passed = failed = 0
     for row in db.list_by_status("RENDERED", limit=limit):
         aid = row["asset_id"]
-        rp = Path(str(row.get("render_path") or row["path"]))
+        rp = resolve_media_path(Path(str(row.get("render_path") or row["path"])))
         report = qc_media(rp)
         reports = resolve_path((cfg.get("paths") or {}).get("reports") or "data/autonomous/reports", repo_root())
         reports.mkdir(parents=True, exist_ok=True)

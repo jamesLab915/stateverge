@@ -1,0 +1,65 @@
+{
+  "version": "stateverge_music_en_publish_v2",
+  "start_date": "2026-06-15",
+  "timezone": "America/New_York",
+  "target_days": 100,
+  "total_songs": 433,
+  "library_breakdown": {
+    "v2_core": 300,
+    "supplement_wave1": 93,
+    "supplement_wave1_detail": {"sleep": 45, "loneliness": 24, "morning_prayer": 24},
+    "sia_style_supplement": 40,
+    "sia_style_detail": {"strength": 10, "hope": 10, "healing": 10, "anxiety": 10},
+    "note": "Supplement + Sia tracks live in albums_en.json songs_flat; renderer picks them up automatically. PD classical paused at 55."
+  },
+  "steady_state_per_day": 1,
+  "singles_start_day": 1,
+  "week1_singles_publish": true,
+  "week1_focus": "flagship_compilation_only",
+  "quality_review": {
+    "day_of_week": "Monday",
+    "auto_hide_ctr_below": 0.02,
+    "auto_hide_retention_below": 0.30,
+    "auto_hide_views_after_7d_below": 50,
+    "review_output_dir": "data/youtube_music_en_analytics/weekly_reviews"
+  },
+  "youtube_channels": {
+    "en": {
+      "id": "UCmnxvL9-ei3jM2Br3wBhuUQ",
+      "title": "StateVerge Music",
+      "url": "https://www.youtube.com/channel/UCmnxvL9-ei3jM2Br3wBhuUQ",
+      "token": "data/youtube/token_music.json"
+    },
+    "zh": {
+      "id": "UCeeXHRwdNaw59TPkNSrMGKQ",
+      "title": "StateVerge Music 国语",
+      "url": "https://www.youtube.com/channel/UCeeXHRwdNaw59TPkNSrMGKQ",
+      "token": "data/youtube/token_music_zh.json"
+    }
+  },
+  "week1_plan": [
+    {"day": 1, "singles_count": 0, "task": "pipeline_check", "note": "Confirm EN pipeline + albums_en.json"},
+    {"day": 2, "singles_count": 0, "task": "pipeline_fix", "note": "Bug fixes only, no uploads"},
+    {"day": 3, "singles_count": 0, "task": "compile_healing_grace_45m", "note": "Render flagship compilation"},
+    {"day": 4, "singles_count": 0, "task": "publish_compilation", "publish_utc": "23:00", "note": "Healing Grace 45min — Friday evening EST"},
+    {"day": 5, "singles_count": 0, "task": "community_engagement", "note": "Reply comments, no new uploads"},
+    {"day": 6, "singles_count": 0, "task": "community_engagement", "note": "48h data review"},
+    {"day": 7, "singles_count": 0, "task": "week1_retrospective", "note": "Decide Day 8+ rhythm"}
+  ],
+  "daily_slots_utc": [
+    {"utc": "22:00", "local_et": "18:00", "weekday_scene": "healing_grace", "weekend_scene": "still_waters"},
+    {"utc": "01:00", "local_et": "21:00", "weekday_scene": "city_night", "weekend_scene": "healing_grace"},
+    {"utc": "05:00", "local_et": "01:00", "weekday_scene": "light_ahead", "weekend_scene": "city_night"}
+  ],
+  "daily_slots_local_et": ["18:00"],
+  "milestones": [
+    {"day": 45, "task": "compilation_city_lights_1h"},
+    {"day": 60, "task": "compilation_still_waters_30m"},
+    {"day": 75, "task": "longform_sleep_8h"}
+  ],
+  "pipeline_root": "/Volumes/SV_CACHE/stateverge_music_channel_auto",
+  "audio_root": "/Volumes/SV_BACKUP/suno/stateverge_vocal_v2",
+  "albums_json": "data/music_library/en_v2/albums_en.json",
+  "playlists_config": "config/stateverge_music_en_playlists_v2.json",
+  "compilation_config": "config/stateverge_music_en_week1_compilation_v1.json"
+}

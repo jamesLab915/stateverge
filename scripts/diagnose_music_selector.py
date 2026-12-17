@@ -24,6 +24,7 @@ def _load_selector():
 def main() -> int:
     mod = _load_selector()
     xfer = mod._xfer()
+    music = mod._music_root()
     tracks = mod.load_music_tracks(None)
     entries = mod.load_media_entries(None)
     sel = mod.select_nyc_long_music(
@@ -73,10 +74,10 @@ def main() -> int:
         "fallback_warnings": fallback_warnings,
         "selection_reason": sel.get("selection_reason"),
         "latest_selection_path": str(
-            xfer / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "latest_music_selection.json"
+            music / "nyc_long" / "metadata" / "latest_music_selection.json"
         ),
     }
-    out_p = xfer / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "music_selector_status.json"
+    out_p = music / "nyc_long" / "metadata" / "music_selector_status.json"
     try:
         out_p.parent.mkdir(parents=True, exist_ok=True)
         t = out_p.with_suffix(".json.tmp")
@@ -86,7 +87,7 @@ def main() -> int:
         status["write_error"] = repr(exc)
     print(json.dumps(status, ensure_ascii=False, indent=2))
 
-    last_path = xfer / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "reclassify_music_library_last.json"
+    last_path = music / "nyc_long" / "metadata" / "reclassify_music_library_last.json"
     reclassified_count = "n/a"
     try:
         if last_path.is_file():

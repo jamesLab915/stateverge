@@ -57,7 +57,6 @@ FALLBACK_OUTPUT_DIR = Path(
 )
 
 SEARCH_ROOTS: tuple[Path, ...] = (
-    Path("/Volumes/SV_TRANSFER/00_INBOX/iphone"),
     Path("/Volumes/SV_CACHE/inbox"),
     Path("/Volumes/SV_TRANSFER/ready_to_upload/nyc_long_clips"),
 )

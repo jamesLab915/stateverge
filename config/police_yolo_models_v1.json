@@ -1,0 +1,44 @@
+{
+  "version": "police_yolo_models_v1",
+  "description": "YOLOv8 weights for NYC dashcam police detection. Train in Roboflow/Ultralytics and place .pt files here.",
+  "default_conf": 0.35,
+  "models_dir": "/Users/ziweizhang/StateVerge/models/yolov8",
+  "classes": {
+    "police_car": {
+      "weights": "police_car/best.pt",
+      "aliases": ["police car", "police_car", "police-car", "police vehicle", "cop car"],
+      "weight_in_score": 0.4
+    },
+    "emergency_lights": {
+      "weights": "emergency_lights/best.pt",
+      "aliases": [
+        "emergency lights",
+        "emergency_lights",
+        "light bar",
+        "lightbar",
+        "strobe",
+        "beacon"
+      ],
+      "weight_in_score": 0.35
+    },
+    "nypd_livery": {
+      "weights": "nypd_livery/best.pt",
+      "aliases": ["nypd livery", "nypd_livery", "nypd", "nypd cruiser", "nypd patrol"],
+      "weight_in_score": 0.25
+    }
+  },
+  "combined_model": {
+    "enabled": false,
+    "weights": "nypd_police_combined/best.pt",
+    "class_map": {
+      "police_car": ["police car", "police_car"],
+      "emergency_lights": ["emergency lights", "emergency_lights"],
+      "nypd_livery": ["nypd livery", "nypd_livery", "nypd"]
+    }
+  },
+  "fusion": {
+    "require_police_car": true,
+    "require_any_light_or_livery": true,
+    "min_frame_score": 0.45
+  }
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ t(kind) }}{% endblock %}
+{% block body %}
+  <h1>{{ t(kind) }}</h1>
+  {% if kind == 'listening' %}<p class="muted">没有音频。先读英文，再打开中文。</p>{% endif %}
+  {% if kind == 'speaking' %}<p class="muted">口语只做自我检查，不评分，也不生成声音。</p>{% endif %}
+  <div class="grid">
+    {% for row in rows %}
+      <article>
+        <h2><a href="/lessons/{{ row.lesson.id }}#{{ kind if kind != 'vocab' else 'vocab' }}">{{ row.lesson.title_zh if lang == 'zh' else row.lesson.title_en }}</a></h2>
+        <p class="muted">{{ row.count }}</p>
+      </article>
+    {% endfor %}
+  </div>
+  {% if not rows %}<p>{{ t('empty') }}</p>{% endif %}
+{% endblock %}

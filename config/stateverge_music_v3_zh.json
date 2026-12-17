@@ -1,0 +1,39 @@
+{
+  "brand": "StateVerge Music 国语",
+  "channel_id": "stateverge_music_zh",
+  "tagline": "原创华语情歌 · NYC 电影感 MV · 温柔 · 真实 · 克制",
+  "language": "zh",
+  "target_library_size": 300,
+  "songs_per_album": 20,
+  "audio_root": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/05_cinematic/v3_zh",
+  "audio_root_fallback": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/05_cinematic/v3_zh",
+  "channel_promise": "/Users/ziweizhang/StateVerge/config/stateverge_music_zh_channel_promise.yaml",
+  "catalog_json": "/Users/ziweizhang/StateVerge/scripts/suno/stateverge_music_v3_zh_catalog.json",
+  "registry_json": "/Volumes/SV_CACHE/stateverge_music_v3_zh_cache/registry.json",
+  "cache_dir": "/Volumes/SV_CACHE/stateverge_music_v3_zh_cache",
+  "output_dir": "/Volumes/SV_CACHE/renders/stateverge_music_v3_zh",
+  "artists": {
+    "james_sv": "James-SV",
+    "fiona_sv": "Fiona-SV"
+  },
+  "whisper_language": "zh",
+  "quote_count_min": 15,
+  "quote_count_max": 30,
+  "quote_interval_min_sec": 20,
+  "quote_interval_max_sec": 30,
+  "title_card_seconds": 10,
+  "ending_card_seconds": 6,
+  "differentiation": {
+    "min_axis_diff_vs_recent": 3,
+    "recent_window": 24
+  },
+  "dedup_thresholds": {
+    "title": 0.70,
+    "lyrics": 0.60,
+    "quotes": 0.50,
+    "prompt": 0.50
+  },
+  "footage_roots": [
+    "/Volumes/SV_CACHE/ferry"
+  ]
+}

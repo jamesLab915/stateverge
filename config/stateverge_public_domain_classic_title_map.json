@@ -1,0 +1,1280 @@
+{
+  "classical/classical_001": {
+    "song_title": "Prelude in C · Lo-Fi",
+    "base_title": "Prelude in C",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Bach",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_002": {
+    "song_title": "Prelude in C · Ambient",
+    "base_title": "Prelude in C",
+    "version_key": "version_2_ambient",
+    "scene": "skyline_timelapse",
+    "composer": "Bach",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_003": {
+    "song_title": "Jesu Joy of Mans Desiring · Lo-Fi",
+    "base_title": "Jesu Joy of Mans Desiring",
+    "version_key": "version_1_lofi",
+    "scene": "ferry_harbor",
+    "composer": "Bach",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_004": {
+    "song_title": "Jesu Joy of Mans Desiring · Cinematic",
+    "base_title": "Jesu Joy of Mans Desiring",
+    "version_key": "version_2_cinematic",
+    "scene": "ferry_harbor",
+    "composer": "Bach",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_005": {
+    "song_title": "Ave Maria (Gounod) · Vocal",
+    "base_title": "Ave Maria (Gounod)",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Gounod",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_006": {
+    "song_title": "Ave Maria (Gounod) · Instrumental",
+    "base_title": "Ave Maria (Gounod)",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Gounod",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_007": {
+    "song_title": "Ave Maria (Schubert) · Cinematic",
+    "base_title": "Ave Maria (Schubert)",
+    "version_key": "version_1_cinematic",
+    "scene": "skyline_timelapse",
+    "composer": "Schubert",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_008": {
+    "song_title": "Ave Maria (Schubert) · Vocal",
+    "base_title": "Ave Maria (Schubert)",
+    "version_key": "version_2_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Schubert",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_009": {
+    "song_title": "Pavane · Lo-Fi",
+    "base_title": "Pavane",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Faure",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_010": {
+    "song_title": "Pavane · Ambient",
+    "base_title": "Pavane",
+    "version_key": "version_2_ambient",
+    "scene": "brooklyn_waterfront",
+    "composer": "Faure",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_011": {
+    "song_title": "Gnossienne No.1 · Lo-Fi",
+    "base_title": "Gnossienne No.1",
+    "version_key": "version_1_lofi",
+    "scene": "rainy_street",
+    "composer": "Satie",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_012": {
+    "song_title": "Gnossienne No.1 · Ambient",
+    "base_title": "Gnossienne No.1",
+    "version_key": "version_2_ambient",
+    "scene": "rainy_street",
+    "composer": "Satie",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_013": {
+    "song_title": "Reverie · Lo-Fi",
+    "base_title": "Reverie",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Debussy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_014": {
+    "song_title": "Reverie · Ambient",
+    "base_title": "Reverie",
+    "version_key": "version_2_ambient",
+    "scene": "night_driving",
+    "composer": "Debussy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_015": {
+    "song_title": "Girl with the Flaxen Hair · Ambient",
+    "base_title": "Girl with the Flaxen Hair",
+    "version_key": "version_1_ambient",
+    "scene": "skyline_timelapse",
+    "composer": "Debussy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_016": {
+    "song_title": "Girl with the Flaxen Hair · Lo-Fi",
+    "base_title": "Girl with the Flaxen Hair",
+    "version_key": "version_2_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Debussy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_017": {
+    "song_title": "Liebestraum No.3 · Lo-Fi",
+    "base_title": "Liebestraum No.3",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Liszt",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_018": {
+    "song_title": "Liebestraum No.3 · Ambient",
+    "base_title": "Liebestraum No.3",
+    "version_key": "version_2_ambient",
+    "scene": "night_driving",
+    "composer": "Liszt",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_019": {
+    "song_title": "Consolation No.3 · Ambient",
+    "base_title": "Consolation No.3",
+    "version_key": "version_1_ambient",
+    "scene": "rainy_street",
+    "composer": "Liszt",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_020": {
+    "song_title": "Consolation No.3 · Lo-Fi",
+    "base_title": "Consolation No.3",
+    "version_key": "version_2_lofi",
+    "scene": "rainy_street",
+    "composer": "Liszt",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_021": {
+    "song_title": "Prelude Op.28 No.4 · Lo-Fi",
+    "base_title": "Prelude Op.28 No.4",
+    "version_key": "version_1_lofi",
+    "scene": "rainy_street",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_022": {
+    "song_title": "Prelude Op.28 No.4 · Ambient",
+    "base_title": "Prelude Op.28 No.4",
+    "version_key": "version_2_ambient",
+    "scene": "rainy_street",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_023": {
+    "song_title": "Raindrop Prelude · Lo-Fi",
+    "base_title": "Raindrop Prelude",
+    "version_key": "version_1_lofi",
+    "scene": "rainy_street",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_024": {
+    "song_title": "Raindrop Prelude · Ambient",
+    "base_title": "Raindrop Prelude",
+    "version_key": "version_2_ambient",
+    "scene": "rainy_street",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_025": {
+    "song_title": "Waltz Op.64 No.2 · Lo-Fi",
+    "base_title": "Waltz Op.64 No.2",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_026": {
+    "song_title": "Waltz Op.64 No.2 · Ambient",
+    "base_title": "Waltz Op.64 No.2",
+    "version_key": "version_2_ambient",
+    "scene": "daytime_manhattan",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_027": {
+    "song_title": "Salut dAmour · Lo-Fi",
+    "base_title": "Salut dAmour",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Elgar",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_028": {
+    "song_title": "Salut dAmour · Ambient",
+    "base_title": "Salut dAmour",
+    "version_key": "version_2_ambient",
+    "scene": "brooklyn_waterfront",
+    "composer": "Elgar",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_029": {
+    "song_title": "Meditation from Thais · Ambient",
+    "base_title": "Meditation from Thais",
+    "version_key": "version_1_ambient",
+    "scene": "ferry_harbor",
+    "composer": "Massenet",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_030": {
+    "song_title": "Meditation from Thais · Lo-Fi",
+    "base_title": "Meditation from Thais",
+    "version_key": "version_2_lofi",
+    "scene": "ferry_harbor",
+    "composer": "Massenet",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_031": {
+    "song_title": "Largo from New World · Lo-Fi",
+    "base_title": "Largo from New World",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Dvorak",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_032": {
+    "song_title": "Largo from New World · Cinematic",
+    "base_title": "Largo from New World",
+    "version_key": "version_2_cinematic",
+    "scene": "skyline_timelapse",
+    "composer": "Dvorak",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_033": {
+    "song_title": "Morning Mood · Lo-Fi",
+    "base_title": "Morning Mood",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Grieg",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_034": {
+    "song_title": "Morning Mood · Ambient",
+    "base_title": "Morning Mood",
+    "version_key": "version_2_ambient",
+    "scene": "skyline_timelapse",
+    "composer": "Grieg",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_035": {
+    "song_title": "The Swan · Ambient",
+    "base_title": "The Swan",
+    "version_key": "version_1_ambient",
+    "scene": "ferry_harbor",
+    "composer": "Saint-Saens",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_036": {
+    "song_title": "The Swan · Lo-Fi",
+    "base_title": "The Swan",
+    "version_key": "version_2_lofi",
+    "scene": "ferry_harbor",
+    "composer": "Saint-Saens",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_037": {
+    "song_title": "Sicilienne · Lo-Fi",
+    "base_title": "Sicilienne",
+    "version_key": "version_1_lofi",
+    "scene": "hoboken_hudson",
+    "composer": "Faure",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_038": {
+    "song_title": "Sicilienne · Ambient",
+    "base_title": "Sicilienne",
+    "version_key": "version_2_ambient",
+    "scene": "hoboken_hudson",
+    "composer": "Faure",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_039": {
+    "song_title": "Adagio (slow strings) · Cinematic",
+    "base_title": "Adagio (slow strings)",
+    "version_key": "version_1_cinematic",
+    "scene": "night_driving",
+    "composer": "Albinoni",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_040": {
+    "song_title": "Adagio (slow strings) · Ambient",
+    "base_title": "Adagio (slow strings)",
+    "version_key": "version_2_ambient",
+    "scene": "night_driving",
+    "composer": "Albinoni",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_001": {
+    "song_title": "It Is Well with My Soul · Vocal",
+    "base_title": "It Is Well with My Soul",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Bliss",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_002": {
+    "song_title": "It Is Well with My Soul · Instrumental",
+    "base_title": "It Is Well with My Soul",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Bliss",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_003": {
+    "song_title": "Be Thou My Vision · Vocal",
+    "base_title": "Be Thou My Vision",
+    "version_key": "version_1_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_004": {
+    "song_title": "Be Thou My Vision · Instrumental",
+    "base_title": "Be Thou My Vision",
+    "version_key": "version_2_instrumental",
+    "scene": "skyline_timelapse",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_005": {
+    "song_title": "Holy Holy Holy · Vocal",
+    "base_title": "Holy Holy Holy",
+    "version_key": "version_1_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Dykes",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_006": {
+    "song_title": "Holy Holy Holy · Instrumental",
+    "base_title": "Holy Holy Holy",
+    "version_key": "version_2_instrumental",
+    "scene": "skyline_timelapse",
+    "composer": "Dykes",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_007": {
+    "song_title": "Great Is Thy Faithfulness · Vocal",
+    "base_title": "Great Is Thy Faithfulness",
+    "version_key": "version_1_vocal",
+    "scene": "governors_island",
+    "composer": "Runyan",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_008": {
+    "song_title": "Great Is Thy Faithfulness · Instrumental",
+    "base_title": "Great Is Thy Faithfulness",
+    "version_key": "version_2_instrumental",
+    "scene": "governors_island",
+    "composer": "Runyan",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_009": {
+    "song_title": "Come Thou Fount · Vocal",
+    "base_title": "Come Thou Fount",
+    "version_key": "version_1_vocal",
+    "scene": "brooklyn_waterfront",
+    "composer": "Wyeth",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_010": {
+    "song_title": "Come Thou Fount · Instrumental",
+    "base_title": "Come Thou Fount",
+    "version_key": "version_2_instrumental",
+    "scene": "brooklyn_waterfront",
+    "composer": "Wyeth",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_011": {
+    "song_title": "How Great Thou Art · Cinematic",
+    "base_title": "How Great Thou Art",
+    "version_key": "version_1_cinematic",
+    "scene": "skyline_timelapse",
+    "composer": "Swedish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_012": {
+    "song_title": "How Great Thou Art · Vocal",
+    "base_title": "How Great Thou Art",
+    "version_key": "version_2_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Swedish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_013": {
+    "song_title": "Abide with Me · Lo-Fi",
+    "base_title": "Abide with Me",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Monk",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_014": {
+    "song_title": "Abide with Me · Vocal",
+    "base_title": "Abide with Me",
+    "version_key": "version_2_vocal",
+    "scene": "night_driving",
+    "composer": "Monk",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_015": {
+    "song_title": "All Creatures of Our God · Vocal",
+    "base_title": "All Creatures of Our God",
+    "version_key": "version_1_vocal",
+    "scene": "governors_island",
+    "composer": "German Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_016": {
+    "song_title": "All Creatures of Our God · Instrumental",
+    "base_title": "All Creatures of Our God",
+    "version_key": "version_2_instrumental",
+    "scene": "governors_island",
+    "composer": "German Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_017": {
+    "song_title": "Praise to the Lord · Vocal",
+    "base_title": "Praise to the Lord",
+    "version_key": "version_1_vocal",
+    "scene": "daytime_manhattan",
+    "composer": "German Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_018": {
+    "song_title": "Praise to the Lord · Instrumental",
+    "base_title": "Praise to the Lord",
+    "version_key": "version_2_instrumental",
+    "scene": "daytime_manhattan",
+    "composer": "German Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_019": {
+    "song_title": "Crown Him with Many Crowns · Vocal",
+    "base_title": "Crown Him with Many Crowns",
+    "version_key": "version_1_vocal",
+    "scene": "daytime_manhattan",
+    "composer": "Elvey",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_020": {
+    "song_title": "Crown Him with Many Crowns · Instrumental",
+    "base_title": "Crown Him with Many Crowns",
+    "version_key": "version_2_instrumental",
+    "scene": "daytime_manhattan",
+    "composer": "Elvey",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_021": {
+    "song_title": "O Come All Ye Faithful · Instrumental",
+    "base_title": "O Come All Ye Faithful",
+    "version_key": "version_1_instrumental",
+    "scene": "skyline_timelapse",
+    "composer": "Wade",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_022": {
+    "song_title": "O Come All Ye Faithful · Vocal",
+    "base_title": "O Come All Ye Faithful",
+    "version_key": "version_2_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Wade",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_023": {
+    "song_title": "Joyful Joyful · Vocal",
+    "base_title": "Joyful Joyful",
+    "version_key": "version_1_vocal",
+    "scene": "daytime_manhattan",
+    "composer": "Beethoven",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_024": {
+    "song_title": "Joyful Joyful · Instrumental",
+    "base_title": "Joyful Joyful",
+    "version_key": "version_2_instrumental",
+    "scene": "daytime_manhattan",
+    "composer": "Beethoven",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_025": {
+    "song_title": "Fairest Lord Jesus · Vocal",
+    "base_title": "Fairest Lord Jesus",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Silesian Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_026": {
+    "song_title": "Fairest Lord Jesus · Instrumental",
+    "base_title": "Fairest Lord Jesus",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Silesian Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_027": {
+    "song_title": "When I Survey the Cross · Lo-Fi",
+    "base_title": "When I Survey the Cross",
+    "version_key": "version_1_lofi",
+    "scene": "rainy_street",
+    "composer": "Mason",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_028": {
+    "song_title": "When I Survey the Cross · Vocal",
+    "base_title": "When I Survey the Cross",
+    "version_key": "version_2_vocal",
+    "scene": "rainy_street",
+    "composer": "Mason",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_029": {
+    "song_title": "Doxology Old Hundredth · Vocal",
+    "base_title": "Doxology Old Hundredth",
+    "version_key": "version_1_vocal",
+    "scene": "skyline_timelapse",
+    "composer": "Bourgeois",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "hymn/hymn_030": {
+    "song_title": "Doxology Old Hundredth · Instrumental",
+    "base_title": "Doxology Old Hundredth",
+    "version_key": "version_2_instrumental",
+    "scene": "skyline_timelapse",
+    "composer": "Bourgeois",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_001": {
+    "song_title": "The Water Is Wide · Vocal",
+    "base_title": "The Water Is Wide",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_002": {
+    "song_title": "The Water Is Wide · Instrumental",
+    "base_title": "The Water Is Wide",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_003": {
+    "song_title": "Wayfaring Stranger · Vocal",
+    "base_title": "Wayfaring Stranger",
+    "version_key": "version_1_vocal",
+    "scene": "hoboken_hudson",
+    "composer": "American Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_004": {
+    "song_title": "Wayfaring Stranger · Instrumental",
+    "base_title": "Wayfaring Stranger",
+    "version_key": "version_2_instrumental",
+    "scene": "hoboken_hudson",
+    "composer": "American Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_005": {
+    "song_title": "Down by the Salley Gardens · Vocal",
+    "base_title": "Down by the Salley Gardens",
+    "version_key": "version_1_vocal",
+    "scene": "brooklyn_waterfront",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_006": {
+    "song_title": "Down by the Salley Gardens · Instrumental",
+    "base_title": "Down by the Salley Gardens",
+    "version_key": "version_2_instrumental",
+    "scene": "brooklyn_waterfront",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_007": {
+    "song_title": "She Moved Through the Fair · Vocal",
+    "base_title": "She Moved Through the Fair",
+    "version_key": "version_1_vocal",
+    "scene": "rainy_street",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_008": {
+    "song_title": "She Moved Through the Fair · Instrumental",
+    "base_title": "She Moved Through the Fair",
+    "version_key": "version_2_instrumental",
+    "scene": "rainy_street",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_009": {
+    "song_title": "Loch Lomond · Vocal",
+    "base_title": "Loch Lomond",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_010": {
+    "song_title": "Loch Lomond · Instrumental",
+    "base_title": "Loch Lomond",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_011": {
+    "song_title": "Star of the County Down · Vocal",
+    "base_title": "Star of the County Down",
+    "version_key": "version_1_vocal",
+    "scene": "daytime_manhattan",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_012": {
+    "song_title": "Star of the County Down · Instrumental",
+    "base_title": "Star of the County Down",
+    "version_key": "version_2_instrumental",
+    "scene": "daytime_manhattan",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_013": {
+    "song_title": "The Last Rose of Summer · Vocal",
+    "base_title": "The Last Rose of Summer",
+    "version_key": "version_1_vocal",
+    "scene": "brooklyn_waterfront",
+    "composer": "Moore",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_014": {
+    "song_title": "The Last Rose of Summer · Instrumental",
+    "base_title": "The Last Rose of Summer",
+    "version_key": "version_2_instrumental",
+    "scene": "brooklyn_waterfront",
+    "composer": "Moore",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_015": {
+    "song_title": "Black Is the Colour · Vocal",
+    "base_title": "Black Is the Colour",
+    "version_key": "version_1_vocal",
+    "scene": "night_driving",
+    "composer": "Appalachian Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_016": {
+    "song_title": "Black Is the Colour · Instrumental",
+    "base_title": "Black Is the Colour",
+    "version_key": "version_2_instrumental",
+    "scene": "night_driving",
+    "composer": "Appalachian Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_017": {
+    "song_title": "Red Is the Rose · Vocal",
+    "base_title": "Red Is the Rose",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_018": {
+    "song_title": "Red Is the Rose · Instrumental",
+    "base_title": "Red Is the Rose",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_019": {
+    "song_title": "Skye Boat Song · Vocal",
+    "base_title": "Skye Boat Song",
+    "version_key": "version_1_vocal",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_020": {
+    "song_title": "Skye Boat Song · Instrumental",
+    "base_title": "Skye Boat Song",
+    "version_key": "version_2_instrumental",
+    "scene": "ferry_harbor",
+    "composer": "Scottish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_021": {
+    "song_title": "Wild Mountain Thyme · Vocal",
+    "base_title": "Wild Mountain Thyme",
+    "version_key": "version_1_vocal",
+    "scene": "governors_island",
+    "composer": "Scottish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_022": {
+    "song_title": "Wild Mountain Thyme · Instrumental",
+    "base_title": "Wild Mountain Thyme",
+    "version_key": "version_2_instrumental",
+    "scene": "governors_island",
+    "composer": "Scottish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_023": {
+    "song_title": "Carrickfergus · Vocal",
+    "base_title": "Carrickfergus",
+    "version_key": "version_1_vocal",
+    "scene": "hoboken_hudson",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_024": {
+    "song_title": "Carrickfergus · Instrumental",
+    "base_title": "Carrickfergus",
+    "version_key": "version_2_instrumental",
+    "scene": "hoboken_hudson",
+    "composer": "Irish Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "folk/folk_025": {
+    "song_title": "The Parting Glass",
+    "base_title": "The Parting Glass",
+    "version_key": "version_1_vocal",
+    "scene": "night_driving",
+    "composer": "Irish Traditional",
+    "no_vocals": false,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_001": {
+    "song_title": "The Entertainer",
+    "base_title": "The Entertainer",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Joplin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_002": {
+    "song_title": "Maple Leaf Rag",
+    "base_title": "Maple Leaf Rag",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Joplin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_003": {
+    "song_title": "Solace",
+    "base_title": "Solace",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Joplin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_004": {
+    "song_title": "St. Louis Blues",
+    "base_title": "St. Louis Blues",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Handy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_005": {
+    "song_title": "The Memphis Blues",
+    "base_title": "The Memphis Blues",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Handy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_006": {
+    "song_title": "After Youve Gone",
+    "base_title": "After Youve Gone",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Creamer Layton",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_007": {
+    "song_title": "Bill Bailey",
+    "base_title": "Bill Bailey",
+    "version_key": "version_1_swing",
+    "scene": "daytime_manhattan",
+    "composer": "Cannon",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_008": {
+    "song_title": "Some of These Days",
+    "base_title": "Some of These Days",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Brooks",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_009": {
+    "song_title": "Alexanders Ragtime Band",
+    "base_title": "Alexanders Ragtime Band",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Berlin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_010": {
+    "song_title": "Down Hearted Blues",
+    "base_title": "Down Hearted Blues",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Hunter",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_011": {
+    "song_title": "Limehouse Blues",
+    "base_title": "Limehouse Blues",
+    "version_key": "version_1_lofi",
+    "scene": "rainy_street",
+    "composer": "Braham",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_012": {
+    "song_title": "Avalon",
+    "base_title": "Avalon",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Rose",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_013": {
+    "song_title": "When Youre Smiling",
+    "base_title": "When Youre Smiling",
+    "version_key": "version_1_swing",
+    "scene": "governors_island",
+    "composer": "Fisher",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_014": {
+    "song_title": "Sweet Georgia Brown",
+    "base_title": "Sweet Georgia Brown",
+    "version_key": "version_1_ragtime",
+    "scene": "daytime_manhattan",
+    "composer": "Bernie Pinkard",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_015": {
+    "song_title": "St James Infirmary",
+    "base_title": "St James Infirmary",
+    "version_key": "version_1_blues_ambient",
+    "scene": "ferry_harbor",
+    "composer": "Primrose",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_016": {
+    "song_title": "Yes Sir Thats My Baby",
+    "base_title": "Yes Sir Thats My Baby",
+    "version_key": "version_1_swing",
+    "scene": "governors_island",
+    "composer": "Donaldson",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_017": {
+    "song_title": "Carolina in the Morning",
+    "base_title": "Carolina in the Morning",
+    "version_key": "version_1_ragtime",
+    "scene": "skyline_timelapse",
+    "composer": "Donaldson",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_018": {
+    "song_title": "The Sheik of Araby",
+    "base_title": "The Sheik of Araby",
+    "version_key": "version_1_night",
+    "scene": "night_driving",
+    "composer": "Smith",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_019": {
+    "song_title": "Chinatown My Chinatown",
+    "base_title": "Chinatown My Chinatown",
+    "version_key": "version_1_ragtime",
+    "scene": "daytime_manhattan",
+    "composer": "Schwartz",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_020": {
+    "song_title": "Darktown Strutters Ball",
+    "base_title": "Darktown Strutters Ball",
+    "version_key": "version_1_swing",
+    "scene": "daytime_manhattan",
+    "composer": "Smith",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_021": {
+    "song_title": "I Aint Got Nobody",
+    "base_title": "I Aint Got Nobody",
+    "version_key": "version_1_blues",
+    "scene": "rainy_street",
+    "composer": "Williams",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_022": {
+    "song_title": "Wabash Blues",
+    "base_title": "Wabash Blues",
+    "version_key": "version_1_blues",
+    "scene": "ferry_harbor",
+    "composer": "Muir Ringle",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_023": {
+    "song_title": "Jazz Me Blues",
+    "base_title": "Jazz Me Blues",
+    "version_key": "version_1_groove",
+    "scene": "brooklyn_waterfront",
+    "composer": "Delaney",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_024": {
+    "song_title": "Royal Garden Blues",
+    "base_title": "Royal Garden Blues",
+    "version_key": "version_1_hot",
+    "scene": "hoboken_hudson",
+    "composer": "Williams",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_025": {
+    "song_title": "Tiger Rag",
+    "base_title": "Tiger Rag",
+    "version_key": "version_1_dixie",
+    "scene": "daytime_manhattan",
+    "composer": "LaRocca",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_026": {
+    "song_title": "When the Saints Go Marching In",
+    "base_title": "When the Saints Go Marching In",
+    "version_key": "version_1_brass",
+    "scene": "ferry_harbor",
+    "composer": "Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_027": {
+    "song_title": "Careless Love",
+    "base_title": "Careless Love",
+    "version_key": "version_1_ballad",
+    "scene": "brooklyn_waterfront",
+    "composer": "Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_028": {
+    "song_title": "Frankie and Johnny",
+    "base_title": "Frankie and Johnny",
+    "version_key": "version_1_blues",
+    "scene": "rainy_street",
+    "composer": "Traditional",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_029": {
+    "song_title": "Aint She Sweet",
+    "base_title": "Aint She Sweet",
+    "version_key": "version_1_swing",
+    "scene": "governors_island",
+    "composer": "Ager",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_030": {
+    "song_title": "Bye Bye Blackbird",
+    "base_title": "Bye Bye Blackbird",
+    "version_key": "version_1_ballad",
+    "scene": "hoboken_hudson",
+    "composer": "Henderson",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_031": {
+    "song_title": "Someone to Watch Over Me",
+    "base_title": "Someone to Watch Over Me",
+    "version_key": "version_1_ballad",
+    "scene": "skyline_timelapse",
+    "composer": "Gershwin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "jazz/jazz_032": {
+    "song_title": "Indian Love Call",
+    "base_title": "Indian Love Call",
+    "version_key": "version_1_cinematic",
+    "scene": "ferry_harbor",
+    "composer": "Friml",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_041": {
+    "song_title": "Arabesque No.1 · Lo-Fi",
+    "base_title": "Arabesque No.1",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Debussy",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_042": {
+    "song_title": "Gymnopedie No.3 · Ambient",
+    "base_title": "Gymnopedie No.3",
+    "version_key": "version_1_ambient",
+    "scene": "rainy_street",
+    "composer": "Satie",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_043": {
+    "song_title": "Gnossienne No.3 · Lo-Fi",
+    "base_title": "Gnossienne No.3",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Satie",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_044": {
+    "song_title": "Traumerei · Lo-Fi",
+    "base_title": "Traumerei",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Schumann",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_045": {
+    "song_title": "Berceuse Op.57 · Ambient",
+    "base_title": "Berceuse Op.57",
+    "version_key": "version_1_ambient",
+    "scene": "skyline_timelapse",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_046": {
+    "song_title": "Nocturne Op.55 No.1 · Lo-Fi",
+    "base_title": "Nocturne Op.55 No.1",
+    "version_key": "version_1_lofi",
+    "scene": "night_driving",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_047": {
+    "song_title": "Fantaisie-Impromptu · Ambient",
+    "base_title": "Fantaisie-Impromptu",
+    "version_key": "version_1_ambient",
+    "scene": "skyline_timelapse",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_048": {
+    "song_title": "Tristesse Etude · Lo-Fi",
+    "base_title": "Tristesse Etude",
+    "version_key": "version_1_lofi",
+    "scene": "brooklyn_waterfront",
+    "composer": "Chopin",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_049": {
+    "song_title": "Un Sospiro · Ambient",
+    "base_title": "Un Sospiro",
+    "version_key": "version_1_ambient",
+    "scene": "hoboken_hudson",
+    "composer": "Liszt",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_050": {
+    "song_title": "Impromptu Op.90 No.3 · Lo-Fi",
+    "base_title": "Impromptu Op.90 No.3",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Schubert",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_051": {
+    "song_title": "Moment Musical No.3 · Lo-Fi",
+    "base_title": "Moment Musical No.3",
+    "version_key": "version_1_lofi",
+    "scene": "daytime_manhattan",
+    "composer": "Schubert",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_052": {
+    "song_title": "Serenade Standchen · Ambient",
+    "base_title": "Serenade Standchen",
+    "version_key": "version_1_ambient",
+    "scene": "brooklyn_waterfront",
+    "composer": "Schubert",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_053": {
+    "song_title": "Mozart Andante K545 · Lo-Fi",
+    "base_title": "Mozart Andante K545",
+    "version_key": "version_1_lofi",
+    "scene": "skyline_timelapse",
+    "composer": "Mozart",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_054": {
+    "song_title": "Elvira Madigan Andante · Cinematic",
+    "base_title": "Elvira Madigan Andante",
+    "version_key": "version_1_cinematic",
+    "scene": "ferry_harbor",
+    "composer": "Mozart",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  },
+  "classical/classical_055": {
+    "song_title": "Song Without Words Op.19 · Lo-Fi",
+    "base_title": "Song Without Words Op.19",
+    "version_key": "version_1_lofi",
+    "scene": "hoboken_hudson",
+    "composer": "Mendelssohn",
+    "no_vocals": true,
+    "skip_lyrics_check": true
+  }
+}

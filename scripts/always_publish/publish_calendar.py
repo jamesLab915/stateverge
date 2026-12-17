@@ -22,8 +22,9 @@ def _combine(d: date, t: time) -> datetime:
 
 
 def is_special_long_day(d: date, every_n: int) -> bool:
+    # every_n < 1 means special/extended long cadence is disabled.
     if every_n < 1:
-        every_n = 3
+        return False
     epoch = date(1970, 1, 1)
     return ((d - epoch).days % every_n) == 0
 
@@ -38,7 +39,7 @@ def next_slot_after(now: datetime, slot_time: time) -> datetime:
 def build_calendar(cfg: dict[str, Any], *, on_date: date | None = None, now: datetime | None = None) -> dict[str, Any]:
     d = on_date or date.today()
     now = now or datetime.now()
-    every_n = int(cfg.get("long_special_every_days") or 3)
+    every_n = int(cfg.get("long_special_every_days", 3))
     long_daily = _parse_hhmm(str(cfg.get("long_daily_time") or "10:00")) or time(10, 0)
     long_special = _parse_hhmm(str(cfg.get("long_special_time") or "16:00")) or time(16, 0)
     shorts_times_raw = cfg.get("shorts_times") or ["09:30", "13:30", "17:30", "21:30"]

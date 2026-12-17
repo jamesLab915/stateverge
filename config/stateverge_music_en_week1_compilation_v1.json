@@ -1,0 +1,41 @@
+{
+  "version": "stateverge_music_en_week1_compilation_v1",
+  "id": "healing_grace_45m_flagship",
+  "target_duration_sec": 2700,
+  "crossfade_sec": 2.0,
+  "gap_black_sec": 2.0,
+  "title_card_font": "Cormorant Garamond",
+  "youtube_title": "Healing Grace · 45 Minutes of Quiet Songs for Rest | Original Music · Real NYC",
+  "youtube_description_file": "data/youtube_music_en_playlists/healing_grace_45m_description.txt",
+  "pinned_comment": "this one is for the ones who are tired tonight.\nyou don't have to do anything with this music.\njust let it be here with you. 🌃",
+  "publish_utc": "23:00",
+  "publish_day_offset": 3,
+  "thumbnail_mood": "hoboken_night_empire_state",
+  "footage_segments": [
+    {"start_sec": 0, "end_sec": 900, "pool": "hoboken_night", "label": "Hoboken night Manhattan (A)"},
+    {"start_sec": 900, "end_sec": 1800, "pool": "ferry_harbor_night", "label": "Ferry / harbor night"},
+    {"start_sec": 1800, "end_sec": 2700, "pool": "hoboken_night", "label": "Hoboken night (B)"}
+  ],
+  "footage_search_dirs": [
+    "/Volumes/SV_CACHE/ferry"
+  ],
+  "output_dir": "/Volumes/SV_CACHE/renders/stateverge_music_compilations_v2",
+  "output_basename": "healing_grace_45m_flagship",
+  "tracks": [
+    {"position": 1, "category": "fiona_sv_v2_grace_carries_you", "index": 1, "voice": "Fiona-SV", "role": "warm_open"},
+    {"position": 2, "category": "james_sv_v2_harbor_light", "index": 1, "voice": "James-SV", "role": "settle"},
+    {"position": 3, "category": "fiona_sv_v2_grace_carries_you", "index": 2, "voice": "Fiona-SV", "role": "return"},
+    {"position": 4, "category": "james_sv_v2_harbor_light", "index": 2, "voice": "James-SV", "role": "deepen"},
+    {"position": 5, "category": "fiona_sv_v2_grace_carries_you", "index": 3, "voice": "Fiona-SV", "role": "stable"},
+    {"position": 6, "category": "james_sv_v2_harbor_light", "index": 3, "voice": "James-SV", "role": "low_register"},
+    {"position": 7, "category": "fiona_sv_v2_grace_carries_you", "index": 4, "voice": "Fiona-SV", "role": "highlight"},
+    {"position": 8, "category": "james_sv_v2_harbor_light", "index": 4, "voice": "James-SV", "role": "still_center"},
+    {"position": 9, "category": "fiona_sv_v2_grace_carries_you", "index": 5, "voice": "Fiona-SV", "role": "reawaken"},
+    {"position": 10, "category": "james_sv_v2_harbor_light", "index": 5, "voice": "James-SV", "role": "emotion"},
+    {"position": 11, "category": "fiona_sv_v2_grace_carries_you", "index": 6, "voice": "Fiona-SV", "role": "transition"},
+    {"position": 12, "category": "james_sv_v2_harbor_light", "index": 6, "voice": "James-SV", "role": "near_close"},
+    {"position": 13, "category": "fiona_sv_v2_grace_carries_you", "index": 7, "voice": "Fiona-SV", "role": "penultimate"},
+    {"position": 14, "category": "james_sv_v2_harbor_light", "index": 7, "voice": "James-SV", "role": "gentlest"},
+    {"position": 15, "category": "fiona_sv_v2_grace_carries_you", "index": 8, "voice": "Fiona-SV", "role": "close"}
+  ]
+}

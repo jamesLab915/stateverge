@@ -1,0 +1,39 @@
+{
+  "version": "video_training_agent_v1",
+  "note": "Hands-off video training orchestrator. Never uploads or publishes.",
+  "forbid_upload": true,
+  "forbid_publish": true,
+  "paths": {
+    "status": "data/video_training/status.json",
+    "reports_dir": "data/video_training/reports",
+    "dataset": "data/video_training/datasets/editor_preference_latest.json",
+    "models_dir": "data/video_training/models",
+    "candidate_model": "data/video_training/models/editor_ranker_candidate.json",
+    "production_pointer": "data/video_training/models/production.json",
+    "production_model": "data/video_training/models/editor_ranker_production.json",
+    "backup_dir": "data/video_training/models/backups",
+    "inbox_csv": "data/edit_agent/inbox",
+    "edit_learning_config": "config/edit_learning_agent_v1.json"
+  },
+  "analytics": {
+    "enabled": true,
+    "max_videos": 120,
+    "views_good_min": 80,
+    "views_bad_max": 25
+  },
+  "editor_ranker": {
+    "min_train_rows": 40,
+    "holdout_ratio": 0.2,
+    "seed": 42,
+    "allow_auto_promote": true,
+    "min_accuracy_delta": 0.005,
+    "min_holdout_accuracy": 0.55
+  },
+  "driving_value": {
+    "run_train": true,
+    "prefer_incremental": true
+  },
+  "clip_window": {
+    "run_train": true
+  }
+}

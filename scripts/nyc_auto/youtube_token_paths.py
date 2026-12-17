@@ -17,9 +17,20 @@ from stateverge_paths import CODE_ROOT  # noqa: E402
 # Official paths (STATEVERGE_ROOT / ziweizhang StateVerge repo)
 OFFICIAL_LONG_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token.json"
 OFFICIAL_SHORTS_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_shorts.json"
-# Repurposed: former Real NYC Shorts OAuth slot → 张子维 Ziwei Zhang 国语 MV 频道
+# StateVerge Light YouTube channel (formerly Real NYC Shorts)
+OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH: Path = OFFICIAL_SHORTS_TOKEN_PATH
+# Legacy path never created on disk; StateVerge Light uses token_shorts.json
+OFFICIAL_NYC_SHORTS_TOKEN_PATH: Path = OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH
+# Deprecated aliases (国语音乐 / 张子维 — incorrect branding)
 OFFICIAL_ZHANG_ZIWEI_TOKEN_PATH: Path = OFFICIAL_SHORTS_TOKEN_PATH
+OFFICIAL_GUOYU_MUSIC_TOKEN_PATH: Path = OFFICIAL_SHORTS_TOKEN_PATH
 OFFICIAL_MUSIC_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_music.json"
+OFFICIAL_MUSIC_ZH_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_music_zh.json"
+OFFICIAL_PD_CLASSIC_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_public_domain_classic.json"
+# 名作背后 (Behind the Masterpiece) — 中文艺术解说频道
+OFFICIAL_MINGZUO_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_mingzuo.json"
+# StateVerge Relax & Sleep channel (independent ambient/sleep line)
+OFFICIAL_SLEEP_TOKEN_PATH: Path = CODE_ROOT / "data" / "youtube" / "token_sleep.json"
 OFFICIAL_CLIENT_SECRETS_PATH: Path = CODE_ROOT / ".secrets" / "youtube" / "client_secrets.json"
 LEGACY_LONG_TOKEN_PATH: Path = CODE_ROOT / ".secrets" / "youtube" / "token.json"
 
@@ -52,8 +63,62 @@ def resolve_music_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]
     return official, warnings
 
 
+def resolve_music_zh_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Resolve StateVerge Music 国语 channel token (``token_music_zh.json`` only)."""
+    warnings: list[str] = []
+    if cli_token is not None:
+        return cli_token.expanduser().resolve(), warnings
+    official = OFFICIAL_MUSIC_ZH_TOKEN_PATH.expanduser().resolve()
+    return official, warnings
+
+
+def resolve_pd_classic_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Resolve StateVerge Public Domain Classic channel token."""
+    warnings: list[str] = []
+    if cli_token is not None:
+        return cli_token.expanduser().resolve(), warnings
+    official = OFFICIAL_PD_CLASSIC_TOKEN_PATH.expanduser().resolve()
+    return official, warnings
+
+
+def resolve_mingzuo_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Resolve 名作背后 channel token (``token_mingzuo.json`` only)."""
+    warnings: list[str] = []
+    if cli_token is not None:
+        return cli_token.expanduser().resolve(), warnings
+    return OFFICIAL_MINGZUO_TOKEN_PATH.expanduser().resolve(), warnings
+
+
+def resolve_sleep_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Resolve StateVerge Relax & Sleep channel token (``token_sleep.json`` only)."""
+    warnings: list[str] = []
+    if cli_token is not None:
+        return cli_token.expanduser().resolve(), warnings
+    official = OFFICIAL_SLEEP_TOKEN_PATH.expanduser().resolve()
+    return official, warnings
+
+
+def resolve_stateverge_light_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Resolve StateVerge Light YouTube channel token (``token_shorts.json``)."""
+    warnings: list[str] = []
+    if cli_token is not None:
+        return cli_token.expanduser().resolve(), warnings
+    official = OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH.expanduser().resolve()
+    return official, warnings
+
+
+def resolve_nyc_shorts_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Legacy alias → StateVerge Light (``token_shorts.json``)."""
+    return resolve_stateverge_light_upload_token(cli_token)
+
+
+def resolve_guoyu_music_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
+    """Deprecated alias → StateVerge Light (``token_shorts.json``)."""
+    return resolve_stateverge_light_upload_token(cli_token)
+
+
 def resolve_zhang_ziwei_upload_token(cli_token: Path | None) -> tuple[Path, list[str]]:
-    """Resolve 张子维 channel token (``token_shorts.json`` repurposed slot)."""
+    """Deprecated alias → StateVerge Light (``token_shorts.json``)."""
     warnings: list[str] = []
     if cli_token is not None:
         return cli_token.expanduser().resolve(), warnings
@@ -89,3 +154,39 @@ def music_token_invalid_grant_fix_command() -> str:
         f"--client-secrets {OFFICIAL_CLIENT_SECRETS_PATH} "
         f"--token {OFFICIAL_MUSIC_TOKEN_PATH}"
     )
+
+
+def music_zh_token_invalid_grant_fix_command() -> str:
+    return (
+        "python3 scripts/nyc_auto/youtube_auth_music_zh.py "
+        f"--client-secrets {OFFICIAL_CLIENT_SECRETS_PATH} "
+        f"--token {OFFICIAL_MUSIC_ZH_TOKEN_PATH}"
+    )
+
+
+def pd_classic_token_invalid_grant_fix_command() -> str:
+    return (
+        "python3 scripts/nyc_auto/youtube_auth_public_domain_classic.py "
+        f"--client-secrets {OFFICIAL_CLIENT_SECRETS_PATH} "
+        f"--token {OFFICIAL_PD_CLASSIC_TOKEN_PATH}"
+    )
+
+
+def sleep_token_invalid_grant_fix_command() -> str:
+    return (
+        "python3 scripts/nyc_auto/youtube_auth_sleep.py "
+        f"--client-secrets {OFFICIAL_CLIENT_SECRETS_PATH} "
+        f"--token {OFFICIAL_SLEEP_TOKEN_PATH}"
+    )
+
+
+def stateverge_light_token_invalid_grant_fix_command() -> str:
+    return (
+        "python3 scripts/nyc_auto/youtube_auth_nyc_shorts.py "
+        f"--client-secrets {OFFICIAL_CLIENT_SECRETS_PATH} "
+        f"--token {OFFICIAL_STATEVERGE_LIGHT_TOKEN_PATH}"
+    )
+
+
+def nyc_shorts_token_invalid_grant_fix_command() -> str:
+    return stateverge_light_token_invalid_grant_fix_command()

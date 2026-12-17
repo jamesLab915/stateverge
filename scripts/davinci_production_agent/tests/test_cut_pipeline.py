@@ -14,7 +14,7 @@ from davinci_production_agent.cut_pipeline import forbid_ffmpeg_copy_trim, is_ip
 
 
 def test_iphone_vfr_detected():
-    p = Path("/Volumes/SV_TRANSFER/00_INBOX/iphone/video169/foo.MOV")
+    p = Path("/Volumes/SV_CACHE/inbox/video169/foo.MOV")
     assert is_iphone_vfr_source(p)
     guard = forbid_ffmpeg_copy_trim(p)
     assert guard["blocked"] is True

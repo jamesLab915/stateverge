@@ -518,7 +518,8 @@ def sort_probe_pass_prefer_clean_real_sound(
 
 
 def _long_default_raw_scan_roots(xfer: Path, cache: Path) -> list[Path]:
-    return [xfer / "00_INBOX" / "iphone", cache / "inbox"]
+    _ = xfer
+    return [cache / "inbox"]
 
 
 def _long_extra_raw_source_roots_from_env(warnings: list[str]) -> list[Path]:
@@ -539,7 +540,7 @@ def _long_extra_raw_source_roots_from_env(warnings: list[str]) -> list[Path]:
 def count_non_video169_inbox_long_videos_excluded(xfer: Path, cache: Path, warnings: list[str]) -> int:
     """Count video files under iphone + SV_CACHE inbox that are not allowed Long ``video169`` paths."""
     n = 0
-    for base in (xfer / "00_INBOX" / "iphone", cache / "inbox"):
+    for base in (cache / "inbox",):
         if not base.is_dir():
             continue
         for p in _list_video_files(base, warnings):
@@ -2815,7 +2816,9 @@ def main() -> int:
         str(rs_report_data.get("status") or "") if rs_report_data else ("report_missing" if (next_video and selected_is_clean_rs) else "")
     )
     base_out["REAL_SOUND_CLEANUP_OUTPUT"] = (
-        str(rs_report_data.get("output_path") or next_video or "") if (next_video and selected_is_clean_rs) else ""
+        str((rs_report_data.get("output_path") if rs_report_data else None) or next_video or "")
+        if (next_video and selected_is_clean_rs)
+        else ""
     )
     base_out["REAL_SOUND_CLEANUP_REPORT"] = str(rs_report_path) if rs_report_path else ""
     base_out["dedupe_summary"] = dedupe_summary

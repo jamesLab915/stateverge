@@ -1,0 +1,48 @@
+{
+  "version": "stateverge_cn_sources_v1",
+  "notes": "RSS URL 是当前最佳猜测，媒体近年经常收紧/变更RSS，实际存活率靠 source_health 表观察后再调整。X 源（type=x_user）目前因 X API 账号 credits depleted 无法拉取，ingest 会记录 health=blocked_billing，等账号充值后自动生效，无需改代码。",
+  "tier1_official": [
+    {"id": "whitehouse_actions_rss", "type": "rss", "name": "White House Presidential Actions", "url": "https://www.whitehouse.gov/presidential-actions/feed/", "weight": 100},
+    {"id": "federal_register_rss", "type": "rss", "name": "Federal Register (current documents)", "url": "https://www.federalregister.gov/documents/current.rss", "weight": 95},
+    {"id": "state_dept_rss", "type": "rss", "name": "U.S. Department of State — Press Releases", "url": "https://www.state.gov/rss-feeds/press-releases/feed/", "weight": 90},
+    {"id": "dhs_rss", "type": "rss", "name": "DHS News Releases", "url": "https://www.dhs.gov/news-releases/rss.xml", "weight": 85},
+    {"id": "doj_rss", "type": "rss", "name": "DOJ Press Releases", "url": "https://www.justice.gov/news/rss?type=press_release", "weight": 90},
+    {"id": "treasury_rss", "type": "rss", "name": "U.S. Treasury Press Releases", "url": "https://home.treasury.gov/rss/press-releases", "weight": 85},
+    {"id": "whitehouse_x", "type": "x_user", "name": "The White House (X)", "handle": "WhiteHouse", "weight": 100},
+    {"id": "potus_x", "type": "x_user", "name": "POTUS (X)", "handle": "POTUS", "weight": 100}
+  ],
+  "tier2_media": [
+    {"id": "reuters_rss", "type": "rss", "name": "Reuters — World News", "url": "https://feeds.reuters.com/reuters/topNews", "weight": 90},
+    {"id": "ap_rss", "type": "rss", "name": "AP News — Top News", "url": "https://rsshub.app/apnews/topics/apf-topnews", "weight": 90},
+    {"id": "bbc_us_rss", "type": "rss", "name": "BBC — US & Canada", "url": "http://feeds.bbci.co.uk/news/world/us_canada/rss.xml", "weight": 85},
+    {"id": "nyt_politics_rss", "type": "rss", "name": "NYT — Politics", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml", "weight": 88},
+    {"id": "nyt_home_rss", "type": "rss", "name": "NYT — Home Page", "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", "weight": 85},
+    {"id": "wsj_world_rss", "type": "rss", "name": "WSJ — World News", "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml", "weight": 85},
+    {"id": "foxnews_politics_rss", "type": "rss", "name": "Fox News — Politics", "url": "https://moxie.foxnews.com/google-publisher/politics.xml", "weight": 75},
+    {"id": "cnn_topstories_rss", "type": "rss", "name": "CNN — Top Stories", "url": "http://rss.cnn.com/rss/cnn_topstories.rss", "weight": 80},
+    {"id": "nbcnews_rss", "type": "rss", "name": "NBC News — Top Stories", "url": "http://feeds.nbcnews.com/nbcnews/public/news", "weight": 78},
+    {"id": "abcnews_rss", "type": "rss", "name": "ABC News — Top Stories", "url": "https://abcnews.go.com/abcnews/topstories", "weight": 78},
+    {"id": "cbsnews_politics_rss", "type": "rss", "name": "CBS News — Politics", "url": "https://www.cbsnews.com/latest/rss/politics", "weight": 78}
+  ],
+  "tier3_x_figures": [
+    {"id": "trump_x", "type": "x_user", "name": "Donald J. Trump", "handle": "realDonaldTrump", "weight": 70},
+    {"id": "elonmusk_x", "type": "x_user", "name": "Elon Musk", "handle": "elonmusk", "weight": 65},
+    {"id": "openai_x", "type": "x_user", "name": "OpenAI", "handle": "OpenAI", "weight": 60},
+    {"id": "sama_x", "type": "x_user", "name": "Sam Altman", "handle": "sama", "weight": 55}
+  ],
+  "heat_scoring": {
+    "components": ["multi_source_count", "growth_rate", "source_weight", "person_weight", "keyword_importance", "freshness_decay"],
+    "bands": {
+      "0_39": "discard_or_watch",
+      "40_59": "create_event_no_llm",
+      "60_74": "ready_for_llm",
+      "75_100": "high_priority"
+    },
+    "fast_track_rule": "同一事件 15-30 分钟内被 >=3 个独立高质量来源(tier1或tier2)报道 -> 直接进入 ready_for_llm，无视互动量"
+  },
+  "llm_budget": {
+    "daily_soft_limit_usd": 3,
+    "daily_hard_stop_usd": 5,
+    "call_policy": "事件首次越过60分阈值触发一次LLM调用；同事件后续相似条目只挂 event_id，不重新调用；只有 material_change=true 才允许重新调用"
+  }
+}

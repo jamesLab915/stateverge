@@ -1,0 +1,60 @@
+# Trend Drive MV — Suno originals + ferry / NYC skyline visuals
+channel_name: Trend Drive MV
+tagline: Trend-inspired driving music · Suno originals · Ferry & Skyline · NYC
+root_dir: /Volumes/SV_BACKUP/trend_drive
+
+music_dir: /Volumes/SV_BACKUP/trend_drive/suno
+# MV footage: ferry harbor + graded skyline/timelapse (root-only scan, same as EN music MV)
+video_sources:
+  - /Volumes/SV_CACHE/ferry
+  - /Volumes/SV_CACHE/mv素材
+video_sources_root_only:
+  - /Volumes/SV_CACHE/ferry
+  - /Volumes/SV_CACHE/mv素材
+
+# Suno clips ~1–3 min → extend for long-form MV (Shorts can skip via shorts_max)
+min_mv_duration_sec: 300
+max_mv_duration_sec: 600
+shorts_max_duration_sec: 0
+audio_extend_mode: stitch_category
+
+output_dir: /Volumes/SV_BACKUP/trend_drive/renders
+mix_output_dir: /Volumes/SV_BACKUP/trend_drive/renders/mixes
+sleep_output_dir: /Volumes/SV_BACKUP/trend_drive/renders/sleep
+thumbnail_output_dir: /Volumes/SV_BACKUP/trend_drive/renders/thumbnails
+cache_dir: /Volumes/SV_BACKUP/trend_drive/cache
+review_queue_dir: /Volumes/SV_BACKUP/trend_drive/review
+
+style_briefs_dir: /Volumes/SV_BACKUP/trend_drive/style_briefs
+prompts_dir: /Volumes/SV_BACKUP/trend_drive/prompts
+research_dir: /Volumes/SV_BACKUP/trend_drive/research
+
+# Instrumental driving MV — opening title card (genre / BPM / channel)
+subtitle_burn_enabled: false
+lyrics_asr_enabled: false
+inspiration_enabled: false
+opening_scripture_enabled: false
+title_burn_enabled: true
+title_burn_duration_sec: 10
+title_font_size: 92
+title_info_font_scale: 0.55
+video_audio_muted: true
+music_volume: 1.0
+upload_default_visibility: public
+subtitle_language: en
+
+output_width: 1920
+output_height: 1080
+target_fps: 30
+crossfade_sec: 2.0
+default_duration_mode: song_length
+video_mode: real_footage_first
+
+youtube_token_path: /Users/ziweizhang/StateVerge/data/youtube/token_music.json
+youtube_client_secrets: /Users/ziweizhang/StateVerge/.secrets/youtube/client_secrets.json
+youtube_category_id: "10"
+
+# Suno premium — API path (2 clips per credit-efficient call)
+suno_model: chirp-v4
+suno_n_songs_per_brief: 2
+suno_target_per_brief: 4

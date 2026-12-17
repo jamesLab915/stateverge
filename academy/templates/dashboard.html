@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('today') }}</h1>
+  <p>{{ user.display_name }}</p>
+  <div class="grid">
+    <article>
+      <h2>ESL</h2>
+      <p>{{ user.esl_level or '—' }}</p>
+      <p class="muted">{{ t('not_official') }}</p>
+      <a href="/placement/esl">{{ t('esl_test') }}</a>
+    </article>
+    <article>
+      <h2>{{ t('math') }}</h2>
+      <p>{{ user.math_band or '—' }}</p>
+      <a href="/placement/math">{{ t('math_test') }}</a>
+    </article>
+    <article>
+      <h2>{{ t('suggest') }}</h2>
+      <p>{{ tracks[suggestion].zh if lang == 'zh' else tracks[suggestion].en }}</p>
+      <a href="/plan">{{ t('plan') }}</a>
+    </article>
+  </div>
+  <article>
+    <h2>{{ t('journal') }}</h2>
+    {% if log %}
+      <p>{{ log.minutes }} min · {{ log.correct }}/{{ log.correct + log.incorrect }}</p>
+    {% else %}
+      <p class="muted">{{ t('empty') }}</p>
+    {% endif %}
+  </article>
+  <article>
+    <h2>{{ t('scheduled') }}</h2>
+    {% if upcoming %}
+      <ul>
+        {% for item in upcoming %}
+          <li>{{ item.scheduled_on }} · <a href="/lessons/{{ item.lesson_id }}">{{ item.title_zh if lang == 'zh' else item.title_en }}</a>
+            {% if item.fit == 'short' %}<span class="warn">{{ t('fit_short') }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">{{ t('empty') }}</p>
+    {% endif %}
+  </article>
+{% endblock %}

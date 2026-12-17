@@ -1,71 +1,74 @@
 {
   "version": "stateverge_title_templates_v1",
-  "title_structure": "[Atmosphere] + [Location] + [Experience] + [Ambient hook]",
-  "forbidden_title_tokens": ["1080p", "4K", "4k", "2160p", "RAW", ".mp4", ".mov"],
+  "title_structure": "[Intent/POV] + [NYC/Location] + [Drive/Ambience] + [Use-case optional]",
+  "forbidden_title_tokens": ["1080p", "4K", "4k", "2160p", "RAW", ".mp4", ".mov", "Vocals Removed", "Cleaned Ambience"],
+  "notes": "Front-load searchable geo + experience in first ~50 chars. Match retention (no bait). Prefer Relaxing/POV/Real Sound over process jargon.",
   "templates": {
     "driving": {
       "day": [
-        "Calm {location} Drive | Relaxing NYC Ambience",
-        "Peaceful {location} City Drive | Soft Urban Atmosphere",
-        "Quiet {location} Streets | Background NYC Drive"
+        "Relaxing Manhattan Drive | Calm NYC Afternoon Ambience",
+        "POV: Daytime Drive Through New York City",
+        "Quiet NYC Streets | Relaxing City Drive for Focus"
       ],
       "night": [
-        "Relaxing {location} Night Drive | NYC Ambient Experience",
-        "Calm {location} After Dark | City Lights & Soft Drive",
-        "Peaceful {location} Evening Drive | Urban Night Ambience"
+        "Relaxing NYC Night Drive | City Lights Ambience",
+        "POV: Night Drive Through Manhattan",
+        "Calm New York Night Streets | Real City Drive"
       ],
       "rain": [
-        "Rainy {location} Drive | Calm NYC Night Atmosphere",
-        "Wet {location} Streets | Relaxing Rainy City Drive",
-        "Soft Rain over {location} | Peaceful NYC Drive"
+        "Rainy NYC Night Drive | Real Rain for Sleep",
+        "POV: Driving New York in the Rain",
+        "Wet Manhattan Streets | Relaxing Rainy Drive"
       ]
     },
     "ferry": {
       "default": [
         "Calm NYC Ferry Ride | Real Harbor Ambience",
-        "Peaceful Ferry to Manhattan | Skyline & Water Sounds",
-        "Relaxing Staten Island Ferry | NYC Waterfront Experience"
+        "Peaceful Ferry to Manhattan | Skyline Sounds",
+        "Relaxing Staten Island Ferry | NYC Waterfront"
       ],
       "sunset": [
-        "Ferry Sunset over Manhattan | Real NYC Harbor Sounds",
-        "Golden Hour Ferry Ride | Calm New York Skyline",
-        "Evening Ferry Ambience | Peaceful NYC Waterfront"
+        "Ferry Sunset over Manhattan | Real Harbor Sounds",
+        "Golden Hour NYC Ferry | Calm Skyline Ride",
+        "Evening Ferry Ambience | Peaceful New York Harbor"
       ]
     },
     "rain_night": {
       "default": [
-        "Rainy NYC Night | Calm Urban Atmosphere",
-        "Wet Manhattan Streets | Relaxing Night Ambience",
+        "Rainy NYC Night | Calm Urban Ambience for Sleep",
+        "Wet Manhattan Streets | Relaxing Night Drive",
         "Peaceful Rainy New York | Soft City Night Sounds"
       ]
     },
     "skyline_sequence": {
       "default": [
-        "Manhattan Skyline Atmosphere | Calm NYC View",
-        "Cinematic NYC Skyline | Relaxing Urban Background",
-        "Evening Skyline over New York | Peaceful City Scene"
+        "Manhattan Skyline Ambience | Calm NYC View",
+        "Evening Skyline over New York | Peaceful City Scene",
+        "Relaxing NYC Skyline | Soft Urban Background"
       ]
     },
     "shorts": {
       "driving": [
-        "Calm NYC Drive Moment",
-        "Quick Manhattan Street Ambience",
-        "Relaxing New York Drive Clip"
+        "POV NYC Night Drive #Shorts",
+        "Relaxing Manhattan Drive POV #Shorts",
+        "NYC City Drive — Real Streets #Shorts",
+        "POV: Driving Through New York City #Shorts",
+        "Calm NYC Evening Drive #Shorts"
       ],
       "ferry": [
-        "NYC Ferry Ambience Clip",
-        "Harbor Sounds from the Ferry",
-        "Manhattan Skyline Ferry Moment"
+        "NYC Ferry POV #Shorts",
+        "Manhattan Skyline from the Ferry #Shorts",
+        "Calm NYC Harbor Ride #Shorts"
       ],
       "rain_night": [
-        "Rainy NYC Night Clip",
-        "Wet Street Ambience",
-        "Calm Rainy City Moment"
+        "Rainy NYC Night Drive POV #Shorts",
+        "Wet NYC Streets POV #Shorts",
+        "POV: NYC in the Rain #Shorts"
       ],
       "unknown": [
-        "NYC Ambient Moment",
-        "Calm New York City Scene",
-        "Quiet Urban Atmosphere"
+        "POV New York City Streets #Shorts",
+        "Calm NYC Moment #Shorts",
+        "Real NYC Drive Clip #Shorts"
       ]
     }
   },

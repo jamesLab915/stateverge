@@ -32,5 +32,8 @@ echo "[run_auto_tracking] $(ts) start cwd=$REPO_ROOT"
 "$PY" scripts/tracking/tool_usage_tracker.py || true
 "$PY" scripts/tracking/dev_time_tracker.py --mode auto || true
 
+# Billing drop folder: docs/tracking/irs/email_inbox/*.eml → subscription + IRS expense logs
+"$PY" scripts/tracking/import_billing_dropbox.py || true
+
 echo "[run_auto_tracking] $(ts) done"
 exit 0

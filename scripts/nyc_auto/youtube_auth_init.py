@@ -20,7 +20,7 @@ if str(_NYC_AUTO) not in sys.path:
     sys.path.insert(0, str(_NYC_AUTO))
 
 from stateverge_paths import CODE_ROOT  # noqa: E402
-from youtube_scopes import FULL_SCOPES, SCOPES  # noqa: E402
+from youtube_scopes import ADMIN_SCOPES, FULL_SCOPES, SCOPES  # noqa: E402
 
 DEFAULT_SECRETS = CODE_ROOT / ".secrets" / "youtube" / "client_secrets.json"
 DEFAULT_TOKEN = CODE_ROOT / "data" / "youtube" / "token.json"
@@ -92,16 +92,17 @@ def main() -> int:
     )
     parser.add_argument(
         "--scopes",
-        choices=("default", "full"),
+        choices=("default", "full", "admin"),
         default="default",
         help="'full' adds the bare youtube scope (channels.update, videos.update status/etc.) "
-        "on top of upload+readonly, for bulk privacy/branding edits.",
+        "on top of upload+readonly, for bulk privacy/branding edits. "
+        "'admin' adds read-only YouTube Analytics on top of that.",
     )
     args = parser.parse_args()
 
     secrets = args.client_secrets.expanduser().resolve()
     token_out = args.token.expanduser().resolve()
-    scopes = {"full": FULL_SCOPES}.get(args.scopes, SCOPES)
+    scopes = {"full": FULL_SCOPES, "admin": ADMIN_SCOPES}.get(args.scopes, SCOPES)
 
     if not secrets.is_file():
         print(

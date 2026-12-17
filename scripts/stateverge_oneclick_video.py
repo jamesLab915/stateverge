@@ -1054,6 +1054,28 @@ def naive_subtitles(text: str, total_dur: float, max_chars: int = 22) -> list[Cu
     return cues
 
 
+def retime_known_text_to_cues(whisper_cues: list[Cue], known_text: str, max_chars: int = 22) -> list[Cue]:
+    """Re-subtitle using the KNOWN-correct narration text instead of trusting
+    whisper's transcription (verified unreliable for proper nouns even with
+    prompt biasing). Whisper is used *only* to find the speech span (first
+    cue start / last cue end, i.e. trim leading/trailing silence); the actual
+    cue-by-cue split reuses naive_subtitles's clause-boundary-respecting
+    logic so text is never cut mid-word (an earlier per-cue character-count
+    mapping did cut mid-word, e.g. splitting "一夜之间" or "空城计" across
+    cue boundaries -- this version can't do that since it only ever cuts at
+    punctuation).
+    """
+    if not whisper_cues:
+        return []
+    speech_start = whisper_cues[0][0]
+    speech_end = whisper_cues[-1][1]
+    dur = speech_end - speech_start
+    if dur <= 0:
+        return []
+    cues = naive_subtitles(known_text, dur, max_chars=max_chars)
+    return [(s + speech_start, e + speech_start, t) for s, e, t in cues]
+
+
 _SRT_TS = r"(\d{2}):(\d{2}):(\d{2})[,\.](\d{3})"
 _SRT_LINE_RE = re.compile(
     rf"\d+\s*\n\s*({_SRT_TS})\s*-->\s*({_SRT_TS})\s*\n(.*?)(?=\n\s*\n|\Z)",
@@ -1141,7 +1163,8 @@ def convert_srt_to_ass(srt_path: Path, ass_path: Path, font_name: str) -> int:
 # ----------------------------------------------------------------------------
 
 def whisper_srt(
-    *, voice_wav: Path, out_srt: Path, cli: Path, model: Path
+    *, voice_wav: Path, out_srt: Path, cli: Path, model: Path, initial_prompt: str = "",
+    known_text: str = "",
 ) -> bool:
     work = out_srt.parent / "_whisper_work"
     work.mkdir(parents=True, exist_ok=True)
@@ -1155,6 +1178,15 @@ def whisper_srt(
         "-of", str(out_prefix),
         "-t", "4",
     ]
+    if initial_prompt and not known_text.strip():
+        # Only useful when we're going to trust whisper's own transcribed
+        # text. When known_text is set we discard whisper's words entirely
+        # (see below) and just need its speech-span timing, so skip the
+        # prompt -- a large biasing prompt was observed to distort whisper's
+        # own segmentation (very short/choppy cues), which fed bad cut points
+        # into the old per-cue retiming. Not needed for the current bounds-
+        # only approach, but keeping segmentation undistorted is safer.
+        cmd += ["--prompt", initial_prompt[:400], "--carry-initial-prompt"]
     log("G", f"whisper-cli model={model.name}")
     r = subprocess.run(cmd, capture_output=True, text=True)
     produced = Path(str(out_prefix) + ".srt")
@@ -1166,6 +1198,17 @@ def whisper_srt(
     if not cues:
         log("G", "whisper-cli produced empty cue list; falling back to naive")
         return False
+    if known_text.strip():
+        # whisper's own transcription is unreliable for proper nouns / rare
+        # terms (verified: it mis-hears names like 黄巾起义 even with prompt
+        # biasing). We already know the ground-truth script, so keep only
+        # whisper's cue *timing* (real pause/pacing detection) and re-fill the
+        # text from the narration script instead of trusting the ASR words.
+        retimed = retime_known_text_to_cues(cues, known_text)
+        if retimed:
+            cues = retimed
+        else:
+            log("G", "retime_known_text_to_cues produced no cues; keeping raw whisper text")
     write_srt(cues, out_srt)
     try: shutil.rmtree(work)
     except OSError: pass
@@ -1349,8 +1392,18 @@ def step_subtitles(
         ws = _find_whisper_setup()
         if ws is not None:
             cli, model = ws
-            if whisper_srt(voice_wav=voice_wav, out_srt=srt_path, cli=cli, model=model):
-                used = f"whisper:{model.name}"
+            prompt_text = ""
+            full_text = ""
+            if narration_path.is_file():
+                raw = narration_path.read_text(encoding="utf-8")
+                lines = [l.strip() for l in raw.splitlines() if l.strip() and not l.strip().startswith("《")]
+                full_text = "".join(lines)
+                prompt_text = full_text
+            if whisper_srt(
+                voice_wav=voice_wav, out_srt=srt_path, cli=cli, model=model,
+                initial_prompt=prompt_text, known_text=full_text,
+            ):
+                used = f"whisper:{model.name}+known-text"
 
     if used == "naive":
         if not narration_path.is_file():

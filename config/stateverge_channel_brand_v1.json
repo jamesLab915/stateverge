@@ -1,0 +1,83 @@
+{
+  "version": "stateverge_channel_brand_v1",
+  "supersedes": "stateverge_america_channel_profile_v1",
+  "channel_name": "StateVerge",
+  "name_descriptor": "StateVerge — Driving Through America",
+  "handle": "@StateVerge",
+  "handle_alt": "@StateVergeDrive",
+  "positioning_one_line": "StateVerge documents real America from behind the wheel — from New York City streets and ferry crossings to small towns and open highways, filmed exactly as it is, one mile at a time.",
+  "brand_voice": ["real", "immersive", "documentary feel", "American exploration"],
+  "brand_not": ["travel vlog", "tourism blogger", "marketing ad", "AI-generated feel", "talking head", "documentary narration"],
+  "brand_mission": "StateVerge exists to record America from the road. We drive real routes — city avenues, river crossings, back roads, and interstates — and film them honestly, with no narration, no staging, and no shortcuts. We start where we live, in New York and the Northeast, and follow the road outward across the country. The aim is a lasting visual record of how America actually looks, sounds, and feels to drive through — place by place, state by state.",
+  "description_short": "StateVerge is a driving channel documenting real America from the road. We film New York City, New Jersey, ferry crossings, scenic routes, and small towns in 4K, with no narration — just the road and the places it passes through. Rooted in the Northeast and steadily expanding across the country, from Upstate New York to cross-country road trips.",
+  "description_long": "StateVerge is a driving channel that documents real America from behind the wheel.\n\nWe film actual drives — New York City, Manhattan, Brooklyn, and Queens, the bridges and tunnels in and out of New Jersey, ferry crossings on the harbor, scenic routes, and the quiet main streets of small towns. Everything is shot in 4K on real roads, with no narration and no staging. The road, the traffic, the weather, and the places are exactly as they were when we drove them.\n\nWe're based in the New York metropolitan area, and that's where most of our footage begins. Over time the map keeps growing: Upstate New York, Pennsylvania, Connecticut, and eventually the wider country — including Hawaii, Alaska, and long cross-country road trips. The approach stays the same wherever we go: drive it honestly, film it plainly, and let the place speak for itself.\n\nIf you like immersive, first-person driving — a city at night, rain on the windshield, a ferry pulling across the water, or an empty highway opening up ahead — this is a channel to put on, settle into, and ride along with.\n\nNew driving videos posted regularly.",
+  "banner_slogans": [
+    "Driving Through America.",
+    "Real Roads. Real Places.",
+    "America As It Is.",
+    "Explore America One Mile at a Time.",
+    "The Country, From the Road.",
+    "Real America. Real Drives.",
+    "One Road at a Time.",
+    "America, Mile by Mile.",
+    "Where the Road Goes.",
+    "Real Roads Across America.",
+    "From New York to the Open Road.",
+    "America Through the Windshield.",
+    "The Roads That Make America.",
+    "Real Places, Real Miles.",
+    "Coast to Coast, One Drive at a Time.",
+    "The Honest Road.",
+    "See America the Way It Drives.",
+    "Roads, Cities, and Small Towns of America.",
+    "Every Mile, As It Is.",
+    "Drive It. See It. Know It."
+  ],
+  "banner_slogan_recommended": "Driving Through America.",
+  "keywords": [
+    "driving", "road trip", "America", "American road trip", "New York City", "NYC driving",
+    "Manhattan", "Brooklyn", "Queens", "New Jersey", "New Jersey driving", "ferry", "ferry ride",
+    "Staten Island Ferry", "scenic drive", "scenic routes", "city driving", "night drive",
+    "small towns", "small town America", "urban exploration", "real roads", "POV driving", "dashcam",
+    "4K driving", "Northeast", "Upstate New York", "Pennsylvania", "Connecticut", "Hudson River",
+    "bridges and tunnels", "highway driving", "US highways", "cross country road trip",
+    "immersive driving", "relaxing driving", "ambient driving", "driving tour", "real America", "StateVerge"
+  ],
+  "keywords_csv": "driving, road trip, America, American road trip, New York City, NYC driving, Manhattan, Brooklyn, Queens, New Jersey, New Jersey driving, ferry, ferry ride, Staten Island Ferry, scenic drive, scenic routes, city driving, night drive, small towns, small town America, urban exploration, real roads, POV driving, dashcam, 4K driving, Northeast, Upstate New York, Pennsylvania, Connecticut, Hudson River, bridges and tunnels, highway driving, US highways, cross country road trip, immersive driving, relaxing driving, ambient driving, driving tour, real America, StateVerge",
+  "playlist_architecture": {
+    "tier1_core_regional": ["NYC Drives", "New Jersey Drives", "Ferry Journeys", "Scenic Routes", "Small Town America"],
+    "tier2_expansion": ["Upstate New York", "Northeast Drives", "Night Drives", "Rainy Drives", "Bridges & Tunnels"],
+    "tier3_national": ["Road Trips", "Coast to Coast", "Hawaii Drives", "Alaska Drives", "America by State"],
+    "expansion_logic": {
+      "geographic_axis": "Every new region becomes its own playlist using the '[Place] Drives' naming rule; channel name never changes. 'America by State' is the top-level archive so each new state slots in as a sub-collection.",
+      "experiential_axis": "Night Drives / Ferry Journeys / Scenic Routes / Rainy Drives span all regions. Each video joins one regional + one experiential playlist, keeping old NYC content evergreen and feeding two lines at once."
+    }
+  },
+  "brand_evaluation": {
+    "StateVerge": {"pros": "Cleanest and most extensible; not locked to geography or format; 'Verge' = edge/threshold/exploration; best as the long-term master brand.", "cons": "Name is not self-explanatory; relies on banner/description/handle to convey driving/America."},
+    "StateVerge America": {"pros": "Clear scope, good discoverability, echoes the explore-the-US mission.", "cons": "Limits beyond-US (unlikely), 'America' broad/redundant; better as a descriptor/sub-tagline than the literal name."},
+    "StateVerge Drives": {"pros": "Says exactly what it is; best for YouTube search/clarity.", "cons": "Locks brand to 'driving' format; awkward if walking/rail/ferry-only/non-driving content is added later."},
+    "StateVerge Roads": {"pros": "Evocative, on-theme, broader than 'Drives'.", "cons": "Still bound to 'roads' as medium; less explicit than 'Drives' about being driving video."},
+    "recommendation": "Use 'StateVerge' as the channel name (master brand) with 'StateVerge — Driving Through America' as the banner/About descriptor for clarity and search. Reserve America/Drives/Roads for sub-taglines and playlist/series naming, not the channel name. Rationale is 5-10 year extensibility: the bare name leaves room for any state or format, while discoverability is carried by the tagline + description + keywords.",
+    "perspective": "long-term brand building (5-10 years), not short-term subscriber growth"
+  },
+  "branding_assets_policy": {
+    "video_watermark": "UNIFIED across all channels. Use the single SV watermark (assets/branding/stateverge_watermark_sv/transparent_png/stateverge_channel_watermark_800.png) as YouTube's native branding/video watermark (Studio > Customization > Branding > Video watermark) on every channel. NEVER burn it into the rendered video file — apply via YouTube API (watermarks.set).",
+    "watermark_image": "assets/branding/stateverge_watermark_sv/transparent_png/stateverge_channel_watermark_800.png",
+    "watermark_setter_script": "scripts/nyc_auto/set_channel_watermark.py --token <token.json>",
+    "watermark_position": "top_left",
+    "applied_channels": {
+      "StateVerge (main)": "token.json — already this watermark (kept)",
+      "StateVerge Music": "token_music.json — set",
+      "StateVerge Music 国语": "token_music_zh.json — set",
+      "StateVerge Public Domain Classic": "token_public_domain_classic.json — set",
+      "StateVerge Deep Focus": "token_sleep.json — set"
+    },
+    "changeable": ["channel name", "handle", "banner image", "avatar / profile picture", "channel description", "about", "keywords/tags", "playlist names"],
+    "do_not_burn_into_video": true
+  },
+  "notes": {
+    "title_policy": "Keep '4K' OUT of video titles (existing stateverge_nyc_channel_strategy_v1 forbids it in titles); '4K' is fine in description/keywords/banner.",
+    "rebrand_caution": "Do not lock the brand to NYC; introduce nationwide framing gradually as real out-of-region footage is added."
+  }
+}

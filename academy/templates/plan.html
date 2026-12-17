@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ t('plan') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('plan') }}</h1>
+  <p class="muted">{{ t('suggest') }}: {{ tracks[suggestion].zh if lang == 'zh' else tracks[suggestion].en }}</p>
+  {% if error %}<p class="warn">请检查天数（1–7）、每天分钟（15–180）和今天或之后的日期。</p>{% endif %}
+  <form class="card" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>{{ t('days_per_week') }}
+      <input name="days_per_week" type="number" min="1" max="7" value="{{ user.days_per_week }}" required>
+    </label>
+    <label>{{ t('minutes') }}
+      <input name="minutes_per_day" type="number" min="15" max="180" value="{{ user.minutes_per_day }}" required>
+    </label>
+    <label>{{ t('target_track') }}
+      <select name="target_track">
+        {% for key, track in tracks.items() %}
+          <option value="{{ key }}" {% if user.target_track == key %}selected{% endif %}>{{ track.zh if lang == 'zh' else track.en }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>{{ t('target_date') }}
+      <input name="target_date" type="date" value="{{ user.target_date }}" required>
+    </label>
+    <button type="submit">{{ t('save') }}</button>
+  </form>
+  {% if items %}
+    <table>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.scheduled_on }}</td>
+            <td><a href="/lessons/{{ item.lesson_id }}">{{ item.title_zh if lang == 'zh' else item.title_en }}</a></td>
+            <td>{{ t(item.status) if item.status in ['completed', 'scheduled'] else item.status }}</td>
+            <td>{% if item.fit == 'short' %}{{ t('fit_short') }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">{{ t('empty') }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('syllabus') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('syllabus') }}</h1>
+  <p class="disclaimer">{{ t('camp_warning') }} {{ t('disclaimer') }}</p>
+  <table>
+    <tbody>
+      {% for day in days %}
+        <tr>
+          <td>{{ day.day }}</td>
+          <td>{% if day.lesson_id %}<a href="/lessons/{{ day.lesson_id }}">{{ day.title_zh if lang == 'zh' else day.title_en }}</a>{% else %}{{ day.title_zh if lang == 'zh' else day.title_en }}{% endif %}</td>
+          <td>{{ t('published') if day.status == 'published' else t('outline') }}</td>
+          <td class="muted">{{ day.focus_zh if lang == 'zh' else day.focus_en }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

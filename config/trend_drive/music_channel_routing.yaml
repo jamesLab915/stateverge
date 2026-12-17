@@ -1,0 +1,81 @@
+# Route researched niches → StateVerge music channels + Suno brief templates
+version: trend_drive_channel_routing_v1
+
+channels:
+  trend_drive_mv:
+    label: "Trend Drive MV"
+    registry_id: null
+    token_path: data/youtube/token_music.json
+    content_class: instrumental_driving_pov
+    footage: /Volumes/SV_CACHE/ferry,/Volumes/SV_CACHE/mv素材
+    briefs_dir: config/trend_drive/style_briefs
+    hdd_briefs_dir: /Volumes/SV_BACKUP/trend_drive/style_briefs
+    niches: [lofi_night_drive, cinematic_rain_drive, phonk_highway]
+    title_style: "{genre} · {hook} · Instrumental Driving Music · 4K POV"
+    tag_pool: [night drive, driving music, lofi, phonk, cinematic, instrumental, 4K POV, study music]
+    suno_constraints:
+      no_vocals: true
+      bpm_ranges:
+        lofi_night_drive: [72, 88]
+        cinematic_rain_drive: [68, 82]
+        phonk_highway: [130, 150]
+
+  stateverge_music:
+    label: "StateVerge Music (EN)"
+    registry_id: stateverge_music
+    token_path: data/youtube/token_music.json
+    channel_profile: config/stateverge_music_channel_profile.json
+    content_class: vocal_original
+    niches: [en_healing_drive]
+    title_style: '"{song_title}" · {artist} · Quiet Song for Rest · Sleep Music'
+    tag_pool: [StateVerge Music, James-SV, original music, healing, quiet song, NYC cinematic]
+    suno_constraints:
+      no_vocals: false
+      note: "Vocal briefs feed music_en pipeline — not Trend Drive POV renders"
+
+  stateverge_music_zh:
+    label: "StateVerge Music 国语"
+    registry_id: stateverge_music_zh
+    token_path: data/youtube/token_music_zh.json
+    channel_profile: config/stateverge_music_zh_channel_profile.json
+    seo_config: config/stateverge_music_zh_seo_monthly.json
+    content_class: vocal_mandarin
+    niches: [zh_rainy_drive]
+    title_style: "「{song_title}」· {scene} · 国语情歌 · {artist} · 原创MV"
+    tag_pool: [国语情歌, 华语原创, 原创MV, 雨夜, 开车歌单, 纽约街景, StateVerge]
+    suno_constraints:
+      no_vocals: false
+      language: zh-CN
+
+  stateverge_public_domain_classic:
+    label: "StateVerge Public Domain Classic"
+    registry_id: stateverge_public_domain_classic
+    token_path: data/youtube/token_public_domain_classic.json
+    channel_profile: config/stateverge_public_domain_classic_channel_profile.json
+    content_class: public_domain_instrumental
+    niches: [pd_study_classical]
+    title_style: "{composition} | Classical Piano | NYC Skyline | Study & Relax · 4K"
+    tag_pool: [Public Domain, Classical Piano, Study Music, NYC, 4K, Relaxing]
+    suno_constraints:
+      no_vocals: true
+      note: "PD pipeline uses composition library — research informs title/SEO only"
+
+  stateverge_sleep:
+    label: "StateVerge Deep Focus"
+    registry_id: stateverge_sleep
+    token_path: data/youtube/token_sleep.json
+    channel_profile: config/stateverge_sleep_channel_profile.json
+    content_class: sleep_ambient
+    niches: [sleep_rain_piano]
+    title_style: "{hook} · Soft Piano & Rain · Deep Sleep & Relaxation"
+    tag_pool: [sleep music, rain sounds, relaxing music, deep sleep, piano, ambient]
+    suno_constraints:
+      no_vocals: true
+      bpm_range: [45, 62]
+
+publish_integration:
+  review_queue_pattern: agents/youtube_packager.py
+  scheduler_configs:
+    - config/stateverge_music_en_publish_schedule.json
+    - config/stateverge_music_zh_publish_schedule.json
+    - config/stateverge_public_domain_classic_publish_schedule.json

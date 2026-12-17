@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sources') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('sources') }}</h1>
+  <p class="disclaimer">这些网址只作为公开入口被记录。正文没有被下载，考试分数、题量和时限也没有被写入。</p>
+  {% for source in sources %}
+    <article>
+      <h2>{{ source.title }}</h2>
+      <p><a href="{{ source.url }}">{{ source.url }}</a></p>
+      <p>{{ source.publisher }} · {{ source.date_type }} · {{ source.date_value }}</p>
+      <p>{{ source.scope }}</p>
+      <p class="muted">{{ source.maps_to }} · {{ source.constraint_note }}</p>
+    </article>
+  {% endfor %}
+{% endblock %}

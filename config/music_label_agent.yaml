@@ -1,0 +1,59 @@
+version: music_label_agent_v2_1
+
+experiment_mix_by_maturity:
+  COLD_START: {exploit: 0.50, explore: 0.30, wildcard: 0.20}
+  LEARNING: {exploit: 0.60, explore: 0.25, wildcard: 0.15}
+  MATURE: {exploit: 0.70, explore: 0.20, wildcard: 0.10}
+
+maturity_thresholds:
+  cold_start_max: 5
+  learning_max: 20
+
+signal_weights:
+  cold_start: {own_audience: 0.15, winner_history: 0.20, external_trend: 0.65}
+  learning: {own_audience: 0.35, winner_history: 0.30, external_trend: 0.35}
+  mature: {own_audience: 0.50, winner_history: 0.35, external_trend: 0.15}
+
+generation_budget:
+  max_candidates_per_day: 24
+  max_candidates_per_experiment: 12
+  max_suno_jobs: 12
+  max_retries: 2
+  max_render_jobs: 3
+  max_publish_candidates: 1
+
+evaluation:
+  min_candidates: 3
+  min_score_to_render: 0.55
+  top_k_render: 3
+
+performance:
+  confidence_thresholds:
+    low_impressions: 500
+    medium_impressions: 2000
+    low_views: 100
+  winner_thresholds:
+    min_uplift: 0.15
+    min_normalized_score: 0.55
+  weights:
+    long:
+      ctr: 0.25
+      avg_view_duration: 0.25
+      avg_pct_viewed: 0.25
+      watch_time: 0.15
+      sub_conversion: 0.10
+    short:
+      view_velocity: 0.35
+      avg_pct_viewed: 0.30
+      engagement: 0.20
+      sub_conversion: 0.15
+
+boundaries:
+  research_only_never_render: true
+  fail_closed: true
+  no_unlimited_retry: true
+  no_auto_public_publish: true
+
+channels:
+  primary: trend_drive_mv
+  config_path: config/trend_drive_mv_channel.yaml

@@ -1,0 +1,36 @@
+{
+  "youtube_channel_id": "UCVjfxWae6jwJgM5xOYZx5Ow",
+  "title": "StateVerge Deep Focus",
+  "brand": "StateVerge Relax & Sleep",
+  "description": "Relaxing & sleep ambience — soft felt piano, ocean waves, rain and calm cinematic scenes.\n\nLong-form loops for sleep, relaxation, study, focus and stress relief. Daytime ocean & ferry scenes for calm daytime relaxation; dark night scenes for deep sleep.\n\nNo talking, no ads interruptions in the music — just continuous calm.\n\nFilmed and produced by StateVerge.\n\n#relaxingmusic #sleepmusic #oceanwaves #pianomusic #studymusic #ambient",
+  "keywords": "relaxing music, sleep music, deep sleep, ocean waves, rain sounds, soft piano, felt piano, study music, focus music, meditation, spa music, ambient, calm, stress relief, white noise",
+  "default_language": "en",
+  "country": "US",
+  "tagline": "Soft piano & ocean ambience for relax and sleep",
+  "youtube_branding_watermark": {
+    "type": "channel_level_api",
+    "png": "assets/branding/stateverge_watermark_sv/transparent_png/stateverge_channel_watermark_800.png",
+    "position": "bottom_right",
+    "set_script": "scripts/nyc_auto/set_youtube_sleep_channel_watermark.py",
+    "note": "YouTube Studio floating watermark (NOT burned into video). Same SV red-S brand as NYC."
+  },
+  "content_lines": {
+    "relax_day": {
+      "label": "Relaxation (daytime)",
+      "visuals": "daytime ocean / ferry / seaside fixed-cam",
+      "audio": "soft piano + ocean waves",
+      "title_style": "Relaxing Ocean Waves & Soft Piano · Calm Sea for Study, Work & Stress Relief"
+    },
+    "deep_sleep_night": {
+      "label": "Deep Sleep (night)",
+      "visuals": "dark night skyline / ferry night / dimmed scenes",
+      "audio": "felt piano 45-55bpm, deep reverb, no melody/percussion",
+      "title_style": "Deep Sleep Piano · Fall Asleep Fast · Calm Music for Sleeping"
+    }
+  },
+  "audio_safety": {
+    "target_lufs": -20,
+    "true_peak_db": -1.5,
+    "drop_original_audio": true
+  }
+}

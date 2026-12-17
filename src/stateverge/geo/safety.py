@@ -10,6 +10,8 @@ ALLOWED_DERIVED_PREFIXES = (
     "data/geo/",
     "data/autonomous/",
     "data/cache/",
+    "data/editor_v2/",
+    "artifacts/editor_v2/",
 )
 
 

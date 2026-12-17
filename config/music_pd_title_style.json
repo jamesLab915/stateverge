@@ -1,0 +1,16 @@
+{
+  "language": "en",
+  "prefer_catalog_title": true,
+  "title_card_include_artist": false,
+  "title_card_lines": ["public_title"],
+  "opening_inspiration_above_title": true,
+  "youtube_title_format": "{public_title} | Public Domain Classic | NYC Cinematic MV",
+  "title_templates": {
+    "classical": "{public_title} | Classical Piano | NYC Skyline | 4K",
+    "hymn": "{public_title} | Hymn Reimagined | Peaceful NYC | Study Music",
+    "folk": "{public_title} | Folk Classic | NYC Waterfront | Relaxing",
+    "jazz": "{public_title} | Vintage Jazz | NYC Night | Instrumental",
+    "default": "{public_title} | Public Domain Classic | NYC Cinematic Music"
+  },
+  "banned_title_patterns": ["#001", "suno", "test"]
+}

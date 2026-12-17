@@ -1,0 +1,25 @@
+{
+  "youtube_channel_id": "UCeeXHRwdNaw59TPkNSrMGKQ",
+  "title": "StateVerge Music 中文",
+  "description": "国语情歌 · 华语原创MV · NYC 电影感画面\n\n欢迎来到 StateVerge Music 国语 — James-SV 与 Fiona-SV 原创国语情歌，搭配纽约城市电影感画面，适合深夜歌单、雨夜歌单静静听。\n\n治愈、思念、成长与陪伴。城市灯火、安静街道与温柔旋律 — 与 StateVerge NYC 长片频道同一视觉体系（SV Ambient Cinema）。\n\n定期更新官方原创MV。\n\nFilmed and produced by StateVerge.\n\n#StateVerge #StateVergeMusic #华语音乐 #中文MV #国语音乐 #JamesSV #FionaSV #NYCMusic #CinematicMusic #国语情歌 #华语情歌 #深夜歌单",
+  "keywords": "StateVerge Music, 国语音乐, 华语音乐, 中文MV, James-SV, Fiona-SV, 原创音乐, NYC Music, Cinematic Music Video, 纽约, StateVerge, 华语情歌, 国语情歌, 深夜歌单, 失眠歌单, 思乡歌单",
+  "default_language": "zh-CN",
+  "country": "US",
+  "tagline": "原创华语情歌 · NYC 电影感 MV",
+  "banner_image": "assets/branding/stateverge_music_zh_channel/stateverge_music_zh_banner_2560x1440.png",
+  "avatar_image": "assets/branding/stateverge_music_zh_channel/stateverge_music_zh_avatar_800x800.png",
+  "burn_in_watermark": {
+    "png": "assets/branding/stateverge_watermark_sv/transparent_png/sv_watermark_transparent.png",
+    "position": "bottom_right",
+    "opacity": 0.82,
+    "scale": 1.0
+  },
+  "subtitle_style": {
+    "font_family": "PingFang SC",
+    "lyrics_font_size": 48,
+    "title_font_size": 88,
+    "inspiration_font_size": 52,
+    "dual_layer": true,
+    "reference": "agents/music_v2_zh/subtitles.py (NYC cinematic ASS)"
+  }
+}

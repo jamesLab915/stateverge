@@ -1,0 +1,85 @@
+{
+  "version": "stateverge_music_zh_seo_monthly_v1",
+  "channel_id": "stateverge_music_zh",
+  "youtube_channel_id": "UCeeXHRwdNaw59TPkNSrMGKQ",
+  "channel_title": "StateVerge Music 国语",
+  "channel_url": "https://www.youtube.com/channel/UCeeXHRwdNaw59TPkNSrMGKQ",
+  "review_cadence": "monthly",
+  "max_video_tweaks_per_month": 10,
+  "max_playlist_tweaks_per_month": 2,
+  "ledger_path": "/Volumes/SV_CACHE/stateverge_music_zh_channel_auto/ledger/mv_publish_ledger.json",
+  "channel_profile_path": "config/stateverge_music_zh_channel_profile.json",
+  "playlists_config_path": "config/stateverge_music_zh_playlists_v1.json",
+  "output_dir": "data/youtube_music_zh_analytics/monthly_seo_reviews",
+  "thresholds": {
+    "ctr_below_suggest_title": 0.025,
+    "views_28d_below_suggest_title": 100,
+    "retention_below_flag_only": 0.28,
+    "min_impressions_for_ctr": 200
+  },
+  "seo_primary": [
+    "国语情歌",
+    "华语情歌",
+    "华语原创",
+    "原创MV",
+    "深夜歌单",
+    "雨夜歌单",
+    "失眠歌单",
+    "思乡歌单",
+    "开车歌单",
+    "治愈系华语",
+    "纽约街景",
+    "电影感MV"
+  ],
+  "seo_avoid": [
+    "免费下载",
+    "MP3",
+    "翻唱合集",
+    "抖音热歌",
+    "Spotify",
+    "白噪音",
+    "ASMR"
+  ],
+  "search_keywords_monthly_check": [
+    "国语情歌",
+    "华语情歌 深夜",
+    "失眠 华语 歌单",
+    "思乡 歌曲",
+    "开车 华语 歌单",
+    "治愈 华语 原创",
+    "纽约 MV 华语",
+    "失恋 情歌 国语"
+  ],
+  "competitor_channels": [
+    {
+      "label": "示例-请改成你的对标频道",
+      "youtube_channel_id": "",
+      "note": "同类型华语情歌/歌单频道；在 Studio 或 YouTube 搜频道 → 关于 → 复制频道 ID（UC…）"
+    }
+  ],
+  "competitor_title_patterns": [
+    "场景词 + 数量 + 歌单（例：雨夜窗边 · 国语情歌 20 首）",
+    "情绪 + 场景 + 原创（例：午夜城市 · 失眠时的国语陪伴）",
+    "前 40 字内出现搜索意图词，品牌放后面"
+  ],
+  "title_templates": {
+    "rainy_window_farewell": "「{song_title}」· 雨夜窗边 · 国语情歌 · {artist} · 原创MV",
+    "midnight_city_insomnia": "「{song_title}」· 午夜城市 · 深夜国语 · {artist} · 原创MV",
+    "ferry_farewell_journey": "「{song_title}」· 渡轮告别 · 思乡国语 · {artist} · 原创MV",
+    "open_road_forward": "「{song_title}」· 空旷公路 · 治愈国语 · {artist} · 原创MV",
+    "default": "「{song_title}」· 国语原创MV · {artist} · NYC电影感"
+  },
+  "description_lead_template": "{scene_line}\n\nStateVerge Music 国语 — James-SV / Fiona-SV 原创华语，纽约真实街景画面。",
+  "scene_lines": {
+    "rainy_window_farewell": "雨打在窗上，最容易想起一个人。",
+    "midnight_city_insomnia": "凌晨还醒着，需要一点安静的陪伴。",
+    "ferry_farewell_journey": "关于远行、距离和还没说出口的再见。",
+    "open_road_forward": "关于走出去，和给自己一点勇气。"
+  },
+  "apply_notes": [
+    "本报告仅建议，不会自动改 YouTube。",
+    "每月最多改：频道描述 1 次、歌单 1–2 个、单支视频 5–10 支（仅标题前 40 字或描述开头）。",
+    "频道级：python3 scripts/nyc_auto/rebrand_music_zh_channel.py --apply（先改 profile JSON 再跑）",
+    "单支视频：YouTube Studio 手动改，或确认后再写 apply 脚本。"
+  ]
+}

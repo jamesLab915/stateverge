@@ -15,32 +15,40 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# --- sys.path: Blackmagic Resolve scripting modules (system first, then optional user) ---
-# Prepend order (first in sys.path wins): (1) system DaVinci Resolve modules,
-# (2) system Blackmagic modules, (3–4) same two under ~/Library if present.
-_RESOLVE_MODULES_SYSTEM = Path(
-    "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
-)
-_BMD_MODULES_SYSTEM = Path(
-    "/Library/Application Support/Blackmagic Design/Developer/Scripting/Modules"
-)
-_RESOLVE_MODULES_USER = Path.home() / (
-    "Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
-)
-_BMD_MODULES_USER = Path.home() / (
-    "Library/Application Support/Blackmagic Design/Developer/Scripting/Modules"
-)
+# --- Resolve scripting path/env setup: delegate to the shared, already-correct
+# detection logic in scripts/davinci_studio/resolve_paths.py instead of the naive
+# Modules-dir-only sys.path insert this probe used to do. That older approach
+# never set RESOLVE_SCRIPT_LIB, so DaVinciResolveScript.py fell back to its own
+# hardcoded default ("DaVinci Resolve/DaVinci Resolve.app/...") and failed to
+# dlopen fusionscript.so on any machine where only "DaVinci Resolve Studio.app"
+# is installed (confirmed live: RESOLVE_API_AVAILABLE=false with that dlopen
+# error, even with Resolve running, until RESOLVE_SCRIPT_LIB was set correctly).
+_DAVINCI_STUDIO_DIR = Path(__file__).resolve().parents[1] / "davinci_studio"
+if _DAVINCI_STUDIO_DIR.is_dir():
+    _s = str(_DAVINCI_STUDIO_DIR)
+    if _s not in sys.path:
+        sys.path.insert(0, _s)
+try:
+    from resolve_paths import configure_resolve_paths  # noqa: E402
 
-for _p in (
-    _BMD_MODULES_USER,
-    _RESOLVE_MODULES_USER,
-    _BMD_MODULES_SYSTEM,
-    _RESOLVE_MODULES_SYSTEM,
-):
-    if _p.is_dir():
-        _s = str(_p)
-        if _s not in sys.path:
-            sys.path.insert(0, _s)
+    configure_resolve_paths()
+except Exception:
+    # Fall back to the old naive sys.path-only behavior if resolve_paths is
+    # ever unavailable, so this probe still degrades gracefully.
+    for _p in (
+        Path.home()
+        / "Library/Application Support/Blackmagic Design/Developer/Scripting/Modules",
+        Path.home()
+        / "Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules",
+        Path("/Library/Application Support/Blackmagic Design/Developer/Scripting/Modules"),
+        Path(
+            "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
+        ),
+    ):
+        if _p.is_dir():
+            _s = str(_p)
+            if _s not in sys.path:
+                sys.path.insert(0, _s)
 
 PRIMARY_JSON = Path("/Volumes/SV_CACHE/davinci/logs/resolve_api_check.json")
 FALLBACK_JSON = Path(

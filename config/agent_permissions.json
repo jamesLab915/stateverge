@@ -43,7 +43,7 @@
   },
   "upload_policy": {
     "allowed": true,
-    "default_privacy": "private",
+    "default_privacy": "public",
     "allowed_privacy": ["private", "unlisted", "public"],
     "prefer_scheduled_public": true,
     "public_requires_manual_human_review": false,

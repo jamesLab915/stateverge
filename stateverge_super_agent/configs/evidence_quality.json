@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "decision_source": "CONFIG_DEFAULT",
+  "SOURCE_AUTHORITY": {
+    "OFFICIAL_MODEL_CARD": 30,
+    "OFFICIAL_DOC": 28,
+    "OFFICIAL_BLOG": 25,
+    "OFFICIAL_REPO": 24,
+    "PAPER": 22,
+    "RELEASE_NOTE": 22,
+    "PRICING_PAGE": 20,
+    "BENCHMARK": 20,
+    "RELIABLE_NEWS": 12,
+    "COMMUNITY_SIGNAL": 6
+  },
+  "RECENCY": {
+    "days_0_7": 25,
+    "days_8_30": 20,
+    "days_31_90": 12,
+    "days_91_plus": 5
+  },
+  "DIRECTNESS": {
+    "primary": 20,
+    "secondary": 8
+  },
+  "TECHNICAL_DETAIL": {
+    "has_numbers": 15,
+    "has_benchmark": 10,
+    "marketing_only": 2
+  },
+  "CORROBORATION": {
+    "per_secondary_source": 5,
+    "max": 10
+  },
+  "max_score": 100
+}

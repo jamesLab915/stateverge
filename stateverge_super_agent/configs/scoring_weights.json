@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "decision_source": "CONFIG_DEFAULT",
+  "WHY_NOW": 20,
+  "AI_AUTOMATION_LEVERAGE": 20,
+  "MARKET_DEMAND": 15,
+  "LOW_COST_TO_TEST": 10,
+  "DISTRIBUTION": 10,
+  "DEFENSIBILITY": 10,
+  "TECHNICAL_FEASIBILITY": 10,
+  "STATEVERGE_FIT": 5,
+  "max_score": 100,
+  "notes": "Scoring engine not active in Step 1; weights reserved for Step 3+."
+}

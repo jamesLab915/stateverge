@@ -1,0 +1,1288 @@
+{
+  "series": "stateverge_light_faith",
+  "version": 1,
+  "principle": "Organize by emotional search intent, not music style. Users search for a PROBLEM (anxiety, loneliness, sleep), not a genre. Title must hit the emotion first, faith comfort second.",
+  "title_rules": {
+    "do": [
+      "Lead with the listener's emotional state or moment of need",
+      "Use second person (You / Your) and 'A Prayer for ...' framing",
+      "Keep the real comfort promise short and specific",
+      "Optional single 🙏 emoji",
+      "<= 90 chars so it never truncates on mobile"
+    ],
+    "dont": [
+      "No track numbers (#15) or codes",
+      "No bare genre labels ('Christian Worship Music 2026')",
+      "No vague 'Beautiful Faith Song'"
+    ],
+    "youtube_title_format": "{emotion_title}",
+    "burn_in_title_format": "{song_title}"
+  },
+  "emotions": {
+    "anxiety": {
+      "zh": "焦虑",
+      "order": 1,
+      "title_keywords": [
+        "anxiety",
+        "anxious",
+        "worry",
+        "worried",
+        "fear",
+        "afraid",
+        "storm",
+        "overwhelm",
+        "panic",
+        "racing",
+        "restless",
+        "anchor",
+        "shelter"
+      ],
+      "generic_title": "A Prayer for an Anxious Heart 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer for anxiety",
+        "calm anxiety",
+        "peace in the storm",
+        "prayer for worry",
+        "stress relief prayer",
+        "anxious mind"
+      ],
+      "playlist_name": "Prayers for Anxiety · Peace in the Storm",
+      "playlist_desc": "When your mind won't stop racing. Quiet prayers and worship to calm an anxious heart and breathe again.",
+      "thumbnail_text": "FOR ANXIETY",
+      "hook_0_2s": "Feeling Anxious Tonight?",
+      "hook_2_4s": "This Prayer Is For You",
+      "compilation_title": "A Prayer for Anxiety 🙏 1 Hour to Calm Your Mind & Sleep in Peace",
+      "compilation_desc": "Feeling anxious? Worried? Your mind won't slow down?\nLet these prayers carry the weight for a while.\nGod sees every fear you're holding in silence.\nThis is for anyone trying to breathe again tonight."
+    },
+    "loneliness": {
+      "zh": "孤独",
+      "order": 2,
+      "title_keywords": [
+        "alone",
+        "lonely",
+        "loneliness",
+        "forgotten",
+        "forsaken",
+        "empty",
+        "echoes",
+        "echo",
+        "stay with me",
+        "miss",
+        "missing",
+        "by your side",
+        "no one"
+      ],
+      "generic_title": "When You Feel Alone Tonight 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer for loneliness",
+        "when you feel alone",
+        "feeling forgotten",
+        "god has not forgotten you",
+        "alone tonight prayer"
+      ],
+      "playlist_name": "When You Feel Alone · You Are Not Forgotten",
+      "playlist_desc": "For the lonely hours and empty rooms. A reminder that you are seen, you are loved, and you are never walking alone.",
+      "thumbnail_text": "YOU'RE NOT ALONE",
+      "hook_0_2s": "Feeling Alone Tonight?",
+      "hook_2_4s": "You Are Not Forgotten",
+      "compilation_title": "If You Feel Alone Tonight 🙏 God Has Not Forgotten You · 1 Hour Prayer",
+      "compilation_desc": "Feeling lost?\nFeeling forgotten?\nGod sees every tear you cry alone.\nThis prayer is for anyone carrying loneliness in silence tonight."
+    },
+    "strength": {
+      "zh": "力量",
+      "order": 3,
+      "title_keywords": [
+        "strength",
+        "strong",
+        "carry",
+        "carries",
+        "courage",
+        "power",
+        "powerful",
+        "weary",
+        "weak",
+        "overcome",
+        "hold on",
+        "向前走",
+        "endure"
+      ],
+      "generic_title": "When You Have Nothing Left 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer for strength",
+        "when you feel weak",
+        "prayer when tired",
+        "dont give up prayer",
+        "strength for today"
+      ],
+      "playlist_name": "Strength for the Weary · When You Want to Give Up",
+      "playlist_desc": "When you have nothing left to give. Prayers to renew your strength and help you take one more step.",
+      "thumbnail_text": "FOR STRENGTH",
+      "hook_0_2s": "Too Tired to Keep Going?",
+      "hook_2_4s": "Let Him Carry You",
+      "compilation_title": "When You Have Nothing Left 🙏 A Prayer for Strength When You're Weary",
+      "compilation_desc": "Tired?\nWorn down?\nReady to give up?\nYou don't have to be strong tonight — let Him carry you.\nThis is for anyone who needs strength for just one more day."
+    },
+    "hope": {
+      "zh": "希望",
+      "order": 4,
+      "title_keywords": [
+        "hope",
+        "dawn",
+        "tomorrow",
+        "highway",
+        "drive",
+        "road",
+        "journey",
+        "ahead",
+        "light ahead",
+        "lead me home",
+        "horizon",
+        "forward",
+        "one more dawn",
+        "long drive",
+        "guide"
+      ],
+      "generic_title": "Don't Give Up — Dawn Is Coming 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer for hope",
+        "dont give up",
+        "darkest hour",
+        "prayer when hopeless",
+        "trust god prayer",
+        "what comes next"
+      ],
+      "playlist_name": "Hope for the Hopeless · Dawn Is Coming",
+      "playlist_desc": "For your darkest hour, when you can't see the way forward. Prayers to hold on — because morning is coming.",
+      "thumbnail_text": "DON'T GIVE UP",
+      "hook_0_2s": "In Your Darkest Hour?",
+      "hook_2_4s": "Dawn Is Coming",
+      "compilation_title": "Listen Before You Give Up 🙏 A Prayer for Hope in Your Darkest Hour",
+      "compilation_desc": "Don't give up tonight.\nThe darkest hour comes before the dawn.\nWhen you can't see what's ahead, you can still trust the One who does.\nThis prayer is for anyone holding on by a thread."
+    },
+    "healing": {
+      "zh": "治愈",
+      "order": 5,
+      "title_keywords": [
+        "healing",
+        "heal",
+        "mercy",
+        "mercies",
+        "broken",
+        "grief",
+        "letting go",
+        "let go",
+        "tears",
+        "ocean",
+        "still waters",
+        "rain",
+        "rainy",
+        "rivers",
+        "river",
+        "comfort",
+        "sorrow",
+        "wounds",
+        "soul",
+        "grace"
+      ],
+      "generic_title": "A Prayer for a Heavy Heart 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer for healing",
+        "broken heart prayer",
+        "prayer for grief",
+        "comfort prayer",
+        "heavy heart",
+        "prayer for hard times"
+      ],
+      "playlist_name": "Healing for a Broken Heart · Come and Rest",
+      "playlist_desc": "For grief, heartbreak, and seasons too heavy to carry. Gentle prayers to let mercy wash over your soul.",
+      "thumbnail_text": "FOR HEALING",
+      "hook_0_2s": "Carrying Too Much Pain?",
+      "hook_2_4s": "Let Mercy Wash Over You",
+      "compilation_title": "A Prayer for a Broken Heart 🙏 Let Healing Wash Over You · 1 Hour",
+      "compilation_desc": "Carrying pain in silence?\nGrieving something no one else can see?\nLet mercy wash over your soul tonight.\nThis prayer is for every heart that's quietly breaking."
+    },
+    "sleep": {
+      "zh": "睡眠",
+      "order": 6,
+      "title_keywords": [
+        "sleep",
+        "night",
+        "midnight",
+        "nocturne",
+        "tonight",
+        "dream",
+        "lullaby",
+        "city sleeps",
+        "rest my soul",
+        "evening",
+        "moon",
+        "moonlight",
+        "manhattan night",
+        "city lights",
+        "skyline",
+        "starlight",
+        "late night"
+      ],
+      "generic_title": "Listen Before You Sleep 🙏 \"{song}\"",
+      "search_keywords": [
+        "prayer before sleep",
+        "listen before you sleep",
+        "prayer for insomnia",
+        "sleep prayer",
+        "peaceful sleep worship",
+        "calm mind to sleep"
+      ],
+      "playlist_name": "Prayers Before Sleep · Rest Your Heart Tonight",
+      "playlist_desc": "Listen before you sleep. Soft prayers to quiet your mind, release the day, and rest in peace.",
+      "thumbnail_text": "BEFORE YOU SLEEP",
+      "hook_0_2s": "Can't Sleep Tonight?",
+      "hook_2_4s": "Rest Your Heart",
+      "compilation_title": "Listen Before You Sleep 🙏 A Prayer to Quiet Your Mind & Rest in Peace",
+      "compilation_desc": "Can't fall asleep?\nMind still racing from the day?\nLay it all down for tonight.\nLet these prayers quiet your heart so you can finally rest."
+    },
+    "morning_prayer": {
+      "zh": "晨祷",
+      "order": 7,
+      "title_keywords": [
+        "morning",
+        "sunrise",
+        "new mercies",
+        "start your day",
+        "every season",
+        "new beginning",
+        "daybreak",
+        "dawn breaks",
+        "new day",
+        "awake",
+        "first light"
+      ],
+      "generic_title": "A Morning Prayer to Start Your Day 🙏 \"{song}\"",
+      "search_keywords": [
+        "morning prayer",
+        "start your day with god",
+        "new mercies prayer",
+        "morning worship",
+        "prayer to start the day",
+        "new beginning prayer"
+      ],
+      "playlist_name": "Morning Prayers · New Mercies for Today",
+      "playlist_desc": "Start your day in His presence. Prayers for new mercies, fresh strength, and grace to meet whatever comes.",
+      "thumbnail_text": "MORNING PRAYER",
+      "hook_0_2s": "Start Your Day With This",
+      "hook_2_4s": "New Mercies Today",
+      "compilation_title": "A Morning Prayer to Start Your Day 🙏 New Mercies for Today · Worship",
+      "compilation_desc": "Good morning.\nWhatever yesterday held, His mercies are new today.\nStart these next minutes in His presence.\nThis prayer is for anyone who needs fresh strength to begin again."
+    }
+  },
+  "songs": {
+    "Peace in the Storm": {
+      "primary": "anxiety",
+      "secondary": [
+        "sleep"
+      ],
+      "emotion_title": "A Prayer for Anxiety 🙏 When the Storm Won't Stop",
+      "lyric_seed": "Thunder rolls across the sky, mercy above the bridge"
+    },
+    "Anchor in the Waves": {
+      "primary": "anxiety",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "When Worry Pulls You Under 🙏 A Prayer to Calm Your Mind",
+      "lyric_seed": "Ocean wide and winds that roar, peace above the avenue"
+    },
+    "Anchor of Love": {
+      "primary": "anxiety",
+      "secondary": [
+        "healing"
+      ],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 You Are Held",
+      "lyric_seed": "When the waves rise high above, peace above the city"
+    },
+    "Not Forsaken": {
+      "primary": "loneliness",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "If You Feel Forgotten Tonight 🙏 God Has Not Forsaken You",
+      "lyric_seed": "Lonely hours and empty rooms, faith above New York"
+    },
+    "Footsteps in the Dark": {
+      "primary": "loneliness",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "When You Feel Alone in the Dark 🙏 You're Not Walking Alone",
+      "lyric_seed": "I can't see what's up ahead, love above the avenue"
+    },
+    "Whisper of Hope": {
+      "primary": "loneliness",
+      "secondary": [
+        "sleep",
+        "hope"
+      ],
+      "emotion_title": "A Prayer for Anyone Who Feels Alone 🙏 You Are Seen",
+      "lyric_seed": "In the silence, soft and low, grace above the city"
+    },
+    "Strength for Today": {
+      "primary": "strength",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "When You Have Nothing Left 🙏 A Prayer for Strength Today",
+      "lyric_seed": "I don't need to see the end, light above New York"
+    },
+    "Everlasting Arms": {
+      "primary": "strength",
+      "secondary": [
+        "sleep",
+        "healing"
+      ],
+      "emotion_title": "When You're Too Weak to Go On 🙏 He Will Carry You",
+      "lyric_seed": "When my strength is almost gone, calm above the bridge"
+    },
+    "Quiet Confidence": {
+      "primary": "strength",
+      "secondary": [
+        "anxiety"
+      ],
+      "emotion_title": "A Prayer for When You Feel Overwhelmed 🙏 Be Still",
+      "lyric_seed": "Not with noise but quiet trust, rest above the city"
+    },
+    "When the Road Feels Long": {
+      "primary": "strength",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "When You Want to Give Up 🙏 A Prayer for the Weary",
+      "lyric_seed": "When the road feels long, grace above the harbor lights"
+    },
+    "Dawn Is Coming": {
+      "primary": "hope",
+      "secondary": [
+        "morning_prayer"
+      ],
+      "emotion_title": "If You're in Your Darkest Hour 🙏 Dawn Is Coming",
+      "lyric_seed": "Darkest hour before the dawn, still above New York"
+    },
+    "Walk by Faith": {
+      "primary": "hope",
+      "secondary": [
+        "strength"
+      ],
+      "emotion_title": "When You Can't See the Way 🙏 A Prayer to Keep Going",
+      "lyric_seed": "I may not know the path I tread, light above the harbor lights"
+    },
+    "Courage for Tomorrow": {
+      "primary": "hope",
+      "secondary": [
+        "anxiety"
+      ],
+      "emotion_title": "Afraid of What Tomorrow Holds? 🙏 A Prayer for Courage",
+      "lyric_seed": "Yesterday is in Your hands, still above Manhattan"
+    },
+    "Light on the Highway": {
+      "primary": "hope",
+      "secondary": [
+        "strength"
+      ],
+      "emotion_title": "When You Don't Know What Comes Next 🙏 Trust the Light Ahead",
+      "lyric_seed": "City lights and open road, love above Brooklyn"
+    },
+    "Rivers of Mercy": {
+      "primary": "healing",
+      "secondary": [
+        "sleep"
+      ],
+      "emotion_title": "A Prayer for a Broken Heart 🙏 Let Mercy Wash Over You",
+      "lyric_seed": "Rivers of mercy wash my soul, hope above the bridge"
+    },
+    "Shelter in the Rain": {
+      "primary": "healing",
+      "secondary": [
+        "anxiety"
+      ],
+      "emotion_title": "When Life Feels Too Heavy 🙏 Come and Rest",
+      "lyric_seed": "Rain falls down on empty streets, mercy above Manhattan"
+    },
+    "Valley of Trust": {
+      "primary": "healing",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "Walking Through the Valley? 🙏 A Prayer for Hard Seasons",
+      "lyric_seed": "Through the valley I will trust, hope above Brooklyn"
+    },
+    "Rest in Grace": {
+      "primary": "sleep",
+      "secondary": [
+        "healing"
+      ],
+      "emotion_title": "Listen Before You Sleep 🙏 A Prayer to Quiet Your Heart",
+      "lyric_seed": "Weary soul, lay down your fear, rest above the harbor lights"
+    },
+    "Morning Mercies": {
+      "primary": "morning_prayer",
+      "secondary": [
+        "hope"
+      ],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 New Mercies Today",
+      "lyric_seed": "Morning light breaks through the gray, faith above Manhattan"
+    },
+    "Every Season": {
+      "primary": "morning_prayer",
+      "secondary": [
+        "hope",
+        "healing"
+      ],
+      "emotion_title": "A Prayer for a New Beginning 🙏 Through Every Season",
+      "lyric_seed": "Winter cold and summer sun, calm above Brooklyn"
+    },
+    "Rest Now, Weary Heart": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Rest Now, Weary Heart\"",
+      "lyric_seed": "Lay the heavy hours down, Let the silence be your crown"
+    },
+    "The Night Is Safe in You": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Night Is Safe in You\"",
+      "lyric_seed": "Shadows fall across the floor, Yet I will not fear the door"
+    },
+    "Lay Your Burdens Down": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Lay Your Burdens Down\"",
+      "lyric_seed": "Set the weight beside the bed, Quiet now the racing head"
+    },
+    "Quiet the Restless Mind": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Quiet the Restless Mind\"",
+      "lyric_seed": "Thoughts that will not slow their pace, Find their stillness in His grace"
+    },
+    "Under the Wing of Mercy": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Under the Wing of Mercy\"",
+      "lyric_seed": "Tucked beneath a sheltering hand, Safer than I understand"
+    },
+    "He Watches While You Sleep": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"He Watches While You Sleep\"",
+      "lyric_seed": "Close your eyes, the watch is kept, Heaven hasn't slept or slept"
+    },
+    "Still Enough to Hear You": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Still Enough to Hear You\"",
+      "lyric_seed": "When the noise has finally ceased, In the hush I find my peace"
+    },
+    "Let the Day Go": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Let the Day Go\"",
+      "lyric_seed": "All the things I did not do, I surrender now to You"
+    },
+    "Peace Over the Pillow": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Peace Over the Pillow\"",
+      "lyric_seed": "Cotton cool against my cheek, Strength descending on the weak"
+    },
+    "Hush, the Storm Has Passed": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Hush, the Storm Has Passed\"",
+      "lyric_seed": "Thunder gone behind the hill, All the trembling growing still"
+    },
+    "Carried Through the Dark": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Carried Through the Dark\"",
+      "lyric_seed": "I will not walk the night alone, Even sleep You call Your own"
+    },
+    "Sleep Beneath His Shadow": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Sleep Beneath His Shadow\"",
+      "lyric_seed": "Underneath the highest wing, Quiet as a hidden spring"
+    },
+    "The City Sleeps, You Hold Me": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The City Sleeps, You Hold Me\"",
+      "lyric_seed": "Windows dimming one by one, Streetlights soft, the day is done"
+    },
+    "No Fear in the Midnight Hour": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"No Fear in the Midnight Hour\"",
+      "lyric_seed": "When the clock has struck its low, And the lonely night winds blow"
+    },
+    "Breathe and Be Still": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Breathe and Be Still\"",
+      "lyric_seed": "In and out the gentle air, Slowing down a heart of care"
+    },
+    "Mercy Through the Night": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Mercy Through the Night\"",
+      "lyric_seed": "Every hour the moon will keep, Mercy guards me while I sleep"
+    },
+    "Soft Light at the Window": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Soft Light at the Window\"",
+      "lyric_seed": "Just a sliver, just a gleam, Watching over every dream"
+    },
+    "Your Hand Upon My Head": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Your Hand Upon My Head\"",
+      "lyric_seed": "Like a blessing softly pressed, Drawing all my fear to rest"
+    },
+    "Tomorrow Can Wait": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Tomorrow Can Wait\"",
+      "lyric_seed": "All the plans can keep till light, Lay them down and end the fight"
+    },
+    "Safe Until the Morning": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Safe Until the Morning\"",
+      "lyric_seed": "Bolt the door and dim the room, Banish every shape of gloom"
+    },
+    "Lullaby of Grace": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Lullaby of Grace\"",
+      "lyric_seed": "Soft the melody descends, Where the weary spirit mends"
+    },
+    "The Quiet After Prayer": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Quiet After Prayer\"",
+      "lyric_seed": "When the asking's finally said, And the heart is gently led"
+    },
+    "Close Your Eyes, He's Near": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Close Your Eyes, He's Near\"",
+      "lyric_seed": "You don't have to keep the watch, You don't have to hold the lock"
+    },
+    "A Calm That Holds the Night": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"A Calm That Holds the Night\"",
+      "lyric_seed": "Not a calm the world can give, Deeper than the way I live"
+    },
+    "Resting in Your Promise": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Resting in Your Promise\"",
+      "lyric_seed": "Every word that You have spoken, Stands when everything is broken"
+    },
+    "Let My Soul Lie Down": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Let My Soul Lie Down\"",
+      "lyric_seed": "Like a field at end of day, Let the tired green give way"
+    },
+    "The Watchman Never Sleeps": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Watchman Never Sleeps\"",
+      "lyric_seed": "On the wall above the town, Eyes that never once go down"
+    },
+    "Gentle Is the Dark": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Gentle Is the Dark\"",
+      "lyric_seed": "Not a void to be afraid, But a cloak that love has made"
+    },
+    "Surrender of the Evening": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Surrender of the Evening\"",
+      "lyric_seed": "I release the day I held, All its triumphs and its yells"
+    },
+    "Where Worry Cannot Follow": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Where Worry Cannot Follow\"",
+      "lyric_seed": "There's a country in the deep, Where the anxious cannot creep"
+    },
+    "Stillness Over Manhattan": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Stillness Over Manhattan\"",
+      "lyric_seed": "Towers humming low and dim, Rivers black against the rim"
+    },
+    "The Long Night Softens": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Long Night Softens\"",
+      "lyric_seed": "Hard edges of the hours fade, All the sharpness gently swayed"
+    },
+    "Held Until I Wake": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Held Until I Wake\"",
+      "lyric_seed": "Through the watches deep and blind, Love will never fall behind"
+    },
+    "Quiet Waters at Midnight": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Quiet Waters at Midnight\"",
+      "lyric_seed": "By the still and shining stream, Led beside a gentle dream"
+    },
+    "He Counts the Sleepless Hours": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"He Counts the Sleepless Hours\"",
+      "lyric_seed": "Every turning, every sigh, Every tear you've held inside"
+    },
+    "Settle, My Anxious Soul": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Settle, My Anxious Soul\"",
+      "lyric_seed": "Like a child against the chest, Cease the striving, take the rest"
+    },
+    "The Last Light Fades to Peace": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Last Light Fades to Peace\"",
+      "lyric_seed": "One by one the lamps go low, And the embered evenings glow"
+    },
+    "Whisper Me to Sleep": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Whisper Me to Sleep\"",
+      "lyric_seed": "Speak the soft and ancient word, Quieter than any heard"
+    },
+    "Rest for the Heavy Laden": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Rest for the Heavy Laden\"",
+      "lyric_seed": "Come to me, the tired and worn, All the weary, all the torn"
+    },
+    "Through the Silent Hours": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Through the Silent Hours\"",
+      "lyric_seed": "When the clock alone is heard, And the night withholds a word"
+    },
+    "A Shelter for the Night": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"A Shelter for the Night\"",
+      "lyric_seed": "Build the walls of mercy near, Bar the windows against fear"
+    },
+    "Even Here You Stay": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Even Here You Stay\"",
+      "lyric_seed": "In the room no one can see, In the dark that frightens me"
+    },
+    "Drift Into His Keeping": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Drift Into His Keeping\"",
+      "lyric_seed": "Loose the oars and leave the shore, Let the current carry more"
+    },
+    "The Dark Cannot Undo Me": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"The Dark Cannot Undo Me\"",
+      "lyric_seed": "Let it press against the glass, Let the longest shadows pass"
+    },
+    "Morning Will Find You Whole": {
+      "primary": "sleep",
+      "secondary": [],
+      "emotion_title": "Listen Before You Sleep 🙏 \"Morning Will Find You Whole\"",
+      "lyric_seed": "Lay the broken evening by, Underneath a mending sky"
+    },
+    "You Were Never Alone": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"You Were Never Alone\"",
+      "lyric_seed": "All the nights you thought were yours, Empty rooms and shuttered doors"
+    },
+    "A Friend Who Never Leaves": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"A Friend Who Never Leaves\"",
+      "lyric_seed": "People come and people part, Leaving winter in the heart"
+    },
+    "In the Empty Room": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"In the Empty Room\"",
+      "lyric_seed": "Chairs that no one comes to fill, Hours hanging, long and still"
+    },
+    "Seen by Heaven": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Seen by Heaven\"",
+      "lyric_seed": "When you feel you disappear, When no eyes are drawing near"
+    },
+    "The City of Strangers": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"The City of Strangers\"",
+      "lyric_seed": "Million faces, not a friend, Sidewalks with no welcome's end"
+    },
+    "Someone Knows Your Name": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Someone Knows Your Name\"",
+      "lyric_seed": "In a world that scrolls on by, Where the lonely learn to hide"
+    },
+    "When No One Calls": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"When No One Calls\"",
+      "lyric_seed": "Phone that never lights the dark, Silence settling, cold and stark"
+    },
+    "Closer Than a Brother": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Closer Than a Brother\"",
+      "lyric_seed": "Nearer than the nearest kin, Closer than the skin you're in"
+    },
+    "The Ache of Empty Hands": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"The Ache of Empty Hands\"",
+      "lyric_seed": "Nothing in the open palm, Reaching for a steady calm"
+    },
+    "He Sits With You Tonight": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"He Sits With You Tonight\"",
+      "lyric_seed": "On the edge of your despair, There is Someone sitting there"
+    },
+    "Not Forgotten": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Not Forgotten\"",
+      "lyric_seed": "Though the world has moved along, Though they've lost you in the song"
+    },
+    "A Light in the Lonely Hours": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"A Light in the Lonely Hours\"",
+      "lyric_seed": "When the evening turns to lead, And the lonely thoughts are fed"
+    },
+    "The One Who Stays": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"The One Who Stays\"",
+      "lyric_seed": "Everyone has somewhere new, Somewhere better, something true"
+    },
+    "Even in the Silence": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Even in the Silence\"",
+      "lyric_seed": "When no answer comes at all, When the prayers seem just to fall"
+    },
+    "Held When No One's Looking": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Held When No One's Looking\"",
+      "lyric_seed": "In the corner, out of view, Where the lonely make it through"
+    },
+    "Company in the Quiet": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Company in the Quiet\"",
+      "lyric_seed": "Not a word need cross the room, Not a sound dispel the gloom"
+    },
+    "The Long Way Home Alone": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"The Long Way Home Alone\"",
+      "lyric_seed": "Empty platform, late and gray, Trudging down the homeward way"
+    },
+    "You Are Not Invisible": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"You Are Not Invisible\"",
+      "lyric_seed": "Though they passed you on the street, Though they never paused to greet"
+    },
+    "Beside You in the Crowd": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Beside You in the Crowd\"",
+      "lyric_seed": "Lost among the moving sea, Lonelier than you should be"
+    },
+    "When the House Is Quiet": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"When the House Is Quiet\"",
+      "lyric_seed": "When the family's gone to bed, And the day hangs by a thread"
+    },
+    "Heaven Hears the Lonely": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Heaven Hears the Lonely\"",
+      "lyric_seed": "Every sigh into the dark, Every unaccompanied spark"
+    },
+    "A Hand in the Darkness": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"A Hand in the Darkness\"",
+      "lyric_seed": "Groping through the unlit hall, Bracing for another fall"
+    },
+    "Never Out of Reach": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Never Out of Reach\"",
+      "lyric_seed": "Far as you have ever roamed, Long as you have felt unhomed"
+    },
+    "Found in the Far Country": {
+      "primary": "loneliness",
+      "secondary": [],
+      "emotion_title": "When You Feel Alone Tonight 🙏 \"Found in the Far Country\"",
+      "lyric_seed": "Down the road you walked away, Hungry at the end of day"
+    },
+    "New Mercies at Sunrise": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"New Mercies at Sunrise\"",
+      "lyric_seed": "Morning breaks the eastern gray, Mercies new to start the day"
+    },
+    "First Light Over the River": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"First Light Over the River\"",
+      "lyric_seed": "Gold along the moving stream, Waking up the city's dream"
+    },
+    "This Day Is Yours": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"This Day Is Yours\"",
+      "lyric_seed": "Before my feet have touched the floor, I lay this morning at Your door"
+    },
+    "Wake My Soul to Praise": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Wake My Soul to Praise\"",
+      "lyric_seed": "Rise up, slumbering and dim, Lift the morning's earliest hymn"
+    },
+    "Morning Has Broken Clean": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Morning Has Broken Clean\"",
+      "lyric_seed": "Washed and rinsed the night away, Clean the canvas of the day"
+    },
+    "Before the City Stirs": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Before the City Stirs\"",
+      "lyric_seed": "While the avenues are still, Quiet on the harbor hill"
+    },
+    "Grace for the Day Ahead": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Grace for the Day Ahead\"",
+      "lyric_seed": "I do not know what comes my way, What the hours will hold today"
+    },
+    "Dawn Across the Harbor": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Dawn Across the Harbor\"",
+      "lyric_seed": "Ferries cutting silver wide, Morning riding on the tide"
+    },
+    "I Rise to Seek Your Face": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"I Rise to Seek Your Face\"",
+      "lyric_seed": "Early while the dew is new, I will turn my heart to You"
+    },
+    "The Sun Climbs Over Brooklyn": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"The Sun Climbs Over Brooklyn\"",
+      "lyric_seed": "Brick and rooftop catch the flame, Borough waking to its name"
+    },
+    "A Fresh Start in Your Hands": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"A Fresh Start in Your Hands\"",
+      "lyric_seed": "Yesterday is closed and gone, Here's a clean and dawning dawn"
+    },
+    "Open My Eyes This Morning": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Open My Eyes This Morning\"",
+      "lyric_seed": "Not just lids to greet the light, But a heart to see aright"
+    },
+    "Strength for the Coming Day": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Strength for the Coming Day\"",
+      "lyric_seed": "Fill the empty morning cup, Pour the patient power up"
+    },
+    "The First Prayer of the Day": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"The First Prayer of the Day\"",
+      "lyric_seed": "Before the email and the rush, In the early holy hush"
+    },
+    "Mercy as the Light Returns": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Mercy as the Light Returns\"",
+      "lyric_seed": "Sure as sunrise climbs the wall, Mercy answers every call"
+    },
+    "Sunrise on the Hudson": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Sunrise on the Hudson\"",
+      "lyric_seed": "Pink and amber on the deep, Waking what the night put to sleep"
+    },
+    "Lead Me Through These Hours": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Lead Me Through These Hours\"",
+      "lyric_seed": "Take my hand at break of day, Walk before me on the way"
+    },
+    "Today I Choose to Trust": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Today I Choose to Trust\"",
+      "lyric_seed": "Whatsoever this day brings, Heavy news or better things"
+    },
+    "Morning Song of Gratitude": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Morning Song of Gratitude\"",
+      "lyric_seed": "Thank You for the breath I take, Thank You for the eyes that wake"
+    },
+    "Begin Again With Me": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Begin Again With Me\"",
+      "lyric_seed": "Whatever yesterday became, Whatever loss or quiet shame"
+    },
+    "Light Spills Over Manhattan": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Light Spills Over Manhattan\"",
+      "lyric_seed": "Down the canyons made of glass, Morning lets the gold light pass"
+    },
+    "Rise and Greet the Mercy": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Rise and Greet the Mercy\"",
+      "lyric_seed": "Up, my soul, the night is through, Mercy waits to walk with you"
+    },
+    "Every Morning You Are Faithful": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"Every Morning You Are Faithful\"",
+      "lyric_seed": "Like the sunrise never late, Like the dawn that will not wait"
+    },
+    "The Day Belongs to You": {
+      "primary": "morning_prayer",
+      "secondary": [],
+      "emotion_title": "A Morning Prayer to Start Your Day 🙏 \"The Day Belongs to You\"",
+      "lyric_seed": "Not my plans and not my pride, Not the schedule I'd decide"
+    },
+    "Stronger Than the Storm": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Stronger Than the Storm\"",
+      "lyric_seed": "I have stood where the thunder breaks, Felt the ground give way beneath"
+    },
+    "I Will Not Break": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"I Will Not Break\"",
+      "lyric_seed": "Bend me, the wind, I will not fall, Press me low and I rise again"
+    },
+    "Ground Beneath My Feet": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Ground Beneath My Feet\"",
+      "lyric_seed": "When the floor is shifting sand, And the future has no name"
+    },
+    "Louder Than the Fear": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Louder Than the Fear\"",
+      "lyric_seed": "All the voices in my head, Telling me to give it up"
+    },
+    "Rise Like the Morning": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Rise Like the Morning\"",
+      "lyric_seed": "Knocked down to the lowest place, Ash and ember, spent and gray"
+    },
+    "Steel and Mercy": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Steel and Mercy\"",
+      "lyric_seed": "Make me tender, make me strong, Soft enough to feel the wrong"
+    },
+    "Hold the Line of Hope": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Hold the Line of Hope\"",
+      "lyric_seed": "When retreat is all I want, And surrender sings so sweet"
+    },
+    "Carried by a Greater Strength": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Carried by a Greater Strength\"",
+      "lyric_seed": "I ran until my strength was gone, Knees that buckled on the road"
+    },
+    "Fire That Won't Go Out": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Fire That Won't Go Out\"",
+      "lyric_seed": "They have tried to douse the flame, Tried to drown it in the rain"
+    },
+    "Standing After the Fall": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Standing After the Fall\"",
+      "lyric_seed": "Count the times that I went down, Count the dust upon my hands"
+    },
+    "Set My Spirit Free": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Set My Spirit Free\"",
+      "lyric_seed": "Years of holding what I feared, Chains I forged and then revered"
+    },
+    "The Sky Is Opening": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"The Sky Is Opening\"",
+      "lyric_seed": "Heavy clouds that would not part, Shut the light out from my heart"
+    },
+    "Run Toward the Light": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Run Toward the Light\"",
+      "lyric_seed": "Done with hiding in the gray, Done with shrinking from the day"
+    },
+    "Every Chain Is Falling": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Every Chain Is Falling\"",
+      "lyric_seed": "Link by link the iron groans, What enslaved me loosens, moans"
+    },
+    "Hope Is Breaking Through": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Hope Is Breaking Through\"",
+      "lyric_seed": "Cracks across the hardened ground, Where I thought no green was found"
+    },
+    "Lift Me Past the Dark": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Lift Me Past the Dark\"",
+      "lyric_seed": "I have crawled the lowest mile, Made the midnight my address"
+    },
+    "Wings I Didn't Know": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Wings I Didn't Know\"",
+      "lyric_seed": "Standing trembling at the edge, Sure the fall would be the end"
+    },
+    "Dawn Will Always Come": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Dawn Will Always Come\"",
+      "lyric_seed": "However long the night has run, However hidden grown the sun"
+    },
+    "Higher Than the Pain": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Higher Than the Pain\"",
+      "lyric_seed": "Let it ache and let it burn, I have one more thing to learn"
+    },
+    "Made Alive Again": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Made Alive Again\"",
+      "lyric_seed": "I was numb and I was through, Nothing left to carry through"
+    },
+    "Let the Tears Come": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Let the Tears Come\"",
+      "lyric_seed": "You don't have to hold it in, All the grief beneath the skin"
+    },
+    "Mend What's Broken": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Mend What's Broken\"",
+      "lyric_seed": "Bring the pieces in your hands, More than anyone understands"
+    },
+    "Gently He Restores": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Gently He Restores\"",
+      "lyric_seed": "Not with thunder, not with blame, Not with shouting out my name"
+    },
+    "Scars Become a Song": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Scars Become a Song\"",
+      "lyric_seed": "What once cut so deep and wide, What I worked so hard to hide"
+    },
+    "Pour the Healing Over Me": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Pour the Healing Over Me\"",
+      "lyric_seed": "Like a balm upon the burn, Like the rest the weary earn"
+    },
+    "Soft Place to Fall": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Soft Place to Fall\"",
+      "lyric_seed": "Tired of being strong alone, Tired of holding up the stone"
+    },
+    "Wholeness After Winter": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Wholeness After Winter\"",
+      "lyric_seed": "Frozen ground and barren tree, All the death that winter brings"
+    },
+    "Quiet the Wound": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Quiet the Wound\"",
+      "lyric_seed": "It has throbbed so long, this ache, Robbed the rest I cannot take"
+    },
+    "Held Through the Breaking": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Held Through the Breaking\"",
+      "lyric_seed": "When the breaking had to come, When there was no holding on"
+    },
+    "Grace Over the Ruins": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Grace Over the Ruins\"",
+      "lyric_seed": "Walk me through the broken stone, All the dreams I'd called my own"
+    },
+    "When the Panic Rises": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"When the Panic Rises\"",
+      "lyric_seed": "Heart that hammers in the dark, Breath that snags and will not start"
+    },
+    "Breathe Through the Night": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Breathe Through the Night\"",
+      "lyric_seed": "In for four and out for eight, Let the trembling dissipate"
+    },
+    "Quiet the Racing Heart": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Quiet the Racing Heart\"",
+      "lyric_seed": "Thoughts that lap me round and round, Spinning faster, gaining ground"
+    },
+    "Peace Louder Than Fear": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Peace Louder Than Fear\"",
+      "lyric_seed": "Let the dread declare its worst, Let it threaten, let it curse"
+    },
+    "Anchor in the Anxious Hour": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Anchor in the Anxious Hour\"",
+      "lyric_seed": "When the worry pulls the tide, And there's nowhere left to hide"
+    },
+    "You Hold the Trembling": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"You Hold the Trembling\"",
+      "lyric_seed": "Hands that shake and will not still, Knees that buckle 'gainst my will"
+    },
+    "Calm Comes Like a Tide": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Calm Comes Like a Tide\"",
+      "lyric_seed": "Slow and sure across the sand, Covering the restless land"
+    },
+    "Fear Has No Address Here": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Fear Has No Address Here\"",
+      "lyric_seed": "Build the house of quiet trust, Let the worry turn to dust"
+    },
+    "Steady When I Shake": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Steady When I Shake\"",
+      "lyric_seed": "All my certainties dissolve, All my brave words come apart"
+    },
+    "The Worry Loosens Its Grip": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"The Worry Loosens Its Grip\"",
+      "lyric_seed": "Knuckles white around the dread, Tighter than the words I've said"
+    },
+    "Hollow Surrender": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Hollow Surrender\"",
+      "lyric_seed": "I walked the valley with an empty name, Every prayer came back like wind and ash"
+    },
+    "Harbor Silence": {
+      "primary": "anxiety",
+      "secondary": [],
+      "emotion_title": "A Prayer for an Anxious Heart 🙏 \"Harbor Silence\"",
+      "lyric_seed": "I waited in the harbor with no reply, Rain on the railing, unanswered night"
+    },
+    "Cinder of Returns": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Cinder of Returns\"",
+      "lyric_seed": "Fear sat gentle in the longest night, A music box hummed under cathedral light"
+    },
+    "Shroud of Unravels": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Shroud of Unravels\"",
+      "lyric_seed": "Thunder far off and a vigil kept, I tore the shroud of every unanswered breath"
+    },
+    "Harbor of Kneels": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Harbor of Kneels\"",
+      "lyric_seed": "Storm at my back and shelter ahead, Prodigal feet on the harbor stones"
+    },
+    "Ashes of Unbroken": {
+      "primary": "strength",
+      "secondary": [],
+      "emotion_title": "When You Have Nothing Left 🙏 \"Ashes of Unbroken\"",
+      "lyric_seed": "Broken but rebuilding in the rain, Wilderness testing every fragile frame"
+    },
+    "Hymn and Endures": {
+      "primary": "hope",
+      "secondary": [],
+      "emotion_title": "Don't Give Up — Dawn Is Coming 🙏 \"Hymn and Endures\"",
+      "lyric_seed": "A prayer in the dark that still endures, War drums under a quiet hymn"
+    },
+    "Ember and Burns Clean": {
+      "primary": "healing",
+      "secondary": [],
+      "emotion_title": "A Prayer for a Heavy Heart 🙏 \"Ember and Burns Clean\"",
+      "lyric_seed": "Exhausted ember, burning clean, The space between falling and being caught"
+    }
+  }
+}

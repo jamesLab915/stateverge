@@ -6,10 +6,10 @@
     "long": {
       "music_priority": "suno_first",
       "roots_priority": [
-        "/Volumes/SV_CACHE/inbox/suno",
-        "/Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno",
         "/Volumes/SV_CACHE/inbox/souno",
-        "/Volumes/SV_TRANSFER/04_AUDIO/music/nyc_long"
+        "/Volumes/SV_CACHE/04_AUDIO/music/nyc_long"
       ],
       "envato_fallback_themes": ["skyline_sequence", "rain_night", "unknown"],
       "driving": { "music_source": "suno", "audio_mode": "music_first", "music_required": true },
@@ -25,15 +25,14 @@
     "zhang_ziwei": {
       "music_priority": "suno_zhang_ziwei_first",
       "roots_priority": [
-        "/Volumes/SV_BACKUP/suno/stateverge_vocal_albums/zhang_ziwei_album_01_sanchongdaiji",
-        "/Volumes/SV_CACHE/inbox/suno",
-        "/Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno"
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/03_vocal_albums/zhang_ziwei_album_01_sanchongdaiji",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno",
+        "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno"
       ],
       "mv_render_root": "/Volumes/SV_CACHE/renders/zhang_ziwei_mvs",
       "mv_materials_same_as": "stateverge_music",
       "footage_roots": [
-        "/Volumes/SV_CACHE/air",
-        "/Volumes/SV_TRANSFER/01_VIDEO/nyc_long"
+        "/Volumes/SV_CACHE/ferry"
       ],
       "oauth_token": "data/youtube/token_shorts.json",
       "upload_script": "scripts/nyc_auto/youtube_upload_direct_zhang_ziwei.py",

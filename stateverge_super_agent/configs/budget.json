@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "decision_source": "CONFIG_DEFAULT",
+  "REAL_RESEARCH_ENABLED": true,
+  "AUTO_SPAWN_ENABLED": false,
+  "PUBLIC_ACTIONS_ENABLED": false,
+  "EXPENSIVE_MODEL_CALLS_ENABLED": false,
+  "CHEAP_MODEL_CALLS_ENABLED": true,
+  "ZERO_EXTERNAL_SPEND": false,
+  "STEP2_MAX_EXTERNAL_MODEL_COST_USD": 1.0,
+  "daily_soft_cap_usd": 1.0,
+  "per_agent_soft_cap_usd": 0.0,
+  "BUDGET_PER_AGENT": 0.0,
+  "human_approval_required_above_usd": 5.0,
+  "notes": "Step 2: REAL_RESEARCH on. Cheap extraction allowed under STEP2_MAX_EXTERNAL_MODEL_COST_USD. No spawn/public/expensive."
+}

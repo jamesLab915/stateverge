@@ -11,17 +11,22 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 
-def _default_private_root() -> Path:
+def _default_private_roots() -> tuple[Path, ...]:
+    roots: list[Path] = []
     try:
         from stateverge_paths import SSD_ROOT
 
-        p = SSD_ROOT / "私人别碰"
+        roots.append(SSD_ROOT / "私人别碰")
     except Exception:
-        p = Path("/Volumes/StateVerge/私人别碰")
-    try:
-        return p.resolve()
-    except OSError:
-        return p
+        roots.append(Path("/Volumes/StateVerge/私人别碰"))
+    roots.append(Path("/Volumes/SV_BACKUP/_OLD_SYSTEM_ARCHIVE_20260506_011425/私人别碰"))
+    out: list[Path] = []
+    for p in roots:
+        try:
+            out.append(p.expanduser().resolve())
+        except OSError:
+            out.append(p.expanduser())
+    return tuple(out)
 
 
 def _config_candidates() -> tuple[Path, ...]:
@@ -52,7 +57,7 @@ def _load_protected_roots() -> tuple[Path, ...]:
                 return tuple(out)
         except (json.JSONDecodeError, OSError, ValueError):
             continue
-    return (_default_private_root(),)
+    return _default_private_roots()
 
 
 _PROTECTED_ROOTS: tuple[Path, ...] | None = None

@@ -1,0 +1,43 @@
+{
+  "version": "stateverge_music_zh_copy_v1",
+  "brand": "深夜安静陪伴 · 华语原创",
+  "positioning": "走心不煽情的陪伴系音乐 —— 不是情歌套路，是说人话的原创华语歌",
+  "channel_name": "StateVerge Music 国语",
+  "youtube_channel_id": "UCeeXHRwdNaw59TPkNSrMGKQ",
+  "channel_url": "https://www.youtube.com/channel/UCeeXHRwdNaw59TPkNSrMGKQ",
+  "title_templates": {
+    "rainy_window_farewell": "\"{song_title}\" · {artist} · 雨夜情歌 · 治愈系华语原创",
+    "midnight_city_insomnia": "\"{song_title}\" · 纽约深夜 · {artist} · 失眠陪伴音乐",
+    "ferry_farewell_journey": "\"{song_title}\" · 异乡告别 · {artist} · 华语原创",
+    "open_road_forward": "\"{song_title}\" · 一个人的远方 · {artist} · 治愈系华语"
+  },
+  "description_template": "{opening_line}\n\n\"{song_title}\" —— StateVerge Music 国语原创作品，\n由 {artist} 演唱。\n画面取自 {nyc_location} 真实实拍。\n\n{carry_lines}\n\n适合：深夜独处 · 情绪低谷 · 想念一个人 · 异乡夜晚\n\n如果你正走在一段难熬的日子里 ——\n这首歌，是给你的。\n\n✦ AI 编曲创作 · 纽约真实画面 · 无采样\n\n─────────────────\n🎧 更多歌单 → {playlist_name} → {playlist_url}\n✦ StateVerge Music 国语 全部原创 → {channel_url}\n─────────────────\n\n#StateVergeMusic国语 #JamesSV #FionaSV #华语原创 #治愈音乐 #失眠歌单 #深夜陪伴 #情歌 #原创音乐",
+  "opening_lines": {
+    "rainy_window_farewell": "雨打在窗上的时候，最容易想起一个人。",
+    "midnight_city_insomnia": "凌晨两点还醒着的时候，需要一些安静的歌。",
+    "ferry_farewell_journey": "有些再见，说出口的时候还没真正明白。",
+    "open_road_forward": "不是所有歌都需要悲伤，有些歌是关于走出去的。"
+  },
+  "carry_lines_default": "走心不煽情的陪伴系音乐，安静、真实、不喊唱。\n纽约真实画面，James-SV 与 Fiona-SV 演唱。",
+  "pinned_comments": [
+    "今晚睡不着的话，希望这首歌能陪你一会儿。🌃",
+    "有些情绪不需要说出口，这首歌替你说了。",
+    "如果你也在异乡，这首歌是给你的。",
+    "分享给正在经历难过的朋友，有时候音乐比语言更有用。"
+  ],
+  "tags_required": [
+    "StateVergeMusic国语",
+    "JamesSV",
+    "FionaSV",
+    "华语原创",
+    "原创音乐"
+  ],
+  "tags_by_scene": {
+    "rainy_window_farewell": ["国语情歌", "雨夜歌单", "想念一个人", "失恋情歌", "治愈系华语情歌"],
+    "midnight_city_insomnia": ["失眠歌单", "深夜歌单", "城市夜晚", "助眠音乐", "一个人加班听的歌"],
+    "ferry_farewell_journey": ["思乡歌单", "远行歌曲", "海外华人", "异乡歌单", "离别情歌"],
+    "open_road_forward": ["开车歌单", "公路情歌", "治愈歌单", "励志华语", "自驾音乐"]
+  },
+  "seo_avoid": ["翻唱", "cover", "抖音神曲", "网络热歌"],
+  "seo_primary": ["华语原创音乐", "治愈系音乐", "失眠歌单", "深夜情歌", "国语情歌"]
+}

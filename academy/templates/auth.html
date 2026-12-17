@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}{{ t('register') }}{% else %}{{ t('login') }}{% endif %}{% endblock %}
+{% block body %}
+  <h1>{% if mode == 'register' %}{{ t('register') }}{% else %}{{ t('login') }}{% endif %}</h1>
+  {% if error == 'email_taken' %}<p class="warn">这个邮箱已经注册。</p>{% endif %}
+  {% if error == 'invalid_credentials' %}<p class="warn">请使用有效邮箱，密码至少 8 位。</p>{% endif %}
+  {% if error == 'bad' %}<p class="warn">邮箱或密码不正确。</p>{% endif %}
+  {% if error == 'csrf' %}<p class="warn">请刷新页面后重试。</p>{% endif %}
+  <form class="card" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if mode == 'login' %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <label>{{ t('email') }}<input name="email" type="email" autocomplete="username" required></label>
+    {% if mode == 'register' %}
+      <label>{{ t('name') }}<input name="name" maxlength="80"></label>
+    {% endif %}
+    <label>{{ t('password') }}<input name="password" type="password" autocomplete="{% if mode == 'register' %}new-password{% else %}current-password{% endif %}" minlength="8" required></label>
+    <button type="submit">{% if mode == 'register' %}{{ t('register') }}{% else %}{{ t('login') }}{% endif %}</button>
+  </form>
+{% endblock %}

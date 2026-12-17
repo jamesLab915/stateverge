@@ -16,7 +16,19 @@ FERRY_RE = re.compile(r"(ferry|staten)", re.I)
 
 
 def asset_id_for(path: Path) -> str:
-    return hashlib.sha1(str(path.resolve()).encode("utf-8")).hexdigest()[:16]
+    """Stable ID: hash of the identity (pre-NAS) path so metadata keeps matching."""
+    ident = path
+    try:
+        from utils.storage_roots import identity_path
+
+        ident = identity_path(path)
+    except Exception:
+        ident = path
+    try:
+        key = str(ident.resolve())
+    except OSError:
+        key = str(ident)
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
 
 
 def probe(path: Path) -> dict[str, Any]:

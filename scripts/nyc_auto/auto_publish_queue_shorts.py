@@ -86,7 +86,7 @@ def main() -> int:
     ap.add_argument(
         "--music-category",
         default="rnb",
-        help="Default: Suno RNB at /Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno/rnb",
+        help="Default: Suno RNB at /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/rnb",
     )
     ap.add_argument("--music-volume", type=float, default=0.30)
     ap.add_argument("--original-volume", type=float, default=1.0)

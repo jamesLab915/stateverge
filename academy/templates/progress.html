@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ t('progress') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('progress') }}</h1>
+  <article>
+    <h2>{{ t('accuracy') }}</h2>
+    {% if snapshot.accuracy is not none %}
+      <p>{{ (snapshot.accuracy * 100) | round(0) }}% · {{ snapshot.correct }}/{{ snapshot.correct + snapshot.incorrect }}</p>
+    {% else %}
+      <p>{{ t('empty') }}</p>
+    {% endif %}
+    {% if snapshot.topics %}
+      <ul>
+        {% for topic in snapshot.topics %}
+          <li>{{ topic.topic }} · {{ (topic.accuracy * 100) | round(0) }}%{% if topic.weak %} · {{ t('weak') }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </article>
+  <article>
+    <h2>{{ t('weak') }}</h2>
+    {% if snapshot.weak %}
+      <ul>
+        {% for topic in snapshot.weak %}
+          <li>{{ topic.topic }} · {{ (topic.accuracy * 100) | round(0) }}% · {{ topic.attempts }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">{{ t('empty') }}</p>
+    {% endif %}
+  </article>
+  <div class="grid">
+    {% for level in snapshot.levels %}
+      <article>
+        <h2>{{ level.label_zh if lang == 'zh' else level.label_en }}</h2>
+        <p>{{ level.done }} / {{ level.total }}</p>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

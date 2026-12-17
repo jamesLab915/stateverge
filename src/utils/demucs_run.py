@@ -74,11 +74,17 @@ def build_demucs_cmd(
     device: str,
     segment: int,
     shifts: int,
+    two_stems: str | None = "vocals",
 ) -> list[str]:
-    return [
-        demucs_exe,
-        "--two-stems",
-        "vocals",
+    """Build Demucs CLI.
+
+    ``two_stems="vocals"`` → vocals / no_vocals.
+    ``two_stems=None`` → full 4-stem (drums/bass/other/vocals); use ``other`` for ambience.
+    """
+    cmd = [demucs_exe]
+    if two_stems:
+        cmd += ["--two-stems", str(two_stems)]
+    cmd += [
         "--device",
         str(device),
         "--segment",
@@ -91,6 +97,7 @@ def build_demucs_cmd(
         str(out_parent),
         str(wav_in),
     ]
+    return cmd
 
 
 def _unique_segment_plan(primary: int, fallbacks: tuple[int, ...]) -> list[int]:
@@ -122,6 +129,7 @@ def run_demucs_long_audio(
     dry_run: bool,
     log_file: Path,
     fallback_segments: tuple[int, ...] = (5, 3),
+    two_stems: str | None = "vocals",
 ) -> tuple[bool, dict[str, Any]]:
     """Try Demucs with segment ``segment_primary``, then each ``fallback_segments`` value (deduped).
 
@@ -139,6 +147,7 @@ def run_demucs_long_audio(
         "demucs_segment_requested": int(segment_requested),
         "demucs_segment_used": int(segment_primary),
         "demucs_shifts": shifts,
+        "demucs_two_stems": two_stems,
         "demucs_returncode": -1,
     }
 
@@ -166,6 +175,7 @@ def run_demucs_long_audio(
             device=device,
             segment=seg,
             shifts=shifts,
+            two_stems=two_stems,
         )
         banner = (
             f"\n{'=' * 72}\n"

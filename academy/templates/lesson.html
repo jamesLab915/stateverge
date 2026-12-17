@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title_zh if lang == 'zh' else lesson.title_en }}{% endblock %}
+{% block body %}
+  <p class="muted">{{ levels[lesson.level].zh if lang == 'zh' else levels[lesson.level].en }} · {{ lesson.minutes }} min</p>
+  <h1>{{ lesson.title_zh if lang == 'zh' else lesson.title_en }}</h1>
+  <p class="disclaimer">{{ t('not_official') }}</p>
+  {% if characters %}
+    <article>
+      <h2>James / Emma</h2>
+      {% for person in characters %}
+        <p><strong>{{ person.name }}</strong> — {{ person.role_zh if lang == 'zh' else person.role_en }}</p>
+        <p class="muted">{{ person.look_zh if lang == 'zh' else person.look_en }} {{ person.voice_zh if lang == 'zh' else person.voice_en }}</p>
+      {% endfor %}
+    </article>
+  {% endif %}
+  <article id="objectives">
+    <h2>{{ t('objectives') }}</h2>
+    {% set objectives = lesson.objectives_zh if lang == 'zh' else lesson.objectives_en %}
+    <ul>
+      {% for line in objectives %}
+        <li>{{ line }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  <article>
+    <h2>{{ t('explain') }}</h2>
+    <p>{{ lesson.explain_zh if lang == 'zh' else lesson.explain_en }}</p>
+  </article>
+  <article id="vocab">
+    <h2>{{ t('vocab') }}</h2>
+    <div class="grid">
+      {% for card in lesson.vocab %}
+        <div class="card">
+          <h3>{{ card.en }}</h3>
+          <p>{{ card.zh }}</p>
+          <p>{{ card.example_en }}</p>
+          <p class="muted">{{ card.example_zh }}</p>
+          {% if user %}
+            <form method="post" action="/lessons/{{ lesson.id }}/vocab" class="row">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <input type="hidden" name="term" value="{{ card.en }}">
+              <button class="secondary" name="status" value="known" type="submit">{{ t('known') }}</button>
+              <button class="secondary" name="status" value="learning" type="submit">{{ t('learning') }}</button>
+            </form>
+            {% if vocab_state.get(card.en) %}<p class="ok">{{ vocab_state.get(card.en) }}</p>{% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+  <article id="listening">
+    <h2>{{ t('listening') }}</h2>
+    <p class="muted">文字对话。没有音频文件。</p>
+    <div class="dialogue">
+      {% for line in lesson.listening.lines %}
+        <p><strong>{{ line.speaker }}:</strong> {{ line.en }}<br><span class="muted">{{ line.zh }}</span></p>
+      {% endfor %}
+    </div>
+  </article>
+  <article id="speaking">
+    <h2>{{ t('speaking') }}</h2>
+    <p>{{ lesson.speaking_zh if lang == 'zh' else lesson.speaking_en }}</p>
+    <p><strong>{{ lesson.speaking_target }}</strong></p>
+    {% if user %}
+      <form method="post" action="/lessons/{{ lesson.id }}/practice">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="kind" value="speaking">
+        <button class="secondary" type="submit">{{ t('self_check') }}</button>
+      </form>
+    {% endif %}
+  </article>
+  <article id="reading">
+    <h2>{{ t('reading') }}</h2>
+    <p>{{ lesson.reading_en }}</p>
+    <p class="muted">{{ lesson.reading_gloss_zh }}</p>
+  </article>
+  {% if lesson.math %}
+    <article id="math">
+      <h2>{{ t('math') }}</h2>
+      <p>{{ lesson.math.note_zh if lang == 'zh' else lesson.math.note_en }}</p>
+    </article>
+  {% endif %}
+  <article id="writing">
+    <h2>Writing</h2>
+    <p>{{ lesson.writing_zh if lang == 'zh' else lesson.writing_en }}</p>
+    {% if user %}
+      <form method="post" action="/lessons/{{ lesson.id }}/practice">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="kind" value="writing">
+        <button class="secondary" type="submit">{{ t('wrote_it') }}</button>
+      </form>
+    {% endif %}
+  </article>
+  <article id="quiz">
+    <h2>{{ t('quiz') }}</h2>
+    {% if not user %}
+      <p><a href="/login?next=/lessons/{{ lesson.id }}">{{ t('login') }}</a></p>
+    {% else %}
+      <form method="post" action="/lessons/{{ lesson.id }}/quiz">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        {% for question in lesson.quiz %}
+          <fieldset>
+            <legend>{{ question.prompt_zh if lang == 'zh' else question.prompt_en }}</legend>
+            {% for choice in question.choices %}
+              <label><input type="radio" name="q_{{ question.id }}" value="{{ choice.id }}" required> {{ choice.zh if lang == 'zh' else choice.en }}</label>
+            {% endfor %}
+          </fieldset>
+        {% endfor %}
+        <button type="submit">{{ t('quiz') }}</button>
+      </form>
+    {% endif %}
+    {% if result %}
+      <p class="ok">{{ result.correct }} / {{ result.total }}</p>
+      {% for item in result.graded %}
+        <details {% if not item.ok %}open{% endif %}>
+          <summary>{{ item.question.prompt_zh if lang == 'zh' else item.question.prompt_en }} — {% if item.ok %}OK{% else %}×{% endif %}</summary>
+          <p>{{ item.question.explain_zh if lang == 'zh' else item.question.explain_en }}</p>
+        </details>
+      {% endfor %}
+    {% endif %}
+  </article>
+  <article>
+    <h2>{{ t('review') }}</h2>
+    <p>{{ lesson.review_zh if lang == 'zh' else lesson.review_en }}</p>
+  </article>
+{% endblock %}

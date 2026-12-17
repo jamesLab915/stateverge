@@ -1,0 +1,60 @@
+# Editor V2 weights — explainable, tunable
+
+version: editor_v2
+model_version: editor_v2_heuristic_1
+
+window_sec: 5.0
+min_segment_sec: 2.0
+max_segment_sec: 30.0
+
+weights:
+  technical: 0.15
+  visual: 0.18
+  interest: 0.20
+  continuity: 0.18
+  location: 0.05
+  rarity: 0.05
+  motion: 0.12
+  # geo_story_value applied separately in edit_score (+0–4 pts), not as fame KEEP
+  repetition_penalty: 0.08
+  stationary_penalty: 0.10
+
+thresholds:
+  keep_min: 52
+  shorten_min: 32
+  protect_continuity_min: 80
+  opening_min: 58
+  edit_qc_min: 70
+  cold_open_sec_min: 5
+  cold_open_sec_max: 12
+  journey_keep_ratio_min: 0.45
+  target_keep_ratio: 0.62
+
+rhythm:
+  min_keep_run: 4
+  min_remove_run: 2
+  cut_hysteresis: 6.0
+  neighbor_smoothing: true
+
+boring:
+  red_light_shorten_sec: 8
+  traffic_compress_ratio: 0.25
+  stationary_remove_sec: 45
+
+paths:
+  artifacts_root: artifacts/editor_v2
+  db_path: data/editor_v2/db/editor_v2.sqlite
+  cache_root: data/editor_v2/cache
+  reports_root: data/editor_v2/reports
+
+audio:
+  prefer_music: true
+  loudness_lufs: -14
+  avoid_cut_pop: true
+
+render:
+  aspect: "16:9"
+  prefer_cut: true
+  crossfade_sec: 0.12
+  no_digital_zoom: true
+  no_tiktok_transitions: true

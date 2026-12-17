@@ -1,0 +1,89 @@
+{
+  "version": "stateverge_work_disk_policy_v1",
+  "note": "Watermark-driven GC for DERIVED outputs only. Raw footage and source audio are never candidates. A candidate is reclaimed only when its publication is proven from upload evidence.",
+
+  "volumes": {
+    "/Volumes/SV_CACHE": { "target_free_pct": 20.0, "critical_free_pct": 8.0 },
+    "/Volumes/SV_TRANSFER": { "target_free_pct": 15.0, "critical_free_pct": 5.0 },
+    "/Volumes/SV_BACKUP": { "target_free_pct": 10.0, "critical_free_pct": 3.0 }
+  },
+
+  "derived_roots": [
+    {
+      "path": "/Volumes/SV_CACHE/deliverables/nyc_long_daily",
+      "granularity": "dir",
+      "keep_recent": 5,
+      "min_age_days": 7,
+      "regenerable_from": "DJI footage + nyc_long_daily pipeline"
+    },
+    {
+      "path": "/Volumes/SV_CACHE/renders/stateverge_music_mvs_v2",
+      "granularity": "dir",
+      "keep_recent": 5,
+      "min_age_days": 7,
+      "regenerable_from": "source audio + mv pipeline"
+    },
+    {
+      "path": "/Volumes/SV_CACHE/renders/stateverge_music_mvs_v3_zh",
+      "granularity": "dir",
+      "keep_recent": 5,
+      "min_age_days": 7,
+      "regenerable_from": "source audio + mv pipeline"
+    },
+    {
+      "path": "/Volumes/SV_CACHE/renders/stateverge_public_domain_classic_mvs",
+      "granularity": "dir",
+      "keep_recent": 5,
+      "min_age_days": 7,
+      "regenerable_from": "source audio + mv pipeline"
+    },
+    {
+      "path": "/Volumes/SV_CACHE/music_shorts_deliverables",
+      "granularity": "file",
+      "keep_recent": 20,
+      "min_age_days": 3,
+      "regenerable_from": "source audio + shorts pipeline"
+    },
+    {
+      "path": "/Volumes/SV_CACHE/nyc_hook_shorts_deliverables",
+      "granularity": "file",
+      "keep_recent": 20,
+      "min_age_days": 3,
+      "regenerable_from": "DJI footage + hook shorts pipeline"
+    },
+    {
+      "path": "/Volumes/SV_TRANSFER/ready_to_upload/shorts_clips",
+      "granularity": "file",
+      "keep_recent": 20,
+      "min_age_days": 3,
+      "regenerable_from": "DJI footage + shorts pipeline"
+    }
+  ],
+
+  "never_touch": [
+    "/Volumes/SV_CACHE/DJI_素材库",
+    "/Volumes/SV_BACKUP/DJI_素材库",
+    "/Volumes/Stateverge/MASTER_IMPORT",
+    "/Volumes/SV_CACHE/04_AUDIO",
+    "/Volumes/SV_BACKUP/suno",
+    "/Volumes/SV_CACHE/comfyui_models",
+    "/Volumes/SV_CACHE/ferry"
+  ],
+
+  "publication_evidence": {
+    "upload_history_csv": "data/youtube/upload_history.csv",
+    "ledgers": [
+      "/Volumes/SV_CACHE/stateverge_music_channel_auto/ledger/mv_publish_ledger.json",
+      "/Volumes/SV_CACHE/stateverge_music_zh_channel_auto/ledger/mv_publish_ledger.json",
+      "/Volumes/SV_CACHE/stateverge_public_domain_classic_channel_auto/ledger/mv_publish_ledger.json",
+      "data/music_shorts/raw_shorts_ledger.json"
+    ]
+  },
+
+  "safety": {
+    "require_published_proof": true,
+    "max_delete_per_run_gb": 300.0,
+    "max_delete_per_run_items": 200,
+    "honor_protected_paths_json": true
+  }
+}

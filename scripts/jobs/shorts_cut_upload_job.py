@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Shorts cut + optional YouTube upload (Pro-only).
 
-**Source policy (independent of NYC long-form):** ``materials_dir_video``
-scans **only** ``STATEVERGE_SHORTS_MATERIALS_DIR`` (default ``/Volumes/SV_CACHE/air``).
+**Source policy (aligned with NYC long-form):** ``materials_dir_video``
+scans ``STATEVERGE_SHORTS_MATERIALS_DIRS`` (default same DJI libraries as long daily:
+``/Volumes/SV_CACHE/DJI_素材库`` + ``/Volumes/SV_BACKUP/DJI_素材库``, **recursive**).
 Portrait-only when ``STATEVERGE_SHORTS_PORTRAIT_ONLY=1``; default **off** (landscape allowed, center-crop to 9:16).
-No weekday 05:00–18:00, no driving-only pool, no chronological long assembly rules.
 
 - Highlight scoring + random pick from top-N.
 - Video: portrait pad or landscape center-crop to 1080×1920, CFR, yuv420p, no ``-c:v copy``.
@@ -42,6 +42,8 @@ SHORTS_USES_LONG_POLICY = False
 _FALLBACK_SHORTS_RUNTIME = Path.home() / "StateVerge" / "data" / "shorts_runtime"
 SHORTS_LEDGER_FLOCK_SUFFIX = ".shorts_used_assets.fcntl.lock"
 SHORTS_RESERVE_LEASE_SEC = 7200
+# Keep in sync with channel_guard.SHORTS_MIN_DURATION_SEC (upload guard).
+SHORTS_MIN_OUTPUT_DURATION_SEC = 5.0
 
 _SCRIPTS_ROOT = Path(__file__).resolve().parent.parent
 _AUDIO_SCRIPTS = _SCRIPTS_ROOT / "audio"
@@ -73,6 +75,7 @@ try:
         shorts_renders_root,
         shorts_used_assets_json,
         token_shorts_path,
+        nyc_shorts_token_path,
         youtube_client_secrets_path,
     )
     from utils.storage_paths import get_sv_cache, get_sv_transfer  # noqa: E402
@@ -82,6 +85,9 @@ except Exception:
 
     def get_sv_cache(*, verbose: bool = False) -> Path:  # type: ignore[misc]
         return Path("/Volumes/SV_CACHE")
+
+    def nyc_shorts_token_path() -> Path:  # type: ignore[misc]
+        return Path.home() / "StateVerge/data/youtube/token_shorts.json"
 
     def token_shorts_path() -> Path:  # type: ignore[misc]
         return Path.home() / "StateVerge/data/youtube/token_shorts.json"
@@ -155,12 +161,14 @@ SIPS = shutil.which("sips") or "/usr/bin/sips"
 EXIFTOOL = shutil.which("exiftool")
 
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
-IMAGE_EXT = {".jpg", ".jpeg", ".png", ".heic", ".dng", ".tif", ".tiff"}
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".heic", ".tif", ".tiff"}
 MUSIC_SUBDIR = Path("04_AUDIO") / "music" / "shorts"
 MUSIC_LIBRARY_ROOT = Path("04_AUDIO") / "music"
 # Video Shorts default: Envato. Image Shorts: Suno first, then Envato.
 SHORTS_ENVATO_CATEGORY_ORDER = ("ambient", "cinematic", "calm_piano")
-SHORTS_SUNO_RNB_DIR = Path("/Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno/rnb")
+SHORTS_SUNO_RNB_DIR = Path("/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/rnb")
+# Music library lives on SV_CACHE (migrated off SV_TRANSFER 2026-08-13).
+MUSIC_VOLUME_ROOT = Path("/Volumes/SV_CACHE")
 SHORTS_SUNO_CATEGORY_ORDER = (
     "rnb",
     "calm_piano",
@@ -369,6 +377,10 @@ def _shorts_write_youtube_metadata_pack(
         job_result_json=job_snapshot,
         use_ai_metadata=use_ai_metadata,
         dry_run=False,
+        extra_merge={
+            "upload_surface": str(job_snapshot.get("upload_surface") or ""),
+            "channel": str(job_snapshot.get("channel") or ""),
+        },
     )
     try:
         sync_legacy_package_files(pack_dir, meta)
@@ -399,23 +411,65 @@ def load_timelapse_manifest_paths() -> set[str]:
     return out
 
 
-def _iphone_inbox(xfer: Path) -> Path:
-    return xfer / "00_INBOX" / "iphone"
+def _shorts_scan_root_only(root: Path) -> bool:
+    try:
+        from utils.shorts_paths import shorts_material_root_only
+
+        return shorts_material_root_only(root)
+    except Exception:
+        try:
+            name = root.resolve().name
+        except OSError:
+            name = root.name
+        return name in ("driving", "ferry", "iphone air", "素材2")
+
+
+def _iter_shorts_source_files(root: Path):
+    try:
+        from utils.shorts_paths import iter_shorts_material_files
+
+        yield from iter_shorts_material_files(root)
+        return
+    except Exception:
+        pass
+    if _shorts_scan_root_only(root):
+        for p in sorted(root.iterdir()):
+            if p.is_file():
+                yield p
+    else:
+        yield from root.rglob("*")
 
 
 def _cache_inbox(cache: Path) -> Path:
     return cache / "inbox"
 
 
-def candidate_roots(xfer: Path, cache: Path) -> list[Path]:
+def candidate_roots(xfer: Path, cache: Path, *, full_pool: bool = False) -> list[Path]:
     try:
-        from utils.shorts_paths import shorts_materials_dir
+        from utils.shorts_paths import shorts_material_roots, shorts_police_clips_dir
 
-        materials = shorts_materials_dir()
+        materials = shorts_material_roots()
+        police = shorts_police_clips_dir()
     except Exception:
-        materials = cache / "air"
-    # Single pool for both Shorts channels (no inbox / police_clips fallback).
-    return [materials]
+        materials = [cache / "DJI_素材库", Path("/Volumes/SV_BACKUP") / "DJI_素材库"]
+        police = cache / "素材" / "police_clips"
+    if not full_pool:
+        return list(materials)
+    seen: list[Path] = []
+    for p in (
+        *materials,
+        _cache_inbox(cache),
+        police,
+        xfer / "ready_to_upload",
+        xfer / "00_INBOX" / "airdrop",
+    ):
+        try:
+            rp = p.expanduser().resolve()
+        except OSError:
+            rp = p.expanduser()
+        if rp.is_dir() and rp not in seen:
+            seen.append(rp)
+    return seen or list(materials)
 
 
 def _quick_hash(path: Path) -> str:
@@ -836,8 +890,15 @@ def _pick_envato_music_file(
     warnings: list[str] | None = None,
 ) -> tuple[Path | None, str, bool]:
     """Envato Shorts BGM: shorts/ then nyc_long/ — prefer ambient, cinematic, calm_piano."""
+    # Music library is on SV_CACHE; keep ``xfer`` arg for call-site compat.
+    try:
+        music_vol = get_sv_cache(verbose=False)
+    except Exception:
+        music_vol = MUSIC_VOLUME_ROOT
+    if not (music_vol / MUSIC_LIBRARY_ROOT).is_dir() and (xfer / MUSIC_LIBRARY_ROOT).is_dir():
+        music_vol = xfer
     tried_cats = [category] + [c for c in MUSIC_FALLBACK_ORDER if c != category]
-    base = xfer / MUSIC_SUBDIR
+    base = music_vol / MUSIC_SUBDIR
     for cat in tried_cats:
         if cat not in SHORTS_ENVATO_CATEGORY_ORDER and cat != category:
             continue
@@ -852,7 +913,7 @@ def _pick_envato_music_file(
             return pick, cat, False
 
     for cat in SHORTS_ENVATO_CATEGORY_ORDER:
-        d = xfer / MUSIC_LIBRARY_ROOT / "nyc_long" / cat
+        d = music_vol / MUSIC_LIBRARY_ROOT / "nyc_long" / cat
         cands = [p for p in _collect_music_candidates(d, recursive=True) if _envato_track_allowed(p)]
         pick = _newest_music(cands)
         if pick:
@@ -1089,11 +1150,11 @@ def _image_has_gps(path: Path) -> bool:
             [EXIFTOOL, "-s", "-s", "-GPSLatitude", str(path)],
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=_IMAGE_DIM_PROBE_TIMEOUT_S,
             check=False,
         )
         return bool((r.stdout or "").strip())
-    except OSError:
+    except (OSError, subprocess.TimeoutExpired):
         return False
 
 
@@ -1214,24 +1275,29 @@ def discover_highlight_candidates(
     log: list[str],
     *,
     warnings: list[str] | None = None,
+    full_pool: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     videos: list[dict[str, Any]] = []
     images: list[dict[str, Any]] = []
-    roots = candidate_roots(xfer, cache)
-    try:
-        from utils.shorts_paths import shorts_portrait_only
-
-        portrait_only = shorts_portrait_only()
-    except Exception:
+    roots = candidate_roots(xfer, cache, full_pool=full_pool)
+    if full_pool:
         portrait_only = False
+    else:
+        try:
+            from utils.shorts_paths import shorts_portrait_only
+
+            portrait_only = shorts_portrait_only()
+        except Exception:
+            portrait_only = False
+    scan_cap = _SHORTS_HIGHLIGHT_SCAN_MAX_PER_ROOT * 4 if full_pool else _SHORTS_HIGHLIGHT_SCAN_MAX_PER_ROOT
     for root in roots:
         if not root.is_dir():
             continue
         scanned = 0
         try:
-            for p in root.rglob("*"):
+            for p in _iter_shorts_source_files(root):
                 scanned += 1
-                if scanned > _SHORTS_HIGHLIGHT_SCAN_MAX_PER_ROOT:
+                if scanned > scan_cap:
                     log.append(f"highlight_scan_cap root={root} scanned={scanned}")
                     break
                 if not p.is_file():
@@ -1255,7 +1321,7 @@ def discover_highlight_candidates(
                     if portrait_only and h <= w * 1.05:
                         continue
                     dur = _duration_fp(p, prob)
-                    if dur > 0 and dur < 1.0:
+                    if dur > 0 and dur < SHORTS_MIN_OUTPUT_DURATION_SEC:
                         continue
                     detail = score_video_highlight(p, prob)
                     videos.append({"path": p, "kind": "video", "score": detail["highlight_score"], "detail": detail})
@@ -1271,6 +1337,39 @@ def discover_highlight_candidates(
         f"policy={SHORTS_SOURCE_POLICY} portrait_only={portrait_only}"
     )
     return videos, images
+
+
+def _probe_duration(path: Path) -> float:
+    return _duration_fp(path, _ffprobe_json(path))
+
+
+def _videos_min_source_duration(target_seconds: float) -> float:
+    """Source must cover the target Short length (scheduled ticks use 30s)."""
+    return max(SHORTS_MIN_OUTPUT_DURATION_SEC, float(target_seconds))
+
+
+def _filter_videos_by_min_duration(
+    videos: list[dict[str, Any]],
+    min_dur: float,
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for c in videos:
+        if _probe_duration(c["path"]) >= min_dur:
+            out.append(c)
+    return out
+
+
+def _pick_video_candidate(
+    pool: list[dict[str, Any]],
+    *,
+    target_seconds: float,
+) -> dict[str, Any] | None:
+    """First pool entry whose source is long enough for a full Short."""
+    min_src = _videos_min_source_duration(target_seconds)
+    for c in pool:
+        if _probe_duration(c["path"]) >= min_src:
+            return c
+    return None
 
 
 def _filter_unused_video(
@@ -1289,6 +1388,19 @@ def _filter_unused_video(
         dur = _duration_fp(p, prob)
         start_max = max(0.0, dur - chunk_seconds)
         start = 0.0 if dur <= chunk_seconds else min(start_max, max(0.0, dur * 0.12))
+        window_meta: dict[str, Any] = {"reason": "anchor_12pct"}
+        if dur > chunk_seconds + 1.0:
+            try:
+                nyc = Path(__file__).resolve().parents[1] / "nyc_auto"
+                if str(nyc) not in sys.path:
+                    sys.path.insert(0, str(nyc))
+                from clip_window_ranker import pick_best_window
+
+                start, window_meta = pick_best_window(p, float(chunk_seconds))
+                start = float(start)
+                start = min(start_max, max(0.0, start))
+            except Exception:
+                window_meta = {"reason": "anchor_12pct_fallback"}
         end = min(dur, start + chunk_seconds)
         try:
             key = str(p.resolve())
@@ -1305,6 +1417,7 @@ def _filter_unused_video(
         else:
             c2["_pick_start"] = start
             c2["_pick_end"] = end
+            c2["_window_meta"] = window_meta
         out.append(c2)
     clean = [x for x in out if not x.get("_dedupe_overlap")]
     return clean if clean else out
@@ -1662,7 +1775,7 @@ def main() -> int:
     ap.add_argument(
         "--music-category",
         default="rnb",
-        help="Suno/Envato category; default rnb → /Volumes/SV_TRANSFER/04_AUDIO/music/stateverge_suno/rnb",
+        help="Suno/Envato category; default rnb → /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/rnb",
     )
     ap.add_argument("--fps", type=int, default=30, choices=(30, 60))
     ap.add_argument(
@@ -1678,13 +1791,18 @@ def main() -> int:
     ap.add_argument("--highlight-mode", dest="highlight_mode", action="store_true")
     ap.add_argument("--no-highlight-mode", dest="highlight_mode", action="store_false")
     ap.set_defaults(allow_images=True, allow_videos=True, highlight_mode=True)
+    ap.add_argument(
+        "--full-material-pool",
+        action="store_true",
+        help="Scan full SV_CACHE/SV_TRANSFER pool (air, inbox, police_clips, ready_to_upload); allow landscape crop.",
+    )
     ap.add_argument("--upload", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument(
         "--upload-channel",
         choices=("shorts", "nyc_long"),
         default="shorts",
-        help="shorts=Real NYC Shorts (token_shorts); nyc_long=StateVerge NYC long token.",
+        help="shorts=dedicated Shorts channel; nyc_long=Short on StateVerge NYC (token.json)",
     )
     ap.add_argument("--privacy-status", choices=("private", "unlisted"), default="unlisted")
     ap.add_argument(
@@ -1728,12 +1846,27 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
     allow_videos = bool(args.allow_videos)
     highlight_mode = bool(args.highlight_mode)
 
+    full_material_pool = bool(getattr(args, "full_material_pool", False))
+
     job_id = str(args.job_id).strip()
     duration = float(args.duration_seconds)
     duration = max(15.0, min(60.0, duration))
     do_upload = bool(args.upload) and not bool(args.dry_run)
     agent_pu = bool(getattr(args, "agent_private_upload", False))
-    if agent_pu and str(args.privacy_status) != "private":
+    autonomy_full = False
+    try:
+        nyc = Path(__file__).resolve().parents[1] / "nyc_auto"
+        if str(nyc) not in sys.path:
+            sys.path.insert(0, str(nyc))
+        from agent_autonomy import is_full_autonomy, write_review_queue_default
+
+        autonomy_full = bool(is_full_autonomy())
+        if autonomy_full:
+            if not write_review_queue_default() and "--review-queue" not in sys.argv:
+                args.review_queue = False
+    except Exception:
+        autonomy_full = False
+    if agent_pu and str(args.privacy_status) != "private" and not autonomy_full:
         print("ERROR: --agent-private-upload requires --privacy-status private", file=sys.stderr)
         return 3
 
@@ -1743,6 +1876,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
     xfer = get_sv_transfer(verbose=False)
     cache = get_sv_cache(verbose=False)
 
+    token_nyc_shorts = nyc_shorts_token_path()
     token_shorts = token_shorts_path()
     client_sec = youtube_client_secrets_path()
     long_tok = long_channel_token_path()
@@ -1877,12 +2011,21 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
     _write_job(job_path, job)
 
     tl = load_timelapse_manifest_paths()
-    videos_raw, images_raw = discover_highlight_candidates(xfer, cache, tl, log_lines, warnings=warnings)
+    videos_raw, images_raw = discover_highlight_candidates(
+        xfer, cache, tl, log_lines, warnings=warnings, full_pool=full_material_pool
+    )
+    base_result["full_material_pool"] = full_material_pool
+    base_result["candidate_roots"] = [str(p) for p in candidate_roots(xfer, cache, full_pool=full_material_pool)]
     base_result["candidate_count_video"] = len(videos_raw)
     base_result["candidate_count_image"] = len(images_raw)
 
     videos = [v for v in videos_raw] if allow_videos else []
     images = [i for i in images_raw] if allow_images else []
+    min_src_dur = _videos_min_source_duration(duration)
+    if videos:
+        videos = _filter_videos_by_min_duration(videos, min_src_dur)
+        base_result["min_source_duration_sec"] = min_src_dur
+        base_result["candidate_count_video_min_duration"] = len(videos)
 
     if not videos and not images:
         base_result.update({"status": "blocked", "block_reason": "no_shorts_pool_assets"})
@@ -1895,9 +2038,12 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         return 6
 
     used_entries = _load_used_assets(ledger_path)
-    videos_scored = _filter_unused_video(videos, used_entries, chunk_seconds=min(duration, 60.0)) if videos else []
+    if full_material_pool:
+        videos_scored = videos
+    else:
+        videos_scored = _filter_unused_video(videos, used_entries, chunk_seconds=min(duration, 60.0)) if videos else []
 
-    top_n = 14
+    top_n = 40 if full_material_pool else 14
     if highlight_mode:
         v_pool = _pick_top_random(rng, videos_scored if videos_scored else videos, top_n)
         i_pool = _pick_top_random(rng, images, top_n)
@@ -1964,7 +2110,23 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
 
     if asset_mode == "video_only":
         selected_type = "video_clip_short"
-        c = v_pool[0]
+        c = _pick_video_candidate(v_pool, target_seconds=duration)
+        if c is None:
+            base_result.update(
+                {
+                    "status": "blocked",
+                    "block_reason": "no_video_candidates_min_duration",
+                    "detail": f"no portrait source >= {min_src_dur:.0f}s in pool",
+                    "min_source_duration_sec": min_src_dur,
+                }
+            )
+            job["status"] = "blocked"
+            job["progress"] = 100
+            job["finished_at"] = _utc()
+            job["result"] = base_result
+            _write_job(job_path, job)
+            _write_json(result_path, base_result)
+            return 11
         selected = [_vid_sel(c)]
         reason = "asset_mode_video_only_top_random"
     elif asset_mode == "image_only":
@@ -1974,18 +2136,39 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         selected = [{"path": str(p["path"]), "kind": "image", "score": p["score"], "detail": p.get("detail")} for p in picked]
         reason = f"asset_mode_image_only_hard_cut_count_{len(selected)}"
     if asset_mode == "auto":
-        pick_video = bool(v_pool) and (not i_pool or v_score >= i_score - 5.0)
-        if pick_video:
+        want_video = bool(v_pool) and (not i_pool or v_score >= i_score - 5.0)
+        picked_video: dict[str, Any] | None = None
+        if want_video:
+            picked_video = _pick_video_candidate(v_pool, target_seconds=duration)
+        if picked_video is not None:
             selected_type = "video_clip_short"
-            c = v_pool[0]
-            selected = [_vid_sel(c)]
+            selected = [_vid_sel(picked_video)]
             reason = "auto_prefer_video_highlight_score"
-        else:
+        elif i_pool:
             selected_type = "image_hard_cut_short"
             n_img = max(1, min(4, int(round(duration / 10))))
             picked = i_pool[:n_img]
-            selected = [{"path": str(p["path"]), "kind": "image", "score": p["score"], "detail": p.get("detail")} for p in picked]
+            selected = [
+                {"path": str(p["path"]), "kind": "image", "score": p["score"], "detail": p.get("detail")}
+                for p in picked
+            ]
             reason = "auto_prefer_image_hard_cut_score"
+        else:
+            base_result.update(
+                {
+                    "status": "blocked",
+                    "block_reason": "no_video_candidates_min_duration",
+                    "detail": f"no portrait source >= {min_src_dur:.0f}s in pool",
+                    "min_source_duration_sec": min_src_dur,
+                }
+            )
+            job["status"] = "blocked"
+            job["progress"] = 100
+            job["finished_at"] = _utc()
+            job["result"] = base_result
+            _write_job(job_path, job)
+            _write_json(result_path, base_result)
+            return 11
 
     if selected and len({s.get("kind") for s in selected}) > 1:
         base_result.update({"status": "blocked", "block_reason": "mixed_video_image_in_selection"})
@@ -2080,6 +2263,19 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         dur_all = _duration_fp(src, prob)
         start_max = max(0.0, dur_all - duration)
         default_start = 0.0 if dur_all <= duration else min(start_max, max(0.0, dur_all * 0.12))
+        if dur_all > duration + 1.0 and selected[0].get("_pick_start") is None:
+            try:
+                nyc = Path(__file__).resolve().parents[1] / "nyc_auto"
+                if str(nyc) not in sys.path:
+                    sys.path.insert(0, str(nyc))
+                from clip_window_ranker import pick_best_window
+
+                ws, wmeta = pick_best_window(src, float(duration))
+                selected[0]["_pick_start"] = float(ws)
+                selected[0]["_pick_end"] = min(dur_all, float(ws) + duration)
+                selected[0]["_window_meta"] = wmeta
+            except Exception:
+                pass
         ps = selected[0].get("_pick_start")
         pe = selected[0].get("_pick_end")
         start = float(ps) if ps is not None else float(default_start)
@@ -2092,7 +2288,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         try:
             from utils.shorts_paths import shorts_portrait_only
 
-            portrait_only_encode = shorts_portrait_only()
+            portrait_only_encode = shorts_portrait_only() and not full_material_pool
         except Exception:
             portrait_only_encode = False
         if portrait_only_encode and h <= w * 1.05:
@@ -2117,15 +2313,25 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         except OSError:
             src_res = str(src)
         qh_pre = _quick_hash(src)
-        if not _try_reserve_video_segment(
-            ledger_path,
-            job_id=job_id,
-            source_path=src_res,
-            qh=qh_pre,
-            time_range=base_result["selected_time_range"],
-            selected_type=selected_type,
-            warnings=warnings,
-        ):
+        reserve_attempts = 30 if full_material_pool else 1
+        reserved = False
+        for attempt in range(reserve_attempts):
+            if attempt > 0 and full_material_pool:
+                start = rng.uniform(0.0, max(0.001, start_max))
+                end = min(dur_all, start + duration)
+                base_result["selected_time_range"] = f"{start:.2f}-{end:.2f}"
+            if _try_reserve_video_segment(
+                ledger_path,
+                job_id=job_id,
+                source_path=src_res,
+                qh=qh_pre,
+                time_range=base_result["selected_time_range"],
+                selected_type=selected_type,
+                warnings=warnings,
+            ):
+                reserved = True
+                break
+        if not reserved:
             base_result.update({"status": "blocked", "block_reason": "shorts_segment_already_reserved_or_used"})
             job["status"] = "blocked"
             job["progress"] = 100
@@ -2134,11 +2340,34 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
             _write_job(job_path, job)
             _write_json(result_path, base_result)
             return 15
+        segment_len = max(0.0, end - start)
+        if segment_len < SHORTS_MIN_OUTPUT_DURATION_SEC:
+            base_result.update(
+                {
+                    "status": "blocked",
+                    "block_reason": "shorts_source_segment_too_short",
+                    "detail": f"segment {segment_len:.2f}s < {SHORTS_MIN_OUTPUT_DURATION_SEC}s",
+                    "selected_time_range": base_result.get("selected_time_range"),
+                }
+            )
+            _ledger_patch_job_by_id(
+                ledger_path,
+                job_id,
+                {"state": "abandoned", "dedupe_active": False},
+                warnings,
+            )
+            job["status"] = "blocked"
+            job["progress"] = 100
+            job["finished_at"] = _utc()
+            job["result"] = base_result
+            _write_job(job_path, job)
+            _write_json(result_path, base_result)
+            return 22
         ok_final, enc_meta = _encode_video_segment(
             src,
             intermediate,
             start=start,
-            chunk_seconds=min(duration, max(8.0, end - start)),
+            chunk_seconds=min(duration, segment_len),
             fps=int(args.fps),
             landscape_crop=landscape_crop,
             audio_mode=str(args.audio_mode),
@@ -2226,7 +2455,29 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
 
     prob_out = _ffprobe_json(out_video)
     base_result["output_video"] = str(out_video)
-    base_result["duration_seconds"] = round(min(duration, _duration_fp(out_video, prob_out) or duration), 3)
+    out_dur = _duration_fp(out_video, prob_out) or 0.0
+    base_result["duration_seconds"] = round(min(duration, out_dur or duration), 3)
+    if out_dur < SHORTS_MIN_OUTPUT_DURATION_SEC:
+        _ledger_patch_job_by_id(
+            ledger_path,
+            job_id,
+            {"state": "abandoned", "dedupe_active": False},
+            warnings,
+        )
+        base_result.update(
+            {
+                "status": "blocked",
+                "block_reason": "shorts_encode_output_too_short",
+                "detail": f"encoded {out_dur:.2f}s < {SHORTS_MIN_OUTPUT_DURATION_SEC}s",
+            }
+        )
+        job["status"] = "blocked"
+        job["progress"] = 100
+        job["finished_at"] = _utc()
+        job["result"] = base_result
+        _write_job(job_path, job)
+        _write_json(result_path, base_result)
+        return 23
     base_result["warnings"] = warnings
     wo, ho = _video_dims(prob_out)
     if wo:
@@ -2338,7 +2589,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
     upload_channel = str(getattr(args, "upload_channel", "shorts") or "shorts").strip().lower()
     if upload_channel not in ("shorts", "nyc_long"):
         upload_channel = "shorts"
-    upload_token = long_tok if upload_channel == "nyc_long" else token_shorts
+    upload_token = long_tok if upload_channel == "nyc_long" else token_nyc_shorts
     base_result["upload_channel"] = upload_channel
 
     if upload_channel == "nyc_long":
@@ -2361,7 +2612,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         base_result["channel"] = "SHORTS"
         if not upload_token.is_file():
             base_result["status"] = "blocked"
-            base_result["block_reason"] = "missing_token_shorts"
+            base_result["block_reason"] = "missing_token_nyc_shorts"
             base_result["upload_attempted"] = False
             job["status"] = "blocked"
             job["progress"] = 100
@@ -2601,7 +2852,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         use_ai_metadata=use_ai_md,
         agent_upload=agent_pu,
         review_queue=bool(getattr(args, "review_queue", True)),
-        force_private=agent_pu,
+        force_private=(False if autonomy_full else agent_pu),
         channel_type="short",
         channel_guard_status=(
             "passed_nyc_long_short_worker" if upload_channel == "nyc_long" else "passed_shorts_worker"
@@ -2642,6 +2893,34 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
     if res.video_id:
         base_result["youtube_video_id"] = str(res.video_id)
         base_result["youtube_url"] = f"https://www.youtube.com/watch?v={res.video_id}"
+    try:
+        nyc = Path(__file__).resolve().parents[1] / "nyc_auto"
+        if str(nyc) not in sys.path:
+            sys.path.insert(0, str(nyc))
+        from edit_decision_ledger import record_pick_cut
+
+        src0 = selected[0] if selected else {}
+        src_path = str(src0.get("path") or base_result.get("source_path") or "")
+        if src_path:
+            wmeta = src0.get("_window_meta") if isinstance(src0.get("_window_meta"), dict) else {}
+            record_pick_cut(
+                channel="nyc_shorts",
+                sku="shorts_highlight",
+                source_path=src_path,
+                cut_start=float(src0.get("_pick_start") or base_result.get("cut_start") or 0),
+                cut_end=float(src0.get("_pick_end") or 0) or None,
+                duration=float(duration),
+                pick_score=float(src0.get("score") or 0) or None,
+                feature_snapshot=wmeta.get("features") if isinstance(wmeta.get("features"), dict) else wmeta,
+                video_id=str(res.video_id or "") if base_result["uploaded"] else "",
+                extra={
+                    "job_id": job_id,
+                    "window_reason": wmeta.get("reason"),
+                    "selected_reason": base_result.get("selected_reason"),
+                },
+            )
+    except Exception:
+        pass
     if base_result["uploaded"]:
         base_result["privacy_status"] = str(res.privacy_used or res.privacy or args.privacy_status)
         base_result["review_queue_added"] = bool(res.review_queue_path)
@@ -2699,7 +2978,7 @@ def _main_body(args: argparse.Namespace, warnings: list[str]) -> int:
         (logs_root / f"{job_id}.log").write_text("\n".join(log_lines), encoding="utf-8")
     except OSError:
         pass
-    return 0 if base_result["status"] == "completed" else 10
+    return 0 if base_result["status"] in ("completed", "uploaded") else 10
 
 
 if __name__ == "__main__":

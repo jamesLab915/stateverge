@@ -1,0 +1,27 @@
+{
+  "version": "stateverge_music_en_v2",
+  "channel": "StateVerge Music",
+  "youtube_channel_id": "UCmnxvL9-ei3jM2Br3wBhuUQ",
+  "brand": "quiet songs for heavy seasons",
+  "audio_root": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/03_vocal_albums/stateverge_vocal_v2",
+  "pipeline_root": "/Volumes/SV_CACHE/stateverge_music_channel_auto",
+  "catalog_json": "scripts/suno/stateverge_vocal_albums_v2.json",
+  "albums_json": "data/music_library/en_v2/albums_en.json",
+  "manifest_json": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/03_vocal_albums/stateverge_vocal_v2/manifest.json",
+  "total_songs": 300,
+  "steady_state_per_day": 3,
+  "publish_schedule_version": "stateverge_music_en_publish_v2",
+  "singles_start_day": 8,
+  "albums": 15,
+  "songs_per_album": 20,
+  "scenes": {
+    "healing_grace": {"label": "Healing Grace", "albums": 4, "songs": 80},
+    "city_night": {"label": "City Lights of Faith", "albums": 4, "songs": 80},
+    "still_waters": {"label": "Still Waters", "albums": 2, "songs": 60},
+    "light_ahead": {"label": "Open Road", "albums": 5, "songs": 80}
+  },
+  "artists": ["James-SV", "Fiona-SV"],
+  "youtube_token": "data/youtube/token_music.json",
+  "footage_pool": "/Volumes/SV_CACHE/ferry",
+  "output_renders": "/Volumes/SV_CACHE/renders/stateverge_music_mvs_v2"
+}

@@ -1,0 +1,3 @@
+# Local SQLite build — reproducible with `python -m election_tracker build`
+data/*.db
+__pycache__/

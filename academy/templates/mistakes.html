@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('mistakes') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('mistakes') }}</h1>
+  {% if not items %}<p>{{ t('empty') }}</p>{% endif %}
+  {% for item in items %}
+    <article>
+      <p class="muted">{{ item.title_zh if lang == 'zh' else item.title_en }} · {{ item.status }} · {{ item.times_wrong }}</p>
+      <h2>{{ item.question.prompt_zh if lang == 'zh' else item.question.prompt_en }}</h2>
+      <details>
+        <summary>{{ t('reveal') }}</summary>
+        <p>{{ item.question.explain_zh if lang == 'zh' else item.question.explain_en }}</p>
+      </details>
+      {% if item.status != 'reviewed' %}
+        <form method="post" action="/mistakes/review">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="lesson_id" value="{{ item.lesson_id }}">
+          <input type="hidden" name="item_id" value="{{ item.item_id }}">
+          <button type="submit">{{ t('mark_reviewed') }}</button>
+        </form>
+      {% endif %}
+    </article>
+  {% endfor %}
+{% endblock %}

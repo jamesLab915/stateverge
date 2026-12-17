@@ -1,0 +1,41 @@
+{
+  "version": "stateverge_america_channel_profile_v1",
+  "positioning": {
+    "evolution": "NYC Driving -> StateVerge America (gradual, not an abrupt rebrand)",
+    "current_focus": ["New York City", "New York metro", "New Jersey", "Northeast driving"],
+    "future_expansion": ["nationwide US road trips"],
+    "voice": ["real", "immersive", "road trip", "city driving", "American exploration"],
+    "not": ["travel vlog", "tourism blog", "commercial ad", "talking head", "documentary narration"]
+  },
+  "channel_name": "StateVerge America",
+  "handle": "@StateVergeAmerica",
+  "handle_alt": "@StateVergeDrive",
+  "banner_text": "Real Roads. Real Places. Real America.",
+  "banner_text_options": [
+    "Real Roads. Real Places. Real America.",
+    "Explore America One Mile at a Time.",
+    "Driving Through America.",
+    "Real Roads of New York — and Beyond.",
+    "From New York to the Open Road.",
+    "America, One Drive at a Time.",
+    "Real Drives. Real Streets. Real America.",
+    "The Road Ahead — New York to Coast to Coast.",
+    "New York. New Jersey. The Northeast. America.",
+    "Where Every Road Goes Somewhere Real."
+  ],
+  "description": "StateVerge America is a driving channel based in the New York metropolitan area and expanding beyond.\n\nWe film driving videos on real roads across New York City, New Jersey, and the Northeast — city streets, bridges, tunnels, ferry rides, and scenic routes through both big cities and small towns. Everything is captured on real drives in 4K, with no narration and no staging: just the road ahead and the places it moves through.\n\nThe focus is immersive, first-person driving — Manhattan at night, Hudson River crossings, quiet New Jersey backroads, and the highways that tie the Northeast together. Over time we're bringing the same honest approach to more of America, one road and one place at a time.\n\nNew driving videos posted regularly. Put one on, relax, and ride along.",
+  "about_short": "Immersive 4K driving videos through New York City, New Jersey, and the Northeast — real roads, ferry rides, bridges, tunnels, and scenic routes with no narration. Based in the New York metro area and gradually expanding across America, one road at a time.",
+  "tags": [
+    "driving videos", "NYC driving", "New York City", "New Jersey driving", "Northeast driving",
+    "America driving", "road trip", "scenic drives", "scenic routes", "city driving",
+    "night drive", "4K driving", "ferry ride", "Staten Island Ferry", "Hudson River",
+    "Manhattan drive", "bridges and tunnels", "Lincoln Tunnel", "George Washington Bridge", "real roads",
+    "POV driving", "dashcam", "relaxing driving", "ambient driving", "small towns",
+    "American road trip", "US highways", "driving tour", "city streets", "StateVerge"
+  ],
+  "tags_csv": "driving videos, NYC driving, New York City, New Jersey driving, Northeast driving, America driving, road trip, scenic drives, scenic routes, city driving, night drive, 4K driving, ferry ride, Staten Island Ferry, Hudson River, Manhattan drive, bridges and tunnels, Lincoln Tunnel, George Washington Bridge, real roads, POV driving, dashcam, relaxing driving, ambient driving, small towns, American road trip, US highways, driving tour, city streets, StateVerge",
+  "notes": {
+    "title_policy": "Keep '4K' OUT of video titles (existing stateverge_nyc_channel_strategy_v1 forbids it in titles); '4K' is fine in description/tags/banner.",
+    "rebrand_caution": "Lead with NY/NJ/Northeast content; introduce 'America' framing gradually as nationwide road trips are added."
+  }
+}

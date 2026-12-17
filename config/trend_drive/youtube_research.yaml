@@ -1,0 +1,79 @@
+# Trend Drive — YouTube research config (all StateVerge music channels)
+version: trend_drive_youtube_research_v1
+
+research:
+  max_results_per_query: 25
+  max_videos_detail_fetch: 120
+  min_views_threshold: 5000
+  recency_days_prefer: 365
+  output_subdir: reports
+
+# Niches scored across YouTube; routed to channels via music_channel_routing.yaml
+search_queries:
+  driving_instrumental:
+    - "night drive music 4k POV"
+    - "lofi night drive instrumental"
+    - "rainy windshield drive ambient"
+    - "phonk highway night drive"
+    - "cinematic driving music no vocals"
+    - "highway drive beats instrumental"
+  sleep_ambient:
+    - "rain sounds sleep piano 10 hours"
+    - "deep sleep ocean waves piano"
+    - "relaxing rain ambience study"
+  study_classical:
+    - "classical piano study music 4k"
+    - "public domain hymns piano relaxing"
+    - "baroque study music concentration"
+  mandarin_emotion:
+    - "国语情歌 深夜 歌单"
+    - "华语 雨夜 开车 歌单"
+    - "思乡 国语 原创"
+  vocal_healing_en:
+    - "quiet song for anxious heart"
+    - "christian pop calm night city"
+    - "healing music NYC cinematic"
+
+# Benchmark channels (instrumental driving / ambient leaders)
+competitor_channels:
+  - label: "Lofi Girl"
+    youtube_channel_id: "UC-9-kyTW8ZkZNDHQJ6FgpwQ"
+    niche: lofi_study
+
+title_pattern_rules:
+  - id: duration_hook
+    regex: "\\b(\\d+)\\s*(hours?|hrs?|min)\\b"
+    weight: 1.2
+  - id: pov_drive
+    regex: "(?i)(POV|night drive|highway|windshield|dashboard)"
+    weight: 1.5
+  - id: no_vocals
+    regex: "(?i)(instrumental|no vocals|beats|lofi|phonk|ambient)"
+    weight: 1.3
+  - id: sleep_intent
+    regex: "(?i)(sleep|deep sleep|fall asleep|insomnia)"
+    weight: 1.4
+  - id: study_intent
+    regex: "(?i)(study|focus|concentration|work)"
+    weight: 1.2
+  - id: mandarin_scene
+    regex: "(雨夜|深夜|开车|国语|华语|歌单|失眠|思乡)"
+    weight: 1.6
+
+niche_keywords:
+  lofi_night_drive: ["lofi", "lo-fi", "night drive", "highway", "city drive", "chill beats"]
+  cinematic_rain_drive: ["rain", "rainy", "windshield", "cinematic", "ambient", "atmospheric"]
+  phonk_highway: ["phonk", "drift", "cowbell", "808", "highway", "night drive"]
+  sleep_rain_piano: ["rain", "sleep", "piano", "deep sleep", "fall asleep", "ocean"]
+  pd_study_classical: ["classical", "piano", "study", "baroque", "hymn", "public domain"]
+  zh_rainy_drive: ["雨夜", "开车", "国语", "华语", "深夜", "窗边"]
+  en_healing_drive: ["healing", "quiet song", "prayer", "hope", "calm", "rest"]
+
+brief_defaults:
+  n_songs: 2
+  target: 4
+  wait_sec: 130
+  model: chirp-fenix
+  no_vocals: true
+  min_track_duration_hint_sec: 180
+  suno_prompt_suffix: ", extended instrumental arrangement, seamless loop, 3-4 minutes, no abrupt ending"

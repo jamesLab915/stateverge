@@ -15,6 +15,18 @@ from stateverge.geo.db import GeoDB
 from stateverge.geo.pipeline import process_asset
 from stateverge.geo.paths import ensure_geo_dirs
 
+try:
+    from utils.storage_roots import identity_path, raw_inbox_dirs, resolve_media_path
+except Exception:  # pragma: no cover
+    def resolve_media_path(path):  # type: ignore
+        return Path(path)
+
+    def identity_path(path):  # type: ignore
+        return Path(path)
+
+    def raw_inbox_dirs():  # type: ignore
+        return []
+
 
 def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -45,8 +57,8 @@ def iter_candidate_paths(*, limit: int | None = None) -> list[Path]:
         with adb.connect() as conn:
             rows = conn.execute("SELECT path FROM assets ORDER BY updated_at DESC").fetchall()
         for r in rows:
-            p = Path(str(r["path"]))
-            key = str(p)
+            p = resolve_media_path(Path(str(r["path"])))
+            key = str(identity_path(p))
             if key in seen:
                 continue
             if p.is_file() and p.suffix.lower() in (".mp4", ".mov", ".m4v"):
@@ -59,7 +71,7 @@ def iter_candidate_paths(*, limit: int | None = None) -> list[Path]:
     # 2) inbox dirs from autonomous config
     try:
         acfg = load_config()
-        for d in acfg.get("inbox_dirs") or []:
+        for d in list(acfg.get("inbox_dirs") or [str(x) for x in raw_inbox_dirs()]):
             root = Path(d)
             if not root.is_dir():
                 continue
@@ -108,14 +120,14 @@ def run_scan(
         # find in autonomous or geo db
         row = db.get_asset(asset_id)
         if row:
-            candidates = [Path(row["source_path"])]
+            candidates = [resolve_media_path(Path(row["source_path"]))]
         else:
             try:
                 acfg = load_config()
                 adb = AutonomousDB(resolve_path(acfg.get("db_path") or "data/autonomous/stateverge_autonomous.db"))
                 a = adb.get(asset_id)
                 if a:
-                    candidates = [Path(a["path"])]
+                    candidates = [resolve_media_path(Path(a["path"]))]
             except Exception:
                 pass
     else:
@@ -136,11 +148,13 @@ def run_scan(
     )
 
     for p in candidates:
+        sample_i, enable_ocr_i = sample, enable_ocr
         if respect_render_load and (gcfg.get("pause_when_ffmpeg_render", True)) and _ffmpeg_busy():
-            # soft pause — skip this cycle item but continue lightly on metadata-only if needed
+            # soft pause for THIS item only — re-checked fresh every iteration, so
+            # processing resumes at full quality as soon as the render finishes.
             if os.environ.get("SV_GEO_IGNORE_RENDER_LOAD") != "1":
-                sample = False  # degrade: metadata/path only
-                enable_ocr = False
+                sample_i = False  # degrade: metadata/path only
+                enable_ocr_i = False
 
         force_i = force or (not resume)
         out = process_asset(
@@ -148,8 +162,8 @@ def run_scan(
             db=db,
             force=force_i if force else False,
             dry_run=dry_run,
-            enable_ocr=enable_ocr,
-            sample=sample,
+            enable_ocr=enable_ocr_i,
+            sample=sample_i,
         )
         # resume: process_asset already skips when appropriate when force=False
         if out.get("skipped"):

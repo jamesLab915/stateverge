@@ -252,6 +252,20 @@ def get_nyc_music_root(*, verbose: bool = False) -> Path:
     return root
 
 
+def get_sv_audio_music_root(*, verbose: bool = False) -> Path:
+    """Shared audio library: ``SV_CACHE/04_AUDIO/music`` (moved off SV_TRANSFER 2026-08-13)."""
+    root = get_sv_cache(verbose=verbose) / "04_AUDIO" / "music"
+    _vlog(verbose, "SV audio music root -> %s", root)
+    return root
+
+
+def get_sv_envato_music_root(*, verbose: bool = False) -> Path:
+    """Envato music library on SV_CACHE (SFX/licenses remain on SV_TRANSFER/04_AUDIO)."""
+    root = get_sv_cache(verbose=verbose) / "04_AUDIO" / "envato_music"
+    _vlog(verbose, "SV envato music root -> %s", root)
+    return root
+
+
 def resolve_ts_input_root(*, verbose: bool = False) -> Path | None:
     """TS / dashcam card root from ``STATEVERGE_TS_INPUT`` (env or storage_map)."""
     file_map = load_storage_map_from_file()
@@ -276,6 +290,8 @@ def summarize_targets(*, verbose: bool = False) -> dict[str, str]:
         "STATEVERGE_TS_INPUT": str(ts) if ts else "(unset)",
         "NYC_VIDEO": str(get_nyc_video_root(verbose=verbose)),
         "NYC_MUSIC": str(get_nyc_music_root(verbose=verbose)),
+        "SV_AUDIO_MUSIC": str(get_sv_audio_music_root(verbose=verbose)),
+        "SV_ENVATO_MUSIC": str(get_sv_envato_music_root(verbose=verbose)),
     }
     return lines
 

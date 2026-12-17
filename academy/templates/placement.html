@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if kind == 'esl' %}{{ t('esl_test') }}{% else %}{{ t('math_test') }}{% endif %}{% endblock %}
+{% block body %}
+  <h1>{% if kind == 'esl' %}{{ t('esl_test') }}{% else %}{{ t('math_test') }}{% endif %}</h1>
+  <p class="disclaimer">{{ t('not_official') }} {{ t('disclaimer') }}</p>
+  {% if error %}<p class="warn">请刷新后重试。</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for question in questions %}
+      <fieldset>
+        <legend>{{ loop.index }}. {{ question.prompt_zh if lang == 'zh' else question.prompt_en }}</legend>
+        {% for choice in question.choices %}
+          <label><input type="radio" name="q_{{ question.id }}" value="{{ choice.id }}" required> {{ choice.zh if lang == 'zh' else choice.en }}</label>
+        {% endfor %}
+      </fieldset>
+    {% endfor %}
+    <button type="submit">{{ t('quiz') }}</button>
+  </form>
+{% endblock %}

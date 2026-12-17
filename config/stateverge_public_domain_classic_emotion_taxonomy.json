@@ -1,0 +1,103 @@
+{
+  "series": "stateverge_public_domain_classic",
+  "version": 1,
+  "principle": "Instrumental public-domain covers. Listeners don't search a genre — they search a USE CASE / state: studying, falling asleep, calming anxiety, a peaceful morning. Title leads with the use case, keeps the real composition name, then layers search keywords.",
+  "title_rules": {
+    "do": [
+      "Lead with the use case (Study / Sleep / Relax / Morning / Reading)",
+      "Keep the real public-domain title (+ arrangement label) intact",
+      "Layer 2-3 search keywords with | separators",
+      "<= 95 chars"
+    ],
+    "dont": ["No track codes (classical_002)", "No bare 'Classical Music 2026'"],
+    "youtube_title_template": "{song_title} | {use_case_phrase} | {keywords}",
+    "burn_in_title_format": "{song_title}"
+  },
+  "emotions": {
+    "study": {
+      "en": "Study & Focus",
+      "order": 1,
+      "search_keywords": ["study music", "focus music", "concentration", "deep work", "music for studying", "reading music"],
+      "use_case_phrase": "Music for Studying & Deep Focus",
+      "playlist_name": "Classical Music for Studying & Deep Focus",
+      "playlist_desc": "Calm instrumental classical to help you concentrate, study longer, and get into deep work without distraction.",
+      "thumbnail_text": "STUDY & FOCUS",
+      "hook_0_2s": "Need to Focus?",
+      "hook_2_4s": "Press Play & Begin",
+      "compilation_title": "3 Hours of Classical Music for Studying 🎻 Focus, Concentration & Deep Work",
+      "compilation_desc": "Time to focus.\nNo lyrics, no distractions — just calm classical music to help you study longer and think clearer.\nGreat for deep work, reading, and exam prep."
+    },
+    "sleep": {
+      "en": "Sleep & Insomnia",
+      "order": 2,
+      "search_keywords": ["sleep music", "music for insomnia", "calm piano sleep", "deep sleep music", "relaxing sleep", "night music"],
+      "use_case_phrase": "Calm Music for Deep Sleep",
+      "playlist_name": "Classical Music for Sleep & Insomnia",
+      "playlist_desc": "Soft, slow instrumental music to quiet your mind and drift into deep, restful sleep.",
+      "thumbnail_text": "FOR DEEP SLEEP",
+      "hook_0_2s": "Can't Sleep?",
+      "hook_2_4s": "Let Your Mind Rest",
+      "compilation_title": "3 Hours of Calm Piano for Deep Sleep 🌙 Music for Insomnia & Relaxation",
+      "compilation_desc": "Can't fall asleep?\nLet these slow, gentle pieces quiet your mind.\nNo sudden sounds — just calm music to help you finally rest."
+    },
+    "relax": {
+      "en": "Relax & Stress Relief",
+      "order": 3,
+      "search_keywords": ["relaxing music", "stress relief", "calm anxiety", "meditation music", "relaxing piano", "calm music"],
+      "use_case_phrase": "Relaxing Music for Stress Relief",
+      "playlist_name": "Relaxing Classical Music for Stress Relief & Calm",
+      "playlist_desc": "Unwind, slow your breathing, and let go of the day. Gentle classical music to ease stress and calm anxiety.",
+      "thumbnail_text": "RELAX & UNWIND",
+      "hook_0_2s": "Feeling Stressed?",
+      "hook_2_4s": "Breathe & Let Go",
+      "compilation_title": "3 Hours of Relaxing Classical Music 🌿 Stress Relief, Calm Anxiety & Unwind",
+      "compilation_desc": "Stressed? Overwhelmed?\nSlow down for a while.\nLet this calm instrumental music ease the tension and quiet an anxious mind."
+    },
+    "morning": {
+      "en": "Peaceful Morning",
+      "order": 4,
+      "search_keywords": ["morning music", "coffee music", "peaceful piano", "good morning music", "gentle morning", "relaxing morning"],
+      "use_case_phrase": "Peaceful Morning Music",
+      "playlist_name": "Peaceful Morning Classical Music ☕",
+      "playlist_desc": "Start your day slow and gentle. Bright, calm instrumental music for mornings, coffee, and a clear head.",
+      "thumbnail_text": "PEACEFUL MORNING",
+      "hook_0_2s": "Good Morning",
+      "hook_2_4s": "Start Slow & Gentle",
+      "compilation_title": "Peaceful Morning Classical Music ☕ 2 Hours to Start Your Day Calm & Clear",
+      "compilation_desc": "Good morning.\nEase into the day with gentle classical music.\nPerfect for your coffee, a slow start, and a calm, clear head."
+    },
+    "reading_work": {
+      "en": "Reading & Work",
+      "order": 5,
+      "search_keywords": ["reading music", "work music", "background music", "instrumental background", "ambient classical", "cafe music"],
+      "use_case_phrase": "Background Music for Reading & Work",
+      "playlist_name": "Classical Music for Reading & Work",
+      "playlist_desc": "Quiet instrumental background music that stays out of the way — ideal for reading, writing, and a long work session.",
+      "thumbnail_text": "READING & WORK",
+      "hook_0_2s": "Settling In to Work?",
+      "hook_2_4s": "Let It Play Softly",
+      "compilation_title": "Classical Music for Reading & Work 📖 3 Hours of Calm Background Music",
+      "compilation_desc": "Settling in to read or work?\nThis is quiet, steady background music — no distractions.\nJust press play and let it carry the hours."
+    },
+    "jazz_cafe": {
+      "en": "Vintage Jazz Café",
+      "order": 6,
+      "search_keywords": ["jazz cafe", "vintage jazz", "coffee jazz", "relaxing jazz", "smooth jazz", "background jazz"],
+      "use_case_phrase": "Vintage Café Jazz",
+      "playlist_name": "Vintage Jazz Café · Smooth Background Jazz ☕",
+      "playlist_desc": "Warm, vinyl-style vintage jazz for a slow afternoon, a coffee shop mood, or an easy evening at home.",
+      "thumbnail_text": "JAZZ CAFÉ",
+      "hook_0_2s": "Slow Afternoon?",
+      "hook_2_4s": "Pour a Coffee & Relax",
+      "compilation_title": "Vintage Jazz Café ☕ 2 Hours of Smooth Background Jazz for Coffee & Relaxing",
+      "compilation_desc": "Pour a coffee, slow down.\nWarm, vinyl-style vintage jazz for a lazy afternoon or an easy evening.\nLet it play in the background and relax."
+    }
+  },
+  "source_map": {
+    "_comment": "style folder → use-case buckets it can fill. primary is the default publishing angle.",
+    "classical": {"primary": "study", "also": ["sleep", "relax", "reading_work", "morning"]},
+    "hymn": {"primary": "relax", "also": ["sleep", "morning"]},
+    "folk": {"primary": "morning", "also": ["relax", "reading_work"]},
+    "jazz": {"primary": "jazz_cafe", "also": ["reading_work", "relax", "study"]}
+  }
+}

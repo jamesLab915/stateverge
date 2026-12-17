@@ -1,0 +1,42 @@
+{
+  "version": "v1",
+  "description": "不适合 YouTube 的素材：入库/下载时跳过，并用于 purge",
+  "blocked": [
+    {
+      "id": "18894allthedifferenceintheworldvwr",
+      "reason": "CC BY-NC-ND，非公域，不可改编商用"
+    },
+    {
+      "id": "nazi_concentration_camps",
+      "reason": "集中营证据片，极端血腥，YouTube 易限流/下架"
+    },
+    {
+      "id": "boys_beware",
+      "reason": "歧视性恐同内容，平台政策风险"
+    },
+    {
+      "id": "ScrubMeMamaWithABoogieBeat",
+      "reason": "种族歧视动画，平台政策风险"
+    },
+    {
+      "id": "DeathMills",
+      "reason": "大屠杀影像，极端血腥"
+    },
+    {
+      "id": "1001l",
+      "reason": "Holocaust 否认类内容"
+    },
+    {
+      "id": "TheREALHolocaustHiddenFromTheHistoryBooks",
+      "reason": "Holocaust 否认类内容"
+    },
+    {
+      "id": "a-documentary-of-the-1985-ernst-zundel-trial",
+      "reason": "Holocaust 否认相关"
+    },
+    {
+      "id": "Ursula-Haverbeck-Interview",
+      "reason": "Holocaust 否认相关"
+    }
+  ]
+}

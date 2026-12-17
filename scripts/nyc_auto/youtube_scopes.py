@@ -22,3 +22,10 @@ FULL_SCOPES = [
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/youtube",
 ]
+
+# FULL_SCOPES plus read-only YouTube Analytics. Needed to pull impressions,
+# CTR and traffic sources - the numbers that separate "we lost distribution"
+# from "our titles stopped working", which the Data API alone cannot tell apart.
+ADMIN_SCOPES = FULL_SCOPES + [
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]

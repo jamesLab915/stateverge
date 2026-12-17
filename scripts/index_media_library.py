@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Build a semantic media index for StateVerge dual-source library (fail-open).
 
-Official sources (priority):
-  1) Premium: /Volumes/SV_TRANSFER/00_INBOX/iphone
-  2) Raw:     /Volumes/SV_CACHE/inbox
+Official sources:
+  - /Volumes/SV_CACHE/inbox
 
 Outputs (preferred):
   /Volumes/SV_TRANSFER/media_index/media_index.json
@@ -1540,10 +1539,8 @@ def main() -> int:
         log("verbose enabled")
     log(f"exiftool_available={has_exiftool()}")
 
-    premium_root = get_sv_transfer(verbose=False) / "00_INBOX" / "iphone"
     raw_root = Path("/Volumes/SV_CACHE/inbox")
     roots: list[tuple[str, Path, QualityHint]] = [
-        ("premium", premium_root, "premium"),
         ("raw", raw_root, "raw"),
     ]
 

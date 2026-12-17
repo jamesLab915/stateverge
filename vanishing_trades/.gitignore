@@ -1,0 +1,22 @@
+# 运行产物
+data/raw/*
+data/processed/*
+data/output/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/output/.gitkeep
+!data/deliverables/.gitkeep
+data/deliverables/*
+
+logs/*.log
+vanishing_trades.db
+
+# OAuth token（含敏感凭据）
+config/youtube_token.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env

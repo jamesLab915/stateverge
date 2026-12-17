@@ -1,0 +1,14 @@
+{
+  "_comment": "在 Elements 搜到合适的 sleep/spa 曲后，复制条目到 sleep_music_extra.json 再 merge",
+  "items": [
+    {
+      "item_id": "XXXXXXXX",
+      "url": "https://elements.envato.com/your-track-slug-XXXXXXXX",
+      "title": "Track Title",
+      "category": "sleep_spa",
+      "root": "music",
+      "source": "manual",
+      "notes": "no vocals, loopable"
+    }
+  ]
+}

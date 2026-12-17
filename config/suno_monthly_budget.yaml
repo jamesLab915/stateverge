@@ -1,0 +1,61 @@
+# Suno Pro monthly credit budget — StateVerge music channels
+version: suno_monthly_budget_v1
+
+monthly_credits: 10000
+credits_per_submit: 10  # one Suno create = 2 clips; budget by submit
+reserve_credits: 1000   # retries / hook variants / mid-month top-up
+model_default: chirp-fenix
+
+# Planned spend ≈ 9000 credits/month (90% utilization)
+channels:
+  trend_drive_mv:
+    label: Trend Drive MV
+    credit_pct: 0.38
+    max_submits: 340
+    tracks_per_brief: 12
+    brief_ids: [cinematic_rain_drive, phonk_highway, lofi_night_drive]
+    output_suno_root: /Volumes/SV_BACKUP/trend_drive/suno
+    content: instrumental_driving
+
+  stateverge_music:
+    label: StateVerge Music EN
+    credit_pct: 0.22
+    max_submits: 200
+    tracks_per_brief: 10
+    brief_niche: en_healing_drive
+    output_suno_root: /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/03_vocal_albums
+    category: en_healing_v2
+    content: vocal_en
+
+  stateverge_music_zh:
+    label: StateVerge Music 国语
+    credit_pct: 0.22
+    max_submits: 200
+    tracks_per_brief: 10
+    brief_niche: zh_rainy_drive
+    output_suno_root: /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/05_cinematic/v3_zh
+    category: zh_rainy_drive_v3
+    content: vocal_zh
+
+  stateverge_sleep:
+    label: StateVerge Deep Focus
+    credit_pct: 0.13
+    max_submits: 120
+    tracks_per_brief: 8
+    brief_niche: sleep_rain_piano
+    output_suno_root: /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/02_ambient_deep_focus
+    category: sleep_rain_piano
+    content: sleep_ambient
+
+  stateverge_public_domain_classic:
+    label: PD Classic
+    credit_pct: 0.05
+    max_submits: 0
+    tracks_per_brief: 0
+    note: composition library — research feeds SEO only
+
+render_after_suno:
+  trend_drive_mv: 3
+  stateverge_music: 2
+  stateverge_music_zh: 1
+  stateverge_sleep: 1

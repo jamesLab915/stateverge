@@ -1,0 +1,127 @@
+{
+  "series": "stateverge_music_zh",
+  "version": 1,
+  "principle": "按情绪问题（用户会搜的）分类，而非音乐风格。中文疗愈/emo 受众搜的是『失眠/想念/失恋/解压/一个人』这类状态词，不是曲风。标题先打情绪场景，再带曲名，最后挂用途关键词。",
+  "title_rules": {
+    "do": [
+      "开头用场景/情绪钩子（深夜、一个人、睡不着、想念）",
+      "中间放真实曲名",
+      "结尾挂 2-4 个搜索关键词，｜分隔",
+      "≤ 50 字，手机不截断",
+      "可选 1 个 emoji（🌙/🌧/💔）"
+    ],
+    "dont": ["不要纯曲风标签（『国语流行音乐2026』）", "不要编号", "不要空泛『好听的中文歌』"],
+    "youtube_title_template": "{hook}｜{song_title}｜{keywords}",
+    "burn_in_title_format": "{song_title}"
+  },
+  "emotions": {
+    "sleep": {
+      "zh": "失眠·助眠",
+      "order": 1,
+      "title_keywords": ["失眠", "助眠", "浅眠", "半梦", "安眠", "睡", "夜色", "月", "梦"],
+      "search_keywords": ["助眠", "失眠", "深夜", "安眠", "睡前音乐", "放松入睡"],
+      "playlist_name": "深夜失眠 · 听这个慢慢入睡 🌙",
+      "playlist_desc": "睡不着的夜晚，让安静的旋律把白天放下，慢慢入睡。",
+      "thumbnail_text": "深夜助眠",
+      "hook": "睡不着的夜晚",
+      "hook_0_2s": "今晚又睡不着吗",
+      "hook_2_4s": "这首歌陪你慢慢入睡",
+      "compilation_title": "睡不着的夜晚 🌙 一小时助眠音乐 让心慢慢安静下来",
+      "compilation_desc": "又是一个睡不着的夜。\n别再刷手机了。\n让这些旋律陪你，把白天的累放下。\n慢慢呼吸，慢慢入睡。"
+    },
+    "missing": {
+      "zh": "深夜想念·emo",
+      "order": 2,
+      "title_keywords": ["想念", "思念", "远距离", "远星", "彼岸", "微光", "旅程", "渡轮"],
+      "search_keywords": ["想念", "思念", "深夜emo", "一个人的夜", "想一个人", "深夜电台"],
+      "playlist_name": "想一个人的夜 · 深夜emo电台",
+      "playlist_desc": "有些人，只能在深夜想起。把想念交给这些歌。",
+      "thumbnail_text": "深夜想念",
+      "hook": "想一个人的夜晚",
+      "hook_0_2s": "还在想那个人吗",
+      "hook_2_4s": "这首歌懂你",
+      "compilation_title": "想一个人的深夜 🌧 一小时emo歌单 把思念轻轻放下",
+      "compilation_desc": "夜深了，又想起了那个人。\n有些话说不出口，就让歌替你说。\n这一小时，陪你把想念慢慢放下。"
+    },
+    "heartbreak": {
+      "zh": "失恋·心碎",
+      "order": 3,
+      "title_keywords": ["告别", "离别", "分手", "心碎", "再见", "散场"],
+      "search_keywords": ["失恋", "分手", "心碎", "走出来", "疗伤", "失恋必听"],
+      "playlist_name": "分手后的第一个夜晚 💔",
+      "playlist_desc": "刚结束一段感情？没关系，慢慢来。这些歌陪你走过最难的几天。",
+      "thumbnail_text": "失恋疗伤",
+      "hook": "刚分手的你",
+      "hook_0_2s": "刚分手吗",
+      "hook_2_4s": "慢慢来 会好的",
+      "compilation_title": "分手后的第一个夜晚 💔 一小时疗伤歌单 陪你慢慢走出来",
+      "compilation_desc": "结束了，对吗。\n现在很难受，是正常的。\n不用急着好起来。\n这一小时，先让自己被歌抱一抱。"
+    },
+    "healing": {
+      "zh": "治愈·疗伤",
+      "order": 4,
+      "title_keywords": ["余温", "暖", "温", "咖啡馆", "海滩", "日出", "晨雾", "晨", "岸边", "海浪", "屋顶", "安静", "治愈", "光"],
+      "search_keywords": ["治愈", "疗愈", "温柔", "治愈系", "晚安", "温暖"],
+      "playlist_name": "给疲惫的你一点温柔 · 治愈系",
+      "playlist_desc": "今天也辛苦了。这些温柔的歌，是给你的拥抱。",
+      "thumbnail_text": "治愈系",
+      "hook": "今天也辛苦了",
+      "hook_0_2s": "今天累坏了吧",
+      "hook_2_4s": "听首歌 抱抱自己",
+      "compilation_title": "今天也辛苦了 🌿 一小时治愈系歌单 给疲惫的你一点温柔",
+      "compilation_desc": "今天又撑了一天，辛苦了。\n不用对谁说，自己知道就好。\n这一小时，什么都不用想。\n让温柔的旋律，把你轻轻接住。"
+    },
+    "stress": {
+      "zh": "解压·放松",
+      "order": 5,
+      "title_keywords": ["公路", "城市", "午夜", "雨后", "晚潮", "天际", "远眺", "山间", "雨夜", "雨"],
+      "search_keywords": ["解压", "减压", "放松", "放空", "舒压", "情绪稳定"],
+      "playlist_name": "压力很大的时候 · 放空一下",
+      "playlist_desc": "脑子很满、很累的时候，按下暂停。让自己放空几分钟。",
+      "thumbnail_text": "解压放松",
+      "hook": "压力很大的时候",
+      "hook_0_2s": "今天压力很大吧",
+      "hook_2_4s": "先放空 几分钟",
+      "compilation_title": "压力大到喘不过气？🌊 一小时解压音乐 让脑子安静下来",
+      "compilation_desc": "事情太多，脑子停不下来。\n先按个暂停。\n这一小时，不用回消息、不用想明天。\n只是呼吸，只是放空。"
+    },
+    "loneliness": {
+      "zh": "孤独·陪伴",
+      "order": 6,
+      "title_keywords": ["独自", "一个人", "孤", "空旷", "空"],
+      "search_keywords": ["一个人", "孤独", "陪伴", "深夜一个人", "孤独的夜", "独处"],
+      "playlist_name": "一个人的夜 · 有歌陪你",
+      "playlist_desc": "一个人也没关系。至少这些歌，整夜都在。",
+      "thumbnail_text": "一个人也没关系",
+      "hook": "一个人的夜晚",
+      "hook_0_2s": "一个人吗",
+      "hook_2_4s": "这首歌陪着你",
+      "compilation_title": "一个人的深夜 🌙 一小时陪伴歌单 至少这些歌整夜都在",
+      "compilation_desc": "夜里一个人，最难熬。\n没人说话，也没关系。\n这一小时，让歌声陪着你。\n你不是一个人。"
+    },
+    "focus": {
+      "zh": "专注·学习工作",
+      "order": 7,
+      "title_keywords": [],
+      "search_keywords": ["学习", "工作", "专注", "背景音乐", "BGM", "阅读"],
+      "playlist_name": "学习/工作 · 安静的背景音乐",
+      "playlist_desc": "需要专注的时候，放着它。不打扰，只陪伴。",
+      "thumbnail_text": "专注BGM",
+      "hook": "需要专注的时候",
+      "hook_0_2s": "要开始学习/工作了",
+      "hook_2_4s": "放着它 进入状态",
+      "compilation_title": "学习工作必备 📚 一小时专注背景音乐 安静不打扰",
+      "compilation_desc": "要专注了。\n关掉乱七八糟的声音。\n放着这一小时，让自己进入状态。\n学习、工作、阅读，都合适。"
+    }
+  },
+  "classification": {
+    "_comment": "优先按歌名 title_keywords 逐首分类到最贴切的情绪桶（命中数最高者，平局按 order）；无命中时退回该 mood 的 fallback。",
+    "method": "title_keywords_then_mood_fallback"
+  },
+  "source_map": {
+    "_comment": "源 mood → fallback 桶（仅当歌名无关键词命中时使用）+ also 用于合辑/播放列表交叉。",
+    "healing": {"primary": "healing", "also": ["stress", "sleep", "focus"]},
+    "missing_you": {"primary": "missing", "also": ["heartbreak", "loneliness", "sleep"]},
+    "cinematic": {"primary": "healing", "also": ["stress", "missing", "loneliness"]}
+  }
+}

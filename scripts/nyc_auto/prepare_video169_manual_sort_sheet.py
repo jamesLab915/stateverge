@@ -46,12 +46,7 @@ def _mkdir_sort_targets() -> list[Path]:
     cache = get_sv_cache(verbose=False)
     rel = ("driving", "ferry", "quarantine_review")
     out: list[Path] = []
-    base_t = xfer / "00_INBOX" / "iphone" / "video169"
     base_c = cache / "inbox" / "video169"
-    for sub in rel:
-        p = base_t / sub
-        p.mkdir(parents=True, exist_ok=True)
-        out.append(p)
     for sub in rel:
         p = base_c / sub
         p.mkdir(parents=True, exist_ok=True)

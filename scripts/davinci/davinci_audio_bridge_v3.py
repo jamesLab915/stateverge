@@ -85,7 +85,6 @@ FERRY_AMBIENT_V2_TARGET_LUFS = -14.0
 FERRY_AMBIENT_V2_TARGET_TRUE_PEAK = -1.5
 
 SEARCH_ROOTS: tuple[Path, ...] = (
-    Path("/Volumes/SV_TRANSFER/00_INBOX/iphone"),
     Path("/Volumes/SV_CACHE/inbox"),
     Path("/Volumes/SV_TRANSFER/ready_to_upload/nyc_long_clips"),
 )

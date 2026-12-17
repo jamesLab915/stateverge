@@ -1467,6 +1467,7 @@ def ai_driving_title(
     audio_mode: str,
     duration_sec: float,
     date_str: str,
+    must_include: list[str] | None = None,
 ) -> str:
     """OpenAI-written title through the controlled client (policy/budget/redaction).
 
@@ -1500,16 +1501,22 @@ def ai_driving_title(
         "filmed_date": date_str,
         "recent_titles_do_not_reuse_phrasing": recent,
     }
+    must = [m.strip() for m in (must_include or []) if m and m.strip()]
+    if must:
+        facts["title_must_include"] = must
     system = (
         "You write YouTube titles for StateVerge NYC, a first-person driving / city-ambience channel. "
-        'Return JSON only: {"title": "..."}. Rules: English; at most 90 characters; '
+        'Return JSON only: {"title": "..."}. '
+        "HARD RULE (overrides every style rule below): if title_must_include is given, EVERY item in it "
+        "must appear verbatim in the title. Other rules: English; at most 90 characters; "
         "use ONLY the facts provided and never invent streets, landmarks, weather or events; "
         "if route_given_by_owner is non-empty, state that route in plain words (e.g. 'A to B via C'); "
         "end with the duration in parentheses like (18 Min) when duration_minutes is given; "
         "no emoji, no ALL CAPS, no clickbait, no hashtags, never mention 4K/1080p/RAW; "
-        "be specific and different from recent_titles_do_not_reuse_phrasing."
+        "be specific and different from recent_titles_do_not_reuse_phrasing; "
+        "if title_must_include is given, the title MUST contain every one of those words/phrases."
     )
-    for _ in range(2):
+    for _ in range(3):
         res = ai_request("driving_video_title", json.dumps(facts, ensure_ascii=False), system_hint=system)
         if not res.get("ok"):
             return ""
@@ -1519,6 +1526,11 @@ def ai_driving_title(
             continue
         if title.lower() in seen:
             facts["recent_titles_do_not_reuse_phrasing"] = recent + [title]
+            continue
+        missing = [m for m in must if m.lower() not in title.lower()]
+        if missing:
+            facts["previous_title_rejected"] = title
+            facts["previous_title_was_missing_these_required_terms"] = missing
             continue
         return title
     return ""
@@ -1535,6 +1547,7 @@ def build_metadata(
     audio_mode: str = "music",
     music_mix: float = 0.2,
     duration_sec: float = 0.0,
+    title_must_include: list[str] | None = None,
 ) -> dict[str, str]:
     cat_en = cfg.get("category_label_en", {}).get(cat, cat)
     cat_zh = cfg.get("category_label_zh", {}).get(cat, cat)
@@ -1556,20 +1569,16 @@ def build_metadata(
             audio_mode=mode,
             duration_sec=dur,
             date_str=date_str,
+            must_include=title_must_include,
         )
-        if title:
-            log("TITLE source: openai")
-        else:
-            log("TITLE source: template (OpenAI unavailable or output rejected)")
-            title = compose_click_title(
-                cfg,
-                source=source,
-                cat=cat,
-                tod_en=tod_en,
-                duration_sec=dur or 1800.0,
-                audio_mode=mode,
-                route_blurb=route_blurb,
+        if not title:
+            # Owner rule: titles always come from OpenAI. The template fallback is
+            # what produced 780 distinct titles over 3248 uploads, so never use it silently.
+            raise RuntimeError(
+                "OpenAI title generation failed or was rejected (missing required terms / "
+                "duplicate / policy / budget); refusing to fall back to template titles."
             )
+        log("TITLE source: openai")
 
     route_block = f"{route_blurb.strip()}\n\n" if route_blurb.strip() else ""
     track_lines = "\n".join(f"  {i+1:02d}. {_norm_title(t.name).title()}" for i, t in enumerate(tracks))
@@ -1653,6 +1662,12 @@ def main() -> int:
     ap.add_argument("--source", type=Path, default=None, help="Force a specific source video.")
     ap.add_argument("--title", default="", help="Override YouTube title.")
     ap.add_argument("--route-blurb", default="", dest="route_blurb", help="Route paragraph for description.")
+    ap.add_argument(
+        "--title-must-include",
+        default="",
+        dest="title_must_include",
+        help="Comma-separated words the OpenAI title MUST contain (enforced in code; titles always go through OpenAI).",
+    )
     ap.add_argument(
         "--keep-original-audio",
         action="store_true",
@@ -1816,6 +1831,7 @@ def main() -> int:
     meta = build_metadata(
         cfg, cat, source, tracks,
         title_override=args.title,
+        title_must_include=[x for x in args.title_must_include.split(",") if x.strip()],
         route_blurb=args.route_blurb,
         audio_mode=audio_mode,
         music_mix=music_mix,

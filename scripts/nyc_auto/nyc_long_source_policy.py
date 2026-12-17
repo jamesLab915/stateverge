@@ -204,9 +204,8 @@ def _path_is_under_root(root: Path, path: Path) -> bool:
 
 
 def _long_policy_default_raw_roots() -> list[Path]:
-    xfer = get_sv_transfer(verbose=False)
     cache = get_sv_cache(verbose=False)
-    return [xfer / "00_INBOX" / "iphone", cache / "inbox"]
+    return [cache / "inbox"]
 
 
 def _long_policy_extra_raw_roots_from_env() -> list[Path]:
@@ -227,8 +226,8 @@ def discover_long_video169_scan_directories(
     cache: Path,
     warnings: list[str],
 ) -> list[Path]:
-    """Directory roots for NYC Long scan: only ``.../video169/`` under iphone, SV_CACHE inbox, and env raw roots."""
-    bases = [xfer / "00_INBOX" / "iphone", cache / "inbox"]
+    """Directory roots for NYC Long scan: only ``.../video169/`` under SV_CACHE inbox and env raw roots."""
+    bases = [cache / "inbox"]
     extras = _long_policy_extra_raw_roots_from_env()
     seen: set[str] = set()
     out: list[Path] = []

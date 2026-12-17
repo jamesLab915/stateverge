@@ -1,0 +1,41 @@
+{
+  "version": "stateverge_color_grade_v2",
+  "output_root": "/Volumes/SV_CACHE/mv素材_deliverables",
+  "log_file": "logs/color_grade.log",
+  "presets_file": "config/color_grade_presets.json",
+  "default_preset": "skyline_sunset",
+  "restore": {
+    "method": "resolve_rcm",
+    "resolve_drx_template": "config/color_grade/templates/AppleLog_CST_Restore.drx",
+    "cst": {
+      "input_color_space": "Rec.2020",
+      "input_gamma": "Apple Log",
+      "output_color_space": "Rec.709",
+      "output_gamma": "Gamma 2.4",
+      "tone_mapping": false
+    },
+    "ffmpeg_fallback": "cst_equivalent_lut"
+  },
+  "apple_log_to_rec709_lut": "config/luts/Apple_Log_to_Rec709.cube",
+  "video_extensions": [".mov", ".mp4", ".m4v", ".mkv"],
+  "output_suffix": "_rec709",
+  "output_format": "mp4",
+  "resolve": {
+    "project_prefix": "SV_ColorGrade_",
+    "video_codec": "H264",
+    "audio_codec": "AAC",
+    "width": 3840,
+    "height": 2160,
+    "frame_rate": 30.0,
+    "render_timeout_sec": 7200
+  },
+  "ffmpeg": {
+    "video_codec": "libx264",
+    "preset": "medium",
+    "crf": 18,
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "pix_fmt": "yuv420p",
+    "movflags": "+faststart"
+  }
+}

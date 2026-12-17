@@ -1,0 +1,177 @@
+{
+  "version": "0.1.1",
+  "decision_source": "CONFIG_DEFAULT",
+  "default_policy": "TASK -> BRAIN_ROUTER -> BEST_AVAILABLE_MODEL",
+  "note": "Never hardcode SUPER_AGENT = CURSOR or CLAUDE. Cursor is preferred for HIGH_REASONING via config; Claude/OpenAI remain fallbacks.",
+  "providers": {
+    "cursor": {
+      "provider_id": "cursor",
+      "env_keys": ["CURSOR_API_KEY"],
+      "sdk_module": "cursor_sdk",
+      "runtime": "cursor_agent_sdk",
+      "invocation": "Agent.prompt / Agent.create",
+      "default_model_config_key": "cursor_default_model",
+      "notes": "Cursor Agent runtime (tools + repo context), not a raw chat completion API."
+    },
+    "claude": {
+      "provider_id": "claude",
+      "env_keys": ["ANTHROPIC_API_KEY", "CLAUDE_API_KEY"],
+      "sdk_module": "anthropic",
+      "default_model_config_key": "claude_default_model"
+    },
+    "openai": {
+      "provider_id": "openai",
+      "env_keys": ["OPENAI_API_KEY"],
+      "sdk_module": "openai",
+      "default_model_config_key": "openai_default_model"
+    },
+    "local": {
+      "provider_id": "local",
+      "env_keys": ["OLLAMA_HOST", "LOCAL_LLM_URL"],
+      "sdk_module": null,
+      "detect_binaries": ["ollama"],
+      "default_model_config_key": "local_default_model"
+    }
+  },
+  "models": {
+    "cursor_default_model": "composer-2.5",
+    "claude_default_model": "claude-sonnet-4-20250514",
+    "openai_default_model": "gpt-4o-mini",
+    "local_default_model": "local-default"
+  },
+  "task_routes": [
+    {
+      "task_type": "deep_reasoning",
+      "preferred_provider": "cursor",
+      "fallback_providers": ["claude", "openai", "local"],
+      "max_cost": 2.0,
+      "min_capability": "high",
+      "timeout": 180,
+      "retry_limit": 1,
+      "examples": [
+        "capability_synthesis",
+        "what_became_possible",
+        "opportunity_generation",
+        "opportunity_critique",
+        "spawn_decision",
+        "mutation_decision",
+        "portfolio_review",
+        "deep_research_synthesis"
+      ]
+    },
+    {
+      "task_type": "coding_review",
+      "preferred_provider": "cursor",
+      "fallback_providers": ["openai", "claude", "local"],
+      "max_cost": 1.0,
+      "min_capability": "medium",
+      "timeout": 120,
+      "retry_limit": 1
+    },
+    {
+      "task_type": "claim_extraction",
+      "preferred_provider": "openai",
+      "fallback_providers": ["claude", "local"],
+      "max_cost": 0.15,
+      "min_capability": "low",
+      "timeout": 45,
+      "retry_limit": 0
+    },
+    {
+      "task_type": "capability_classification",
+      "preferred_provider": "openai",
+      "fallback_providers": ["claude", "local"],
+      "max_cost": 0.15,
+      "min_capability": "low",
+      "timeout": 45,
+      "retry_limit": 0
+    },
+    {
+      "task_type": "bulk_classification",
+      "preferred_provider": "local",
+      "fallback_providers": ["openai"],
+      "max_cost": 0.05,
+      "min_capability": "low",
+      "timeout": 30,
+      "retry_limit": 0
+    },
+    {
+      "task_type": "dedup",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 10,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    },
+    {
+      "task_type": "schema_validation",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 10,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    },
+    {
+      "task_type": "json_normalization",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 10,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    },
+    {
+      "task_type": "keyword_extraction",
+      "preferred_provider": "local",
+      "fallback_providers": ["openai"],
+      "max_cost": 0.02,
+      "min_capability": "low",
+      "timeout": 20,
+      "retry_limit": 0
+    },
+    {
+      "task_type": "simple_classification",
+      "preferred_provider": "local",
+      "fallback_providers": ["openai"],
+      "max_cost": 0.02,
+      "min_capability": "low",
+      "timeout": 20,
+      "retry_limit": 0
+    },
+    {
+      "task_type": "database_writes",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 10,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    },
+    {
+      "task_type": "hashing",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 5,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    },
+    {
+      "task_type": "file_scanning",
+      "preferred_provider": "local",
+      "fallback_providers": [],
+      "max_cost": 0.0,
+      "min_capability": "none",
+      "timeout": 30,
+      "retry_limit": 0,
+      "execution_mode": "RULE_BASED"
+    }
+  ]
+}

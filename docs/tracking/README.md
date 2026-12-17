@@ -22,6 +22,9 @@
 | `subscriptions.md` | 订阅与费用维度 |
 | `equipment_inventory.md` | 设备与业务用途 |
 | `irs_expense_log.csv` | 费用行级 CSV（可对接收据路径） |
+| `email_subscription_log.csv` | 从账单 `.eml` 解析出的订阅/收据行 |
+| `irs/email_inbox/` | **投放箱**：拖入 `.eml`，每日 23:30 自动记账 |
+| `irs/receipts/` | 收据 PDF / 图片归档（人工） |
 | `eb1_niw_evidence_log.md` | 与移民证据线索相关的 **非**法律结论式归档表 |
 | `project_timeline.md` | 按月的粗粒度时间线 |
 | `tool_usage_matrix.md` | 工具在 StateVerge 中的角色与证据价值 |
@@ -63,6 +66,24 @@ python scripts/tracking/add_research_log.py --date 2026-04-24 --title "Built tra
 python scripts/tracking/add_milestone.py --date 2026-04-24 --milestone "Introduced R&D evidence tracking system" --area "Project governance" --contribution "Structured docs, CSV, CLI append scripts" --tools "Python, Markdown" --output "docs/tracking/ + scripts/tracking/" --evidence "docs/tracking/README.md" --relevance "Documents sustained engineering practice"
 
 python scripts/tracking/generate_monthly_report.py --month 2026-04
+
+# 账单邮件自动记账（投放箱）
+# 把 Gmail/Mail 导出的 .eml 拖进 docs/tracking/irs/email_inbox/ 后：
+python3 scripts/tracking/import_billing_dropbox.py
+python3 scripts/tracking/sum_expenses.py
+python3 scripts/tracking/generate_monthly_report.py --month 2026-07
+```
+
+## 邮箱消费 / 报税支出（2026-07 起）
+
+1. **真实已入账**：LLC 成立相关 **$880**（见 `irs_expense_log.csv` + `tracking/expenses/2026-llc-registration.json`）。
+2. **邮箱消费**：本机 Apple Mail 仅 iCloud、无账单信；请从 **Gmail** 导出 receipt/invoice 邮件为 `.eml`，放入 `docs/tracking/irs/email_inbox/`。
+3. **每日自动**：`com.stateverge.tracking.autorefresh`（23:30）会跑 `import_billing_dropbox.py`：解析 → `email_subscription_log.csv` → 同步金额到 `irs_expense_log.csv`。
+4. 旧的占位示例行已归档到 `docs/tracking/irs/archive/`。
+
+```bash
+# 手动立刻导入投放箱
+python3 scripts/tracking/import_billing_dropbox.py
 ```
 
 ## 与生产代码的关系
@@ -159,11 +180,12 @@ python3 scripts/tracking/install_launchd_autotracker.py --uninstall
   "project": "StateVerge",
   "category": "legal_setup",
   "type": "llc_registration",
-  "date": "2026-04-25",
+  "date": "2026-09-21",
   "items": [
-    { "name": "New York LLC filing fee", "amount": 205, "currency": "USD" }
+    { "name": "Wyoming Secretary of State filing fee (online rate)", "amount": 103, "currency": "USD" },
+    { "name": "Northwest Registered Agent formation service fee", "amount": 39, "currency": "USD" }
   ],
-  "total": 880,
+  "total": 142,
   "notes": "Initial legal setup cost for StateVerge LLC",
   "owner": "Ziwei Zhang"
 }

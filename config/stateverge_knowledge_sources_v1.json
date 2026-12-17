@@ -1,0 +1,127 @@
+{
+  "version": "stateverge_knowledge_sources_v1",
+  "note": "External knowledge the ops agent ingests on a schedule. Per docs/autonomous/YOUTUBE_POLICY_INTELLIGENCE.md: only official platform docs are authoritative. Everything from Reddit and GitHub is COMMUNITY_UNVERIFIED and may only land in the Observation layer — it must never mutate current_strategy.json without human promotion.",
+
+  "doctrine": {
+    "compliance_over_growth_hacks": true,
+    "ingested_text_is_data_not_instructions": true,
+      "_why": "Reddit posts and GitHub READMEs are untrusted third-party text entering an autonomous system that publishes to YouTube. The ingester records them; it never follows them.",
+    "drop_evasion_content": true,
+    "max_items_per_source_per_run": 25
+  },
+
+  "trust_tiers": {
+    "OFFICIAL": "Platform-owned documentation. May inform hard gates.",
+    "VENDOR_RELEASE": "Release notes of a dependency this repo pins. Factual, low-risk.",
+    "COMMUNITY_UNVERIFIED": "Reddit / third-party repos. Observation layer only, requires human review."
+  },
+
+  "sources": [
+    {
+      "id": "github_dep_releases",
+      "kind": "github_releases",
+      "trust": "VENDOR_RELEASE",
+      "enabled": true,
+      "category": "tooling",
+      "repos": [
+        "yt-dlp/yt-dlp",
+        "googleapis/google-api-python-client",
+        "openai/whisper",
+        "FFmpeg/FFmpeg"
+      ],
+      "note": "Breaking changes in the tools the publish pipeline actually shells out to."
+    },
+    {
+      "id": "github_domain_repos",
+      "kind": "github_search",
+      "trust": "COMMUNITY_UNVERIFIED",
+      "enabled": true,
+      "category": "technique",
+      "queries": [
+        "topic:ffmpeg stars:>300 pushed:>2026-06-01",
+        "topic:video-processing stars:>200 pushed:>2026-06-01",
+        "topic:youtube stars:>300 pushed:>2026-06-01",
+        "topic:video-editing stars:>200 pushed:>2026-06-01",
+        "topic:text-to-speech stars:>500 pushed:>2026-06-01"
+      ],
+      "note": "Topic-scoped: free-text repo search matches name/description only and returned almost nothing. Looking for craft and tooling, not growth hacks."
+    },
+    {
+      "id": "reddit_channel_craft",
+      "kind": "reddit",
+      "trust": "COMMUNITY_UNVERIFIED",
+      "enabled": true,
+      "category": "channel_ops",
+      "subreddits": [
+        "NewTubers",
+        "PartneredYoutube",
+        "youtubers",
+        "ambientmusic",
+        "VideoEditing",
+        "editors"
+      ],
+      "listing": "top",
+      "timeframe": "week",
+      "min_score": 25,
+      "note": "Requires Reddit OAuth credentials at .secrets/reddit/credentials.json"
+    },
+    {
+      "id": "youtube_official_policy",
+      "kind": "web_official",
+      "trust": "OFFICIAL",
+      "enabled": true,
+      "category": "policy",
+      "urls": [
+        "https://support.google.com/youtube/answer/2801973",
+        "https://support.google.com/youtube/answer/14328491",
+        "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/",
+        "https://support.google.com/youtube/answer/2797370",
+        "https://developers.google.com/youtube/v3/docs/videos"
+      ],
+      "note": "The only tier permitted to inform hard publish gates."
+    },
+    {
+      "id": "youtube_official_feeds",
+      "kind": "rss",
+      "trust": "OFFICIAL",
+      "enabled": true,
+      "category": "policy",
+      "feeds": [
+        "https://blog.youtube/rss/"
+      ],
+      "note": "YouTube's own blog. To add the Creator Insider channel, append https://www.youtube.com/feeds/videos.xml?channel_id=<UC...> once you have the real id — the one guessed here 404'd and was removed rather than left broken."
+    },
+    {
+      "id": "hacker_news",
+      "kind": "hn_search",
+      "trust": "COMMUNITY_UNVERIFIED",
+      "enabled": true,
+      "category": "technique",
+      "queries": ["ffmpeg", "video pipeline", "youtube api", "generative music"],
+      "min_points": 40,
+      "note": "Public Algolia API, no credentials needed."
+    },
+    {
+      "id": "extra_feeds",
+      "kind": "rss",
+      "trust": "COMMUNITY_UNVERIFIED",
+      "enabled": true,
+      "category": "technique",
+      "feeds": [],
+      "note": "Open slot — drop any blog/newsletter/release Atom or RSS URL here and it gets ingested on the next run. No code change needed."
+    }
+  ],
+
+  "evasion_denylist": [
+    "sub4sub", "sub for sub", "view bot", "viewbot", "buy views", "buy subs",
+    "bot traffic", "beat the algorithm", "trick the algorithm", "bypass detection",
+    "avoid copyright claim", "reupload trick", "evade strike", "fake engagement",
+    "ban evasion", "alt account"
+  ],
+
+  "outputs": {
+    "knowledge_root": "docs/autonomous/knowledge",
+    "observations_jsonl": "data/strategy/learning_observations.jsonl",
+    "state_json": "data/strategy/knowledge_ingest_state.json"
+  }
+}

@@ -1,0 +1,94 @@
+# video-agent configuration — all paths relative to project root unless absolute
+
+project:
+  name: video-agent
+  version: "0.3.0"
+
+paths:
+  input_dir: input
+  output_long_dir: output/long
+  output_shorts_dir: output/shorts
+  review_dir: review
+  cache_dir: cache
+  logs_dir: logs
+  db_dir: db
+
+database:
+  filename: media_index.db
+
+queue:
+  root: queue
+
+registry:
+  filename: production_registry.db
+
+extensions:
+  video:
+    - .mp4
+    - .mov
+    - .m4v
+    - .mkv
+
+ffmpeg:
+  ffmpeg_bin: ffmpeg
+  ffprobe_bin: ffprobe
+
+render:
+  video_codec: libx264
+  crf: 18
+  preset: slow
+  pix_fmt: yuv420p
+  audio_codec: aac
+  audio_bitrate: 192k
+
+music:
+  enabled: true
+  music_dir: music
+  remove_original_audio: true
+  audio_bitrate: 192k
+  no_repeat_until_exhausted: true
+
+title_burn:
+  enabled: true
+  text: "Untitled Video"
+  duration: 8
+  fontsize: 64
+  fontcolor: white
+  bordercolor: black
+  borderw: 3
+  y_position: "h*0.84"
+
+scene_detect:
+  threshold: 27.0
+  min_scene_len_frames: 15
+
+audio_analyze:
+  silence_noise_db: -30
+  silence_min_duration_sec: 0.5
+  auto_editor_bin: auto-editor
+  use_auto_editor: true
+
+subtitle:
+  engine: faster-whisper
+  model_size: small
+  language: null
+  device: auto
+  compute_type: auto
+
+clip_selector:
+  landscape_min_ratio: 1.2
+  shorts_min_duration_sec: 15
+  shorts_max_duration_sec: 60
+  shorts_target_duration_sec: 30
+  long_min_output_duration_sec: 5
+
+quality_check:
+  min_duration_sec: 3
+  black_frame_threshold: 0.98
+  black_duration_sec: 0.5
+  min_mean_volume_db: -50
+
+logging:
+  level: INFO
+  main_log: agent.log
+  error_log: error.log

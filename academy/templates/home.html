@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('brand') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('brand') }}</h1>
+  <p>{{ t('tagline') }}</p>
+  <p class="card">{{ t('path') }}</p>
+  <div class="disclaimer">{{ t('disclaimer') }}</div>
+  <div class="grid">
+    <article>
+      <h2>{{ t('published') }}</h2>
+      <p>{{ published }}</p>
+    </article>
+    <article>
+      <h2>{{ t('outline') }}</h2>
+      <p>{{ outlines }} / 30</p>
+      <p class="muted">{{ t('camp_warning') }}</p>
+    </article>
+  </div>
+  <p class="row">
+    {% if user %}
+      <a class="button" href="/dashboard">{{ t('start') }}</a>
+    {% else %}
+      <a class="button" href="/register">{{ t('register') }}</a>
+      <a class="button secondary" href="/login">{{ t('login') }}</a>
+    {% endif %}
+    <a class="button secondary" href="/courses">{{ t('courses') }}</a>
+  </p>
+{% endblock %}

@@ -110,7 +110,7 @@ def channel_paths(channel: str) -> dict[str, Path]:
     if channel not in ("nyc_long", "shorts"):
         raise ValueError(channel)
     inbox = _cache() / "inbox" / "envato" / channel
-    music = _xfer() / "04_AUDIO" / "music" / channel
+    music = _cache() / "04_AUDIO" / "music" / channel
     return {
         "channel": channel,
         "inbox": inbox,

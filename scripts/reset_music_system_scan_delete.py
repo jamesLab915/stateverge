@@ -4,14 +4,14 @@ from pathlib import Path
 from datetime import datetime
 
 ROOTS = [
-    Path("/Volumes/SV_TRANSFER/04_AUDIO"),
+    Path("/Volumes/SV_CACHE/04_AUDIO"),
     Path("/Volumes/SV_CACHE/inbox/envato"),
     Path.home() / "StateVerge",
     Path.home() / "StateVerge_Control_Center",
 ]
 
 DELETE_ROOTS = [
-    Path("/Volumes/SV_TRANSFER/04_AUDIO/music"),
+    Path("/Volumes/SV_CACHE/04_AUDIO/music"),
     Path("/Volumes/SV_CACHE/inbox/envato"),
 ]
 
@@ -91,7 +91,7 @@ for dr in DELETE_ROOTS:
             errors.append({"path": str(item), "error": repr(e)})
 
 # Rebuild clean music structure
-music_root = Path("/Volumes/SV_TRANSFER/04_AUDIO/music")
+music_root = Path("/Volumes/SV_CACHE/04_AUDIO/music")
 for d in [
     "ambient", "calm_piano", "cinematic", "dark_documentary",
     "night_drive", "cyberpunk", "luxury", "tension", "uplifting",

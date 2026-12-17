@@ -45,6 +45,17 @@ case "$CMD" in
     shift
     exec "$REPO/.venv/bin/python3" -m stateverge.geo map "$@"
     ;;
+  editor)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.editor "$@"
+    ;;
+  editor-test)
+    shift
+    exec "$REPO/.venv/bin/python3" -m stateverge.editor test "$@"
+    ;;
+  editor-status)
+    exec "$REPO/.venv/bin/python3" -m stateverge.editor status
+    ;;
   loop|start)
     exec /usr/bin/caffeinate -is "$REPO/.venv/bin/python3" -m stateverge.autonomous loop --sleep-sec "${2:-120}"
     ;;
@@ -53,7 +64,7 @@ case "$CMD" in
     echo "stopped autonomous loop (if running)"
     ;;
   *)
-    echo "Usage: $0 once|status|init|health|dashboard|lineage|loop|stop|geo-status|geo-health|geo-scan|geo-backfill|geo-asset|geo-search|geo-map"
+    echo "Usage: $0 once|status|init|health|dashboard|lineage|loop|stop|geo-status|geo-health|geo-scan|geo-backfill|geo-asset|geo-search|geo-map|editor|editor-test|editor-status"
     exit 2
     ;;
 esac

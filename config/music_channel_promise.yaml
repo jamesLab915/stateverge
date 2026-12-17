@@ -1,0 +1,25 @@
+# StateVerge Music (English) — channel promise for Suno / MV / review
+channel_id: stateverge_music_en
+brand: "quiet songs for heavy seasons"
+tagline: "Music for Quiet Minds"
+artists:
+  - James-SV
+  - Fiona-SV
+
+allowed:
+  tempo_bpm: [58, 80]
+  moods: [melancholic, hopeful, peaceful, cinematic, faith_touched]
+  textures: [solo_piano, acoustic_guitar, strings, ambient, soft_cello, faint_choir]
+  endings: [rest, hope, gratitude, being_held]
+  languages: [en]
+  visuals: [nyc_cinematic, night, rain, skyline, quiet_streets]
+
+forbidden:
+  genres: [edm, trap, drill, heavy_metal, comedy, kids_nursery]
+  tones: [preachy, aggressive, explicit, political]
+  visuals: [dashcam_driving_only, police_chase, vlog_selfie]
+
+differentiation:
+  min_axis_diff_vs_recent: 3
+  recent_window: 24
+  axes: [singer, arc, scene, texture, tempo_key, focus]

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('brand') }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/academy.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">{{ t('brand') }}</a>
+    <form method="post" action="/lang" class="row">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="next" value="{{ request.url.path }}">
+      <button class="secondary" name="lang" value="zh" type="submit">中文</button>
+      <button class="secondary" name="lang" value="en" type="submit">English</button>
+    </form>
+  </header>
+  <nav>
+    <a href="/">{{ t('home') }}</a>
+    <a href="/courses">{{ t('courses') }}</a>
+    <a href="/syllabus">{{ t('syllabus') }}</a>
+    <a href="/sources">{{ t('sources') }}</a>
+    <a href="/ops">{{ t('ops') }}</a>
+    {% if user %}
+      <a href="/dashboard">{{ t('dashboard') }}</a>
+      <a href="/plan">{{ t('plan') }}</a>
+      <a href="/progress">{{ t('progress') }}</a>
+      <a href="/mistakes">{{ t('mistakes') }}</a>
+      <a href="/journal">{{ t('journal') }}</a>
+      <a href="/tutor">{{ t('tutor') }}</a>
+      <form method="post" action="/logout" class="row">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="linkish" type="submit">{{ t('logout') }}</button>
+      </form>
+    {% else %}
+      <a href="/login">{{ t('login') }}</a>
+      <a href="/register">{{ t('register') }}</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+  <footer>
+    <p>{{ t('disclaimer') }}</p>
+  </footer>
+</body>
+</html>

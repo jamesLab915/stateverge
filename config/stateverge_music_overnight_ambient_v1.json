@@ -1,0 +1,59 @@
+{
+  "series_id": "stateverge_music_overnight_ambient",
+  "series_title": "StateVerge Music · Overnight Ambient",
+  "parent_channel_id": "stateverge_music",
+  "parent_youtube_channel_id": "UCmnxvL9-ei3jM2Br3wBhuUQ",
+  "tagline": "Quiet vocal companions for the hours after midnight — James-SV & Fiona-SV",
+  "language": "en",
+  "target_library_size": 100,
+  "songs_per_batch": 10,
+  "songs_per_album": 10,
+  "audio_root": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/02_ambient_deep_focus",
+  "audio_root_fallback": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/02_ambient_deep_focus",
+  "library_root": "/Users/ziweizhang/StateVerge/data/music_library/overnight_ambient",
+  "batches_dir": "batches",
+  "manifest_json": "manifest.json",
+  "catalog_json": "/Users/ziweizhang/StateVerge/scripts/suno/stateverge_overnight_ambient_catalog.json",
+  "artists": {
+    "james_sv": "James-SV",
+    "fiona_sv": "Fiona-SV"
+  },
+  "generation_rules": {
+    "singer_rotation": ["James-SV", "Fiona-SV"],
+    "theme_spacing_min_gap": 1,
+    "position_side_a_song_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "position_side_b_song_ids": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "bpm_range": [60, 75],
+    "require_unique_titles": true,
+    "require_unique_chorus_hooks": true,
+    "no_adjacent_same_theme": true,
+    "lyrics_structure": ["verse1", "chorus", "verse2", "outro"],
+    "brand_voice": "quiet songs for heavy seasons; faith-touched, never preachy; sleep-safe dynamics",
+    "banned_shared_phrases": [
+      "grace will carry you",
+      "one more mile",
+      "hold on keep moving forward"
+    ]
+  },
+  "suno_defaults": {
+    "n_songs": 1,
+    "wait_sec": 900,
+    "submissions_per_round": 5,
+    "submit_gap": 8,
+    "batch_delay": 120,
+    "no_vocals": false,
+    "category_prefix": "sv_overnight_ambient"
+  },
+  "themes_allowed": [
+    "night_drive",
+    "ocean_healing",
+    "rainy_window",
+    "pre_dawn",
+    "open_road",
+    "harbor_rest",
+    "winter_quiet",
+    "city_night",
+    "ferry_journey",
+    "night_sky_peace"
+  ]
+}

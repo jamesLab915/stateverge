@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "name": "STATEVERGE_SUPER_AGENT",
+  "philosophy": "DON'T PREDICT AI. MINE THE CAPABILITY FRONTIER.\nThe system does not chase AI news. It discovers what newly became possible, creates agents to explore those opportunities, tests them in the real world, and evolves from the results.",
+  "additive_first": true,
+  "existing_system_mode": "READ-ONLY_DISCOVERY",
+  "loop_stages": [
+    "COLLECT",
+    "DEDUPLICATE",
+    "VERIFY",
+    "EXTRACT_CAPABILITY_CHANGES",
+    "WHAT_BECAME_POSSIBLE",
+    "GENERATE_OPPORTUNITIES",
+    "SCORE",
+    "COMPARE_AGAINST_MEMORY",
+    "SPAWN_UPDATE_KILL_AGENTS",
+    "RUN_VALIDATIONS",
+    "UPDATE_MEMORY"
+  ],
+  "initial_species": ["AI_MUSIC", "AI_SHORT_DRAMA"],
+  "decision_source_types": [
+    "AGENT_DECISION",
+    "CONFIG_DEFAULT",
+    "FALLBACK",
+    "LEGACY",
+    "HUMAN_OVERRIDE"
+  ],
+  "human_approval_required_for": [
+    "large_spend",
+    "public_posting",
+    "account_creation",
+    "financial_operation",
+    "delete_important_data",
+    "production_credential_change"
+  ],
+  "path_resolution_status": "AMBIGUOUS",
+  "documentation_drift": true,
+  "ui_status": {
+    "FLASK_UI": "NOT_FOUND",
+    "FASTAPI_STUDIO": "CONFIRMED"
+  },
+  "paths": {
+    "memory_dir": "memory",
+    "evidence_dir": "evidence",
+    "reports_dir": "reports",
+    "configs_dir": "configs",
+    "model_calls_log": "memory/model_calls.jsonl"
+  },
+  "audit_ref": "SUPER_AGENT_EXISTING_SYSTEM_AUDIT.md"
+}

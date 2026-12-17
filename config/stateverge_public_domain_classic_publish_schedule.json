@@ -1,0 +1,21 @@
+{
+  "version": "stateverge_public_domain_classic_publish_v1",
+  "start_date": "2026-06-16",
+  "timezone": "America/New_York",
+  "steady_state_per_day": 1,
+  "singles_start_day": 1,
+  "week1_singles_publish": true,
+  "daily_slots_local_et": ["20:00"],
+  "content_class": "public_domain_cover",
+  "ai_disclosure_required": true,
+  "pipeline_root": "/Volumes/SV_CACHE/stateverge_public_domain_classic_channel_auto",
+  "audio_root": "/Volumes/SV_BACKUP/suno/stateverge_public_domain_classic",
+  "audio_root_fallback": "/Volumes/SV_CACHE/suno/stateverge_public_domain_classic",
+  "mv_output_dir": "/Volumes/SV_CACHE/renders/stateverge_public_domain_classic_mvs",
+  "strategy_output_dir": "stateverge-music-library/output",
+  "youtube_channel": {
+    "id": "stateverge_public_domain_classic",
+    "title": "StateVerge Public Domain Classic",
+    "token": "data/youtube/token_public_domain_classic.json"
+  }
+}

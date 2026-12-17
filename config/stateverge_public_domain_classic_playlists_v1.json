@@ -1,0 +1,56 @@
+{
+  "version": "stateverge_public_domain_classic_playlists_v1",
+  "channel": "StateVerge Public Domain Classic",
+  "note": "Built from the actual mv_publish_ledger.json — only tracks with a real captured song_title are curated here (38 uploaded classical tracks still have song_title=null in the ledger and are excluded until that gap is fixed; they exist on YouTube but aren't clean enough to playlist yet).",
+  "total_curated_songs": 21,
+  "playlists": [
+    {
+      "id": "piano_focus",
+      "slug": "piano-focus",
+      "title": "Piano for Deep Focus",
+      "youtube_title": "Piano for Deep Focus · 17 Public Domain Classics, Reimagined",
+      "scene": "piano_focus",
+      "artist": "StateVerge",
+      "description": "Some music doesn't need your attention — just your company while you focus.\n\n17 public-domain piano classics, quietly rearranged by StateVerge:\nChopin, Satie, Debussy, Schumann, Liszt, Mozart, and more —\nreimagined as Lo-Fi and Ambient pieces for studying, working, and reading.\n\nFilmed across real New York City locations.\n\nFor: deep work · studying · reading · quiet focus\n\nMore from StateVerge Public Domain Classic →\nPublic Domain Classics Reimagined",
+      "tags": "StudyMusic,FocusMusic,PianoMusic,LoFiClassical,ClassicalMusic,PublicDomain,DeepWork,StateVerge",
+      "thumbnail_mood": "warm_study_amber",
+      "tracks": [
+        {"position": 1, "title": "Prelude in C · Lo-Fi", "album_folder": "classical", "track_file": "classical_001.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_001.mp3", "youtube_video_id": "8-7rDI3EWtM", "youtube_url": "https://www.youtube.com/watch?v=8-7rDI3EWtM", "mv_ready": true},
+        {"position": 2, "title": "Prelude in C · Ambient", "album_folder": "classical", "track_file": "classical_002.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_002.mp3", "youtube_video_id": "ilaO9rfD02M", "youtube_url": "https://www.youtube.com/watch?v=ilaO9rfD02M", "mv_ready": true},
+        {"position": 3, "title": "Arabesque No.1 · Lo-Fi", "album_folder": "classical", "track_file": "classical_041.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_041.mp3", "youtube_video_id": "4r2kjQB_ZUI", "youtube_url": "https://www.youtube.com/watch?v=4r2kjQB_ZUI", "mv_ready": true},
+        {"position": 4, "title": "Gymnopedie No.3 · Ambient", "album_folder": "classical", "track_file": "classical_042.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_042.mp3", "youtube_video_id": "gRhpDPST7Qo", "youtube_url": "https://www.youtube.com/watch?v=gRhpDPST7Qo", "mv_ready": true},
+        {"position": 5, "title": "Gnossienne No.3 · Lo-Fi", "album_folder": "classical", "track_file": "classical_043.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_043.mp3", "youtube_video_id": "Q2Y6TVGpCPg", "youtube_url": "https://www.youtube.com/watch?v=Q2Y6TVGpCPg", "mv_ready": true},
+        {"position": 6, "title": "Traumerei · Lo-Fi", "album_folder": "classical", "track_file": "classical_044.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_044.mp3", "youtube_video_id": "FWEysg1RJbg", "youtube_url": "https://www.youtube.com/watch?v=FWEysg1RJbg", "mv_ready": true},
+        {"position": 7, "title": "Berceuse Op.57 · Ambient", "album_folder": "classical", "track_file": "classical_045.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_045.mp3", "youtube_video_id": "vAyGVNQzZ8M", "youtube_url": "https://www.youtube.com/watch?v=vAyGVNQzZ8M", "mv_ready": true},
+        {"position": 8, "title": "Nocturne Op.55 No.1 · Lo-Fi", "album_folder": "classical", "track_file": "classical_046.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_046.mp3", "youtube_video_id": "9NbN6Q5y180", "youtube_url": "https://www.youtube.com/watch?v=9NbN6Q5y180", "mv_ready": true},
+        {"position": 9, "title": "Fantaisie-Impromptu · Ambient", "album_folder": "classical", "track_file": "classical_047.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_047.mp3", "youtube_video_id": "tkdfzHHkh04", "youtube_url": "https://www.youtube.com/watch?v=tkdfzHHkh04", "mv_ready": true},
+        {"position": 10, "title": "Tristesse Etude · Lo-Fi", "album_folder": "classical", "track_file": "classical_048.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_048.mp3", "youtube_video_id": "IUmdaY1hpnk", "youtube_url": "https://www.youtube.com/watch?v=IUmdaY1hpnk", "mv_ready": true},
+        {"position": 11, "title": "Un Sospiro · Ambient", "album_folder": "classical", "track_file": "classical_049.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_049.mp3", "youtube_video_id": "QaknY_4yttI", "youtube_url": "https://www.youtube.com/watch?v=QaknY_4yttI", "mv_ready": true},
+        {"position": 12, "title": "Impromptu Op.90 No.3 · Lo-Fi", "album_folder": "classical", "track_file": "classical_050.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_050.mp3", "youtube_video_id": "Hz6PUvdG7wc", "youtube_url": "https://www.youtube.com/watch?v=Hz6PUvdG7wc", "mv_ready": true},
+        {"position": 13, "title": "Moment Musical No.3 · Lo-Fi", "album_folder": "classical", "track_file": "classical_051.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_051.mp3", "youtube_video_id": "YuLQJcw6u7I", "youtube_url": "https://www.youtube.com/watch?v=YuLQJcw6u7I", "mv_ready": true},
+        {"position": 14, "title": "Serenade Standchen · Ambient", "album_folder": "classical", "track_file": "classical_052.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_052.mp3", "youtube_video_id": "DV0RUR7UguM", "youtube_url": "https://www.youtube.com/watch?v=DV0RUR7UguM", "mv_ready": true},
+        {"position": 15, "title": "Mozart Andante K545 · Lo-Fi", "album_folder": "classical", "track_file": "classical_053.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_053.mp3", "youtube_video_id": "Q7OOVUFFEHU", "youtube_url": "https://www.youtube.com/watch?v=Q7OOVUFFEHU", "mv_ready": true},
+        {"position": 16, "title": "Elvira Madigan Andante · Cinematic", "album_folder": "classical", "track_file": "classical_054.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_054.mp3", "youtube_video_id": "F1wbhozKIYM", "youtube_url": "https://www.youtube.com/watch?v=F1wbhozKIYM", "mv_ready": true},
+        {"position": 17, "title": "Song Without Words Op.19 · Lo-Fi", "album_folder": "classical", "track_file": "classical_055.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/classical/classical_055.mp3", "youtube_video_id": "fJn2NUbEvzw", "youtube_url": "https://www.youtube.com/watch?v=fJn2NUbEvzw", "mv_ready": true}
+      ]
+    },
+    {
+      "id": "folk_hymns",
+      "slug": "folk-hymns",
+      "title": "Timeless Folk & Hymns",
+      "youtube_title": "Timeless Folk & Hymns · 4 Public Domain Classics, Reimagined",
+      "scene": "folk_hymns",
+      "artist": "StateVerge",
+      "description": "Old songs, sung the way they've always meant to be sung — quietly, and without hurry.\n\n4 public-domain folk songs and hymns, in both vocal and instrumental arrangements:\nThe Water Is Wide, Wayfaring Stranger.\n\nFilmed across real New York City locations.\n\nFor: worship · reflection · quiet evenings · study\n\nMore from StateVerge Public Domain Classic →\nPublic Domain Classics Reimagined",
+      "tags": "FolkMusic,Hymns,WorshipMusic,TraditionalMusic,VocalMusic,PublicDomain,StateVerge",
+      "thumbnail_mood": "muted_sepia_harbor",
+      "tracks": [
+        {"position": 1, "title": "The Water Is Wide · Vocal", "album_folder": "folk", "track_file": "folk_001.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/folk/folk_001.mp3", "youtube_video_id": "vVhIfKl1MSc", "youtube_url": "https://www.youtube.com/watch?v=vVhIfKl1MSc", "mv_ready": true},
+        {"position": 2, "title": "The Water Is Wide · Instrumental", "album_folder": "folk", "track_file": "folk_002.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/folk/folk_002.mp3", "youtube_video_id": "_-CT9azpmZ4", "youtube_url": "https://www.youtube.com/watch?v=_-CT9azpmZ4", "mv_ready": true},
+        {"position": 3, "title": "Wayfaring Stranger · Vocal", "album_folder": "folk", "track_file": "folk_003.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/folk/folk_003.mp3", "youtube_video_id": "uuDzut2vMIo", "youtube_url": "https://www.youtube.com/watch?v=uuDzut2vMIo", "mv_ready": true},
+        {"position": 4, "title": "Wayfaring Stranger · Instrumental", "album_folder": "folk", "track_file": "folk_004.mp3", "audio_path": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/07_public_domain/folk/folk_004.mp3", "youtube_video_id": "BeWvyYGc-TY", "youtube_url": "https://www.youtube.com/watch?v=BeWvyYGc-TY", "mv_ready": true}
+      ]
+    }
+  ],
+  "gap_to_fix_before_expanding": "38 uploaded classical tracks (classical_003 through classical_040) have song_title=null in the ledger — real audio and real YouTube videos exist, but no clean title was ever captured, so they're left out of both playlists above. Worth a follow-up pass to identify their real piece names and add them in, roughly tripling this channel's curated catalog."
+}

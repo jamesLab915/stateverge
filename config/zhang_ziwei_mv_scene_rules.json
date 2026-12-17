@@ -1,0 +1,51 @@
+{
+  "version": "zhang_ziwei_mv_scene_rules_v1",
+  "description": "张子维 MV 素材选型 — 与 StateVerge Music 相同 NYC cinematic 素材池，按三时代/主题映射",
+  "inherits_music_channel_logic": true,
+  "render_root": "/Volumes/SV_CACHE/renders/zhang_ziwei_mvs",
+  "music_render_root_reference": "/Volumes/SV_CACHE/renders/stateverge_music_mvs",
+  "footage_roots": [
+    "/Volumes/SV_CACHE/ferry"
+  ],
+  "aspect": "16:9",
+  "min_duration_sec": 180,
+  "target_duration_sec": 210,
+  "era_material_pools": {
+    "第一时代": {
+      "years": "2001-2005",
+      "themes": ["离乡", "城市", "打拼"],
+      "primary_tags": ["subway", "PATH", "ferry", "commute", "night_drive", "transit"],
+      "mv_keywords": ["NYC 地铁", "PATH", "Ferry", "通勤", "末班", "高架"],
+      "suno_categories": ["night_drive", "midnight_manhattan", "ferry_sunset", "evening_drive"]
+    },
+    "第二时代": {
+      "years": "2006-2010",
+      "themes": ["成长", "爱与失去", "和解"],
+      "primary_tags": ["Hoboken", "Hudson", "sunset", "dusk", "waterfront", "golden_hour"],
+      "mv_keywords": ["Hoboken", "Hudson", "曼哈顿黄昏", "河堤", "路灯"],
+      "suno_categories": ["evening_drive", "calm_piano", "ferry_sunset", "skyline_ambient"]
+    },
+    "第三时代": {
+      "years": "2011-2015",
+      "themes": ["希望", "归途", "信仰感"],
+      "primary_tags": ["sunrise", "ocean", "highway", "coast", "Hawaii", "horizon"],
+      "mv_keywords": ["日出", "海边", "公路", "海平线", "破晓"],
+      "suno_categories": ["west_coast_drive", "calm_piano", "skyline_ambient", "evening_drive"]
+    }
+  },
+  "theme_to_footage": {
+    "纽约夜景": { "tags": ["night", "skyline", "Manhattan", "neon"], "era": ["第一时代", "第二时代"] },
+    "渡轮": { "tags": ["ferry", "harbor", "dock", "water"], "era": ["第一时代", "第二时代"] },
+    "公路": { "tags": ["driving", "highway", "bridge", "tunnel"], "era": ["第一时代", "第三时代"] },
+    "海边": { "tags": ["ocean", "coast", "beach", "wave"], "era": ["第二时代", "第三时代"] },
+    "雨夜城市": { "tags": ["rain", "wet", "street", "night"], "era": ["第二时代"] }
+  },
+  "selection_rules": {
+    "same_as_stateverge_music": true,
+    "music_first": true,
+    "vocal_mv_volume": 1.0,
+    "ambient_underlay_volume": 0.0,
+    "no_shorts_vertical_crop": true,
+    "prefer_landscape": true
+  }
+}

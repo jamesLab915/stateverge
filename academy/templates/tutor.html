@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ t('tutor') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('tutor') }}</h1>
+  <p class="disclaimer">{{ t('paid_blocked') }} {{ t('chars_not_stored') }}</p>
+  <form class="card" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>hello / receipt / percent / 计划
+      <textarea name="message" maxlength="500" required></textarea>
+    </label>
+    <button type="submit">{{ t('send') }}</button>
+  </form>
+  {% if answer %}
+    <article>
+      <p class="muted">{{ answer.mode }} · {{ answer.reason }}</p>
+      <p>{{ answer.text }}</p>
+    </article>
+  {% endif %}
+{% endblock %}

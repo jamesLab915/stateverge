@@ -1,0 +1,22 @@
+# VanishingTrades 消失的行业 —— 流水线依赖
+# Python 3.11+
+
+openai>=1.30.0                 # GPT-4o 脚本 / GPT-4o-mini 元数据
+internetarchive>=4.0.0         # archive.org 公共领域素材检索与下载
+requests>=2.31.0               # ElevenLabs HTTP API / 通用网络请求
+Pillow>=10.0.0                 # 缩略图合成 / 帧评分
+numpy>=1.26.0                  # Laplacian 清晰度评分
+
+# YouTube Data API v3 上传
+google-api-python-client>=2.130.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+
+# 说明：
+#   - Real-ESRGAN 通过外部二进制 realesrgan-ncnn-vulkan 调用，不在 pip 依赖里
+#   - FFmpeg / FFprobe 需系统安装（brew install ffmpeg）
+#   - TTS 默认走 macOS `say`；填了 ELEVENLABS_API_KEY 才会用 ElevenLabs
+
+# 素材库内容识别（scripts/video_analyzer.py / analyze_asset_library.sh）
+openai-whisper>=20231117
+tqdm>=4.66.0

@@ -1,0 +1,80 @@
+{
+  "language": "zh",
+  "youtube_title_include_artist": false,
+  "youtube_title_suffix": "",
+  "youtube_title_format": "「{public_title}」· 国语原创MV · {artist} · NYC电影感",
+  "title_templates": {
+    "rainy_window_farewell": "「{public_title}」· 雨夜窗边 · 国语情歌 · {artist} · 原创MV",
+    "midnight_city_insomnia": "「{public_title}」· 午夜城市 · 深夜国语 · {artist} · 原创MV",
+    "ferry_farewell_journey": "「{public_title}」· 渡轮告别 · 思乡国语 · {artist} · 原创MV",
+    "open_road_forward": "「{public_title}」· 空旷公路 · 治愈国语 · {artist} · 原创MV",
+    "default": "「{public_title}」· 国语原创MV · {artist} · NYC电影感"
+  },
+  "title_card_include_artist": true,
+  "title_card_lines": ["artist_zh", "public_title"],
+  "prefer_catalog_title": true,
+  "preferred_titles": [
+    "曼哈顿的温柔",
+    "哈德逊河之夜",
+    "城市灯火里的思念",
+    "港湾尽头的光",
+    "深夜咖啡馆",
+    "雪夜街灯",
+    "雨后车窗",
+    "天际线下的你",
+    "布鲁克林的晚风",
+    "等一封信",
+    "失眠的窗台",
+    "月光落在海面",
+    "把名字放轻一点",
+    "各自安好的夜晚",
+    "星河很弱但很亮"
+  ],
+  "hope_words": ["希望", "温柔", "光", "安静", "治愈", "余温", "陪伴", "勇气"],
+  "nature_words": [
+    "海面",
+    "港湾",
+    "天际线",
+    "街灯",
+    "晚风",
+    "雨夜",
+    "窗台",
+    "星河"
+  ],
+  "faith_words": ["温柔", "陪伴", "勇气", "思念", "成长", "和解", "守候", "余温"],
+  "city_words": [
+    "曼哈顿",
+    "纽约",
+    "哈德逊",
+    "布鲁克林",
+    "城市灯火",
+    "港湾",
+    "天际线",
+    "深夜街道"
+  ],
+  "prayer_titles": [
+    "请把夜晚放轻一点",
+    "在风里与自己和解",
+    "把思念写成歌",
+    "失眠的窗台",
+    "等一封信",
+    "各自安好的夜晚",
+    "雨后车窗",
+    "月光落在海面"
+  ],
+  "nature_connectors": ["之外", "之上", "尽头", "之间", "里", "旁", "下"],
+  "city_connectors": ["之上", "之间", "尽头", "里", "旁", "下", "外"],
+  "banned_title_patterns": [
+    "Official Music Video",
+    "Worship Music",
+    "Inspirational Worship",
+    "James-SV",
+    "Fiona-SV",
+    "AI Worship",
+    "Christian Song",
+    "Untitled Song",
+    "Still Here"
+  ],
+  "suno_lyrics_guidance": "每首歌必须使用独特的中文歌词与副歌，禁止复用相同金句。主题：治愈、思念、成长、陪伴、城市夜景、海面、港湾、街灯、咖啡馆。",
+  "youtube_description_nyc_line": "原创华语情歌，搭配纽约城市电影感画面 — 治愈、思念、成长与陪伴。"
+}

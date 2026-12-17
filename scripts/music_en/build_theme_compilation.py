@@ -28,6 +28,9 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from agents.music_video_renderer import concat_music_with_crossfade, probe_duration  # noqa: E402
+if str(REPO / "scripts") not in sys.path:
+    sys.path.insert(0, str(REPO / "scripts"))
+from ai.ai_titles import generate_title  # noqa: E402
 
 NAS_ROOT = Path(
     "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music/stateverge_suno/03_vocal_albums/stateverge_vocal_v2"
@@ -266,7 +269,18 @@ def main() -> int:
     desc_path = OUT_DIR / f"{basename}_description.txt"
     desc_path.write_text(desc + "\n", encoding="utf-8")
 
-    title = f"{display_title} — {hours_label} of Quiet Companion Songs | James-SV & Fiona-SV | StateVerge Music"
+    # Owner rule: every title is written by OpenAI; no template fallback (raises TitleGenerationError).
+    title = generate_title(
+        "compilation",
+        {
+            "theme": display_title,
+            "length": hours_label,
+            "track_count": len(tracks),
+            "sample_songs": [str(t.get("title") or t.get("name") or "") for t in tracks[:6]],
+            "artists": "James-SV & Fiona-SV",
+        },
+        must_include=[display_title, hours_label],
+    )
     meta = {
         "title": title,
         "description_path": str(desc_path),

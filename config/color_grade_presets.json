@@ -1,0 +1,134 @@
+{
+  "version": "stateverge_color_grade_presets_v3",
+  "apple_log_input": "iPhone Apple Log / ProRes Log",
+  "output_color_space": "Rec.709",
+  "presets": {
+    "skyline_sunset": {
+      "label": "NYC Skyline Sunset / Blue Hour",
+      "description": "Clean Log→Rec.709 + warm sunset; denoise-first, airy mids, protected highlights.",
+      "two_node": true,
+      "base": {
+        "shadow_lift": 0.005,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "warmth": 0.0,
+        "highlight_rolloff": 0.98,
+        "gamma": 1.0
+      },
+      "creative": {
+        "contrast_pct": 16,
+        "pivot": 0.4,
+        "saturation_pct": 12,
+        "midtone_detail": 22,
+        "cas_strength": 0.38,
+        "sharpen": 0.0,
+        "clarity_lift": 0.04,
+        "shadows_pct": -5,
+        "highlights_pct": -7,
+        "temperature": 0.03,
+        "green_shift": -0.015,
+        "black_point": 0.018,
+        "highlight_rolloff": 0.9
+      },
+      "denoise": {
+        "strength": 0.48,
+        "chroma_boost": 1.7,
+        "temporal": 0.32,
+        "atadenoise": true
+      }
+    },
+    "skyline_night": {
+      "label": "NYC Night Skyline v4",
+      "description": "Clean Log/HLG restore, lifted shadows, protected city lights, zero sharpen, heavy chroma NR.",
+      "two_node": true,
+      "base": {
+        "shadow_lift": 0.006,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "warmth": 0.0,
+        "highlight_rolloff": 0.98,
+        "gamma": 1.0
+      },
+      "creative": {
+        "contrast_pct": 5,
+        "pivot": 0.36,
+        "saturation_pct": 11,
+        "midtone_detail": 0,
+        "cas_strength": 0,
+        "sharpen": 0,
+        "clarity_lift": 0,
+        "shadows_pct": 9,
+        "highlights_pct": -14,
+        "temperature": 0.012,
+        "green_shift": -0.028,
+        "black_point": 0.006,
+        "highlight_rolloff": 0.8
+      },
+      "denoise": {
+        "strength": 0.64,
+        "chroma_boost": 2.1,
+        "temporal": 0.48,
+        "luma_mult": 0.55,
+        "atadenoise": true
+      },
+      "post_eq": {
+        "gamma": 1.06,
+        "saturation": 1.08,
+        "contrast": 1.04
+      }
+    },
+    "skyline_clear_punchy": {
+      "label": "Skyline Clear & Punchy",
+      "description": "Maximum clarity — heavy chroma NR, CAS sharpen, clean blacks, airy transparency.",
+      "two_node": true,
+      "base": {
+        "shadow_lift": 0.004,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "warmth": 0.0,
+        "highlight_rolloff": 0.98,
+        "gamma": 1.0
+      },
+      "creative": {
+        "contrast_pct": 18,
+        "pivot": 0.4,
+        "saturation_pct": 14,
+        "midtone_detail": 20,
+        "cas_strength": 0.42,
+        "sharpen": 0.0,
+        "clarity_lift": 0.05,
+        "shadows_pct": -6,
+        "highlights_pct": -6,
+        "temperature": 0.018,
+        "green_shift": -0.01,
+        "black_point": 0.02,
+        "highlight_rolloff": 0.91
+      },
+      "denoise": {
+        "strength": 0.52,
+        "chroma_boost": 1.75,
+        "temporal": 0.35,
+        "atadenoise": true
+      }
+    },
+    "natural_rec709": {
+      "label": "Natural Rec.709",
+      "description": "Minimal Apple Log → Rec.709 conversion, keep footage natural.",
+      "two_node": false,
+      "contrast": 1.02,
+      "saturation": 1.03,
+      "warmth": 0.0,
+      "shadow_lift": 0.01,
+      "highlight_rolloff": 0.97,
+      "midtone_detail": 5,
+      "sharpen": 0.08,
+      "gamma": 1.0,
+      "denoise": {
+        "strength": 0.2,
+        "chroma_boost": 1.4,
+        "temporal": 0.12,
+        "atadenoise": true
+      }
+    }
+  }
+}

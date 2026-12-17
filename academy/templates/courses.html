@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ t('courses') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('courses') }}</h1>
+  <div class="grid">
+    {% for lesson in lessons %}
+      <article>
+        <p class="muted">{{ levels[lesson.level].zh if lang == 'zh' else levels[lesson.level].en }}</p>
+        <h2><a href="/lessons/{{ lesson.id }}">{{ lesson.title_zh if lang == 'zh' else lesson.title_en }}</a></h2>
+        <p>{{ lesson.minutes }} min</p>
+        {% if lesson.id in done %}<p class="ok">{{ t('completed') }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

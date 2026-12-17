@@ -8,6 +8,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+try:
+    from utils.storage_roots import get_output_root, get_storage_root, get_work_root
+except Exception:  # pragma: no cover
+    def get_storage_root():  # type: ignore
+        return Path("/Volumes/Stateverge")
+
+    def get_work_root():  # type: ignore
+        return Path("/Volumes/SV_CACHE")
+
+    def get_output_root():  # type: ignore
+        return Path("/Volumes/SV_TRANSFER")
+
 
 def _utc() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -29,10 +41,12 @@ def _disk(path: Path) -> dict[str, Any]:
 
 def collect_health(cfg: dict[str, Any], *, root: Path) -> dict[str, Any]:
     volumes = [
-        Path("/Volumes/SV_CACHE"),
+        get_storage_root(),
+        get_work_root(),
+        get_output_root(),
         Path("/Volumes/SV_BACKUP"),
+        Path("/Volumes/SV_CACHE"),
         Path("/Volumes/SV_TRANSFER"),
-        Path("/Volumes/StateVerge"),
     ]
     inbox_online = []
     for d in cfg.get("inbox_dirs") or []:
@@ -58,7 +72,7 @@ def collect_health(cfg: dict[str, Any], *, root: Path) -> dict[str, Any]:
 
     attention: list[str] = []
     for v in volumes:
-        if "SV_CACHE" in str(v) or "SV_BACKUP" in str(v):
+        if "Stateverge" in str(v) or "SV_CACHE" in str(v) or "SV_BACKUP" in str(v):
             if not v.exists():
                 attention.append(f"volume_offline:{v}")
     if not any(x["online"] for x in inbox_online):

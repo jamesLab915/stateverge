@@ -1,0 +1,35 @@
+{
+  "version": "stateverge_public_domain_classic_copy_v1",
+  "brand": "Public Domain Classics Reimagined",
+  "positioning": "timeless compositions, quietly rearranged — for studying, working, and slowing down",
+  "channel_name": "StateVerge Public Domain Classic",
+  "youtube_channel_id": "UCPMR3ZdvTRb0BcJBTH1Olzg",
+  "channel_url": "https://www.youtube.com/channel/UCPMR3ZdvTRb0BcJBTH1Olzg",
+  "title_templates": {
+    "piano_focus": "{song_title} | Music for Studying & Deep Focus | classical piano, study music",
+    "folk_hymns": "{song_title} | Timeless Folk Hymn, Reimagined | folk music, hymns"
+  },
+  "description_template": "{opening_line}\n\n\"{song_title}\" — a public-domain composition,\nrearranged and produced by StateVerge.\nFilmed across {nyc_location}.\n\n{carry_lines}\n\nFor: studying · deep work · reading · quiet evenings\n\n✦ Composition is public domain — this arrangement is original to StateVerge.\n✦ Altered/synthetic audio disclosed per platform policy.\n\n─────────────────\n🎧 More from {playlist_name} → {playlist_url}\n✦ All of StateVerge Public Domain Classic → {channel_url}\n─────────────────\n\n#StateVerge #PublicDomain #ClassicalMusic #StudyMusic #Hymns #NYCMusic #RelaxingMusic",
+  "opening_lines": {
+    "piano_focus": "Some music doesn't need your attention — just your company while you focus.",
+    "folk_hymns": "Old songs, sung the way they've always meant to be sung — quietly, and without hurry."
+  },
+  "carry_lines_default": "Public domain compositions, quietly rearranged for the way we actually live now.\nReal New York City footage, no stock loops.",
+  "pinned_comments": [
+    "put this on, close a few tabs, and see how far you get. 📖",
+    "the original composition is over a century old — some things don't need updating, just a little quiet.",
+    "if this helped you focus, the rest of the catalog is linked below.",
+    "public domain, but produced with real care — hope it earns a place in your study playlist."
+  ],
+  "tags_required": [
+    "StateVerge",
+    "PublicDomain",
+    "ClassicalMusic"
+  ],
+  "tags_by_scene": {
+    "piano_focus": ["StudyMusic", "FocusMusic", "PianoMusic", "LoFiClassical", "DeepWork"],
+    "folk_hymns": ["FolkMusic", "Hymns", "WorshipMusic", "TraditionalMusic", "VocalMusic"]
+  },
+  "seo_avoid": ["copyrighted cover", "unofficial remix"],
+  "seo_primary": ["study music", "focus music", "classical piano", "public domain music", "hymns"]
+}

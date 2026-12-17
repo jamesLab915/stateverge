@@ -37,18 +37,14 @@ try:
     from storage_paths import (  # noqa: E402
         get_cache_inbox_dir,
         get_control_center_home,
-        get_iphone_inbox_dir,
         get_media_index_dir,
     )
 
-    FORMAL_ROOTS = (get_iphone_inbox_dir(), get_cache_inbox_dir())
+    FORMAL_ROOTS = (get_cache_inbox_dir(),)
     OUT_DIR = get_media_index_dir()
     REPORT_MD = get_control_center_home() / "logs" / "nyc_source_routing_policy_v1_report.md"
 except Exception:
-    FORMAL_ROOTS = (
-        Path("/Volumes/SV_TRANSFER/00_INBOX/iphone"),
-        Path("/Volumes/SV_CACHE/inbox"),
-    )
+    FORMAL_ROOTS = (Path("/Volumes/SV_CACHE/inbox"),)
     OUT_DIR = Path("/Volumes/SV_TRANSFER/media_index")
     REPORT_MD = Path.home() / "StateVerge_Control_Center" / "logs" / "nyc_source_routing_policy_v1_report.md"
 

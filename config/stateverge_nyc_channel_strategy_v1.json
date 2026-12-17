@@ -8,7 +8,7 @@
   "allowed_content_types": {
     "manhattan_drive": {
       "aliases": ["driving", "night_drive", "city_drive", "street_view"],
-      "long_audio": "suno_bgm_calm",
+      "long_audio": "cleaned_original_ambience_no_vocals_no_music",
       "shorts_audio": "original_only"
     },
     "nyc_ferry": {
@@ -34,43 +34,68 @@
     "long_daily": {
       "count_per_day": 1,
       "duration_sec": 3600,
-      "driving": { "bgm": "suno", "styles": ["calm", "blues", "piano", "night"] },
-      "ferry": { "bgm": false, "gate": "real_sound_cleanup_gate" }
+      "source_library": "/Volumes/Stateverge/DJI_素材库",
+      "source_libraries": [
+        "/Volumes/Stateverge/DJI_素材库",
+        "/Volumes/SV_CACHE/DJI_素材库",
+        "/Volumes/SV_BACKUP/DJI_素材库"
+      ],
+      "bgm": "none_cleaned_ambience",
+      "audio_mode": "cleaned",
+      "styles": ["real_ambience", "no_vocals", "no_music"]
     },
     "long_extended_every_n_days": {
-      "every_n": 3,
+      "enabled": false,
+      "every_n": 0,
       "duration_sec": 10800,
       "themes": ["ferry_sunset", "rainy_night", "evening_drive", "skyline"]
     },
     "shorts_daily": {
-      "count_per_day": 4,
+      "count_per_day": 10,
       "audio": "original_only",
-      "no_ai_music": true
+      "no_ai_music": true,
+      "source_libraries": [
+        "/Volumes/Stateverge/DJI_素材库",
+        "/Volumes/SV_CACHE/DJI_素材库",
+        "/Volumes/SV_BACKUP/DJI_素材库"
+      ],
+      "source_note": "Same DJI pool as long_daily (recursive)"
     }
   },
   "title_policy": {
-    "structure": "[Atmosphere] + [Location] + [Experience] + [Ambient hook]",
-    "forbid_in_title": ["1080p", "4K", "4k", "2160p", "RAW", ".mp4", ".mov", "IMG_", "DSC_", "GH0", "PXL_"],
+    "structure": "[Relaxing|POV] + [NYC/place] + [tod Drive] + [use-case: Sleep/Focus/No Talking] + (dur)",
+    "youtube_rules": [
+      "Front-load searchable geo + experience in first 40-55 chars (mobile truncation)",
+      "Match retention: no bait that the video cannot deliver",
+      "Prefer viewer language (Relaxing, Real Sound, No Talking) over process jargon",
+      "Shorts: keyword title separate from on-screen hook; end with #Shorts"
+    ],
+    "forbid_in_title": [
+      "1080p", "4K", "4k", "2160p", "RAW", ".mp4", ".mov",
+      "IMG_", "DSC_", "GH0", "PXL_",
+      "Vocals Removed", "Cleaned Ambience"
+    ],
     "forbid_raw_filename_as_title": true,
-    "max_title_length": 100
+    "max_title_length": 100,
+    "ideal_length_chars": [45, 70]
   },
   "seo_keywords": {
     "primary": [
-      "relaxing NYC",
-      "NYC ambient",
-      "New York City ambience",
+      "relaxing NYC drive",
+      "NYC night drive",
+      "POV New York City",
       "Manhattan drive",
-      "NYC ferry ambience",
-      "rainy NYC night"
+      "real sound NYC",
+      "rainy NYC night drive"
     ],
     "secondary": [
-      "city drive background",
-      "ferry ride sounds",
-      "urban atmosphere",
-      "calm city video",
-      "sleep ambience NYC"
+      "NYC drive for sleep",
+      "no talking city drive",
+      "calm NYC streets",
+      "city ambience NYC",
+      "Uber POV NYC"
     ],
-    "hashtags_core": ["#NYC", "#NewYorkCity", "#AmbientNYC", "#RelaxingNYC", "#CityAmbience"]
+    "hashtags_core": ["#NYC", "#NewYorkCity", "#NYCdrive", "#RelaxingNYC", "#POV"]
   },
   "privacy_note": "Upload policy unchanged: keep existing unlisted/private defaults in upload scripts."
 }

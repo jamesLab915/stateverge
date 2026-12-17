@@ -32,6 +32,16 @@ def _xfer() -> Path:
         return Path("/Volumes/SV_TRANSFER")
 
 
+def _music_root() -> Path:
+    """Canonical music library after 2026-08-13 migrate → SV_CACHE/04_AUDIO/music."""
+    try:
+        from utils.storage_paths import get_sv_audio_music_root  # type: ignore
+
+        return get_sv_audio_music_root(verbose=False)
+    except Exception:
+        return Path("/Volumes/SV_CACHE/04_AUDIO/music")
+
+
 def default_rules_path() -> Path:
     return Path.home() / "StateVerge" / "config" / "music_scene_rules.json"
 
@@ -245,13 +255,18 @@ def long_music_selection_fields(
 
 
 def default_music_index_path(xfer: Path | None = None) -> Path:
-    x = xfer or _xfer()
-    return x / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "music_index.json"
+    # ``xfer`` kept for API compat; music library lives on SV_CACHE.
+    root = xfer if (xfer and (xfer / "04_AUDIO" / "music").is_dir()) else _music_root()
+    if root.name == "music":
+        return root / "nyc_long" / "metadata" / "music_index.json"
+    return root / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "music_index.json"
 
 
 def default_output_path(xfer: Path | None = None) -> Path:
-    x = xfer or _xfer()
-    return x / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "latest_music_selection.json"
+    root = xfer if (xfer and (xfer / "04_AUDIO" / "music").is_dir()) else _music_root()
+    if root.name == "music":
+        return root / "nyc_long" / "metadata" / "latest_music_selection.json"
+    return root / "04_AUDIO" / "music" / "nyc_long" / "metadata" / "latest_music_selection.json"
 
 
 def resolve_media_index_path(p: Path | None) -> Path | None:
@@ -613,7 +628,11 @@ def load_music_tracks(path: Path | None) -> list[dict[str, Any]]:
 
 
 def _track_path(xfer: Path, category: str, filename: str) -> Path:
-    return xfer / "04_AUDIO" / "music" / "nyc_long" / category / filename
+    # Prefer canonical SV_CACHE music root; accept legacy xfer/04_AUDIO/music if still present.
+    legacy = xfer / "04_AUDIO" / "music" / "nyc_long" / category / filename
+    if legacy.is_file():
+        return legacy
+    return _music_root() / "nyc_long" / category / filename
 
 
 def pick_track_for_category(

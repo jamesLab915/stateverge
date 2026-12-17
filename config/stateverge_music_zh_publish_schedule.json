@@ -1,0 +1,21 @@
+{
+  "version": "stateverge_music_zh_publish_v1",
+  "start_date": "2026-06-16",
+  "timezone": "America/New_York",
+  "steady_state_per_day": 1,
+  "singles_start_day": 1,
+  "week1_singles_publish": true,
+  "daily_slots_local_et": ["19:00"],
+  "content_class": "original_vocal_zh",
+  "ai_disclosure_required": true,
+  "pipeline_root": "/Volumes/SV_CACHE/stateverge_music_zh_channel_auto",
+  "audio_root": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/05_cinematic/v3_zh",
+  "audio_root_fallback": "/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/05_cinematic/v3_zh",
+  "mv_output_dir": "/Volumes/SV_CACHE/renders/stateverge_music_mvs_v3_zh",
+  "youtube_channel": {
+    "id": "stateverge_music_zh",
+    "title": "Deep Sleep Sound",
+    "youtube_channel_id": "UCeeXHRwdNaw59TPkNSrMGKQ",
+    "token": "data/youtube/token_music_zh.json"
+  }
+}

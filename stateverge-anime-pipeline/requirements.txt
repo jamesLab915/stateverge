@@ -1,0 +1,12 @@
+# stateverge-anime-pipeline — Python deps (Python 3.14, Apple Silicon / MPS).
+#
+# System deps (not pip): FFmpeg + ffprobe (brew install ffmpeg), ComfyUI
+# (local, with Flux + ControlNet models), and optionally rife-ncnn-vulkan.
+
+PyYAML>=6.0
+python-dotenv>=1.0
+tqdm>=4.66
+Pillow>=10.0
+numpy>=1.26
+requests>=2.31
+watchdog>=4.0

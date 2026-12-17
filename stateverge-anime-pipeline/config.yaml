@@ -1,0 +1,98 @@
+# stateverge-anime-pipeline — default configuration.
+# Values here are overridden by environment variables (see .env.example) and
+# by CLI flags. Paths are relative to `storage.root` unless absolute.
+
+storage:
+  root: /Volumes/SV_CACHE
+  queue: animated_queue        # watched for new .mp4 inputs
+  frames: animated_frames      # extracted source frames (temp)
+  stylized: animated_stylized  # ComfyUI-stylized frames (temp)
+  rife: animated_rife          # RIFE-interpolated frames (temp)
+  output: animated_output      # final .mp4 deliverables
+  logs: animated_logs          # per-job logs + state.json
+
+extract:
+  fps: 1                       # frames per second to sample (configurable)
+  long_edge: 1024              # downscale longest edge before stylize; 0 = off
+
+comfy:
+  url: http://127.0.0.1:8188
+  workflow: workflows/flux_anime_controlnet.json
+  timeout_seconds: 1200        # per-frame ComfyUI timeout (Flux is slow on MPS)
+  poll_interval: 1.0
+  frame_delay_seconds: 0.5     # pause between frames to ease MPS pressure
+  # Model files (must exist in ComfyUI's model dirs / extra_model_paths).
+  models:
+    unet: flux1-schnell.safetensors   # split UNet for UNETLoader (cast to fp8 below)
+    clip_l: clip_l.safetensors
+    t5: t5xxl_fp8_e4m3fn.safetensors
+    vae: ae.safetensors
+    controlnet_depth: flux-depth-controlnet.safetensors
+    controlnet_lineart: flux-canny-controlnet.safetensors
+  controlnet:
+    depth_strength: 0.55       # keep geometry (skyline, building perspective)
+    lineart_strength: 0.70     # keep edges (bridges, lane markings)
+  sampler:
+    steps: 4                   # Flux Schnell is a 4-step distilled model
+    guidance: 3.5
+    denoise: 0.90
+    seed: 12345
+  # Map of logical injection points -> node "title" in the workflow JSON.
+  # The stylizer patches nodes by their _meta.title, so you can swap in your
+  # own exported ComfyUI workflow as long as the titles match.
+  inject:
+    input_image: INPUT_IMAGE
+    positive: POSITIVE
+    negative: NEGATIVE
+    seed: NOISE
+    unet: UNET_LOADER
+    dual_clip: DUAL_CLIP
+    vae: VAE_LOADER
+    controlnet_depth: CN_DEPTH_LOADER
+    controlnet_lineart: CN_LINEART_LOADER
+    controlnet_depth_apply: CN_DEPTH_APPLY
+    controlnet_lineart_apply: CN_LINEART_APPLY
+    flux_guidance: FLUX_GUIDANCE
+    scheduler: SCHEDULER
+    save_image: SAVE
+
+prompt:
+  # NYC-driving anime look, tuned to preserve real-world geometry.
+  positive: |
+    masterpiece, best quality, Makoto Shinkai anime style, highly detailed
+    anime background art, New York City driving scene from the road, realistic
+    steel truss bridge structures, accurate road lane markings, preserved NYC
+    skyline, detailed modern architecture, glass skyscrapers, accurate building
+    perspective, geometric skyline, bright vivid sky, dramatic clouds,
+    volumetric cinematic lighting, clean crisp line art, vibrant colors,
+    highly saturated, vivid, rich color palette, colorful, professional
+    animation background, empty road
+  negative: |
+    deformed buildings, crooked bridge, blurry, extra roads, extra vehicles,
+    warped skyline, low quality, anime characters, people, pedestrians, crowds,
+    faces, cat ears, fantasy elements, dragons, magic, glowing runes, melting
+    structures, distorted geometry, bent lane lines, duplicated bridge towers,
+    text, watermark, signature, jpeg artifacts
+  color_correction: true
+  saturation: 1.25
+  contrast: 1.15
+
+rife:
+  mode: auto                   # auto | rife-ncnn-vulkan | ffmpeg | none
+  binary: rife-ncnn-vulkan     # used when mode is rife-ncnn-vulkan / auto
+  model_dir: ""                # optional -m model dir for rife-ncnn-vulkan
+  target_fps: 30
+
+assemble:
+  codec: libx264
+  crf: 17
+  pix_fmt: yuv420p
+  preset: slow
+  mux_audio: false             # set true to carry the source audio track
+
+runtime:
+  workers: 4                   # CPU workers for parallel post-processing
+  cleanup_temp: true           # delete frames/stylized/rife after success
+  stable_seconds: 5            # queue file must be size-stable this long
+  poll_seconds: 5              # queue polling interval (fallback watcher)
+  archive_processed: true      # move processed inputs into queue/_done/

@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "decision_source": "CONFIG_DEFAULT",
+  "MAX_ACTIVE_AGENTS": 10,
+  "MAX_CHILDREN_PER_AGENT": 5,
+  "MAX_DEPTH": 3,
+  "MAX_INCUBATION_SPECIES": 3,
+  "MAX_INCUBATING_SPECIES": 3,
+  "initial_species": ["AI_MUSIC", "AI_SHORT_DRAMA"],
+  "notes": "V1 population guardrails. Business code must read these from config — never hardcode."
+}

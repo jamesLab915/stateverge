@@ -15,8 +15,11 @@
     {
       "name": "dji",
       "dirs": [
+        "/Volumes/Stateverge/DJI_素材库",
+        "/Volumes/SV_BACKUP/DJI_素材库",
         "/Volumes/SV_CACHE/DJI_素材库",
-        "/Volumes/SV_BACKUP/DJI_素材库"
+        "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
+        "/Volumes/Stateverge/MASTER_IMPORT/FROM_4TB_SSD_1/DJI_素材库"
       ],
       "recursive": true,
       "primary_skus": ["long_ambient", "rain_night", "shorts_hook"]

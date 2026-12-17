@@ -167,7 +167,7 @@ def run_check() -> dict[str, Any]:
             transfer_p,
             "SV_TRANSFER",
             [
-                "00_INBOX/iphone",
+                "SV_CACHE/inbox",
                 "media_index",
                 "ready_to_upload",
                 "publish_pack",

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Cut + upload one Short to **StateVerge NYC** (long OAuth) from ``SV_CACHE/air`` portrait pool.
+"""Cut + upload one Short to **StateVerge NYC** (long OAuth) — full material pool, no portrait-only gate.
 
-Schedule via ``com.stateverge.nyc_long_shorts.autopublish`` (18:00 / 21:00 / 00:00 / 02:00 local).
-Does not use ``token_shorts.json`` or Real NYC Shorts.
+Schedule via ``com.stateverge.nyc_long_shorts.autopublish`` (10 slots/day local).
+Uses ``token.json`` only; Shorts stay on the StateVerge NYC channel (not other channels).
 """
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import subprocess
 import sys
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 _SCRIPTS = Path(__file__).resolve().parent.parent
@@ -23,7 +25,7 @@ if str(_NYC_AUTO) not in sys.path:
 from channel_guard import validate_long_channel_token  # noqa: E402
 
 try:
-    from utils.shorts_paths import ensure_shorts_dirs, shorts_materials_dir, long_channel_token_path  # noqa: E402
+    from utils.shorts_paths import ensure_shorts_dirs, long_channel_token_path, shorts_materials_dir  # noqa: E402
 except Exception:
 
     def ensure_shorts_dirs(*, verbose: bool = False) -> dict[str, Path]:  # type: ignore[misc]
@@ -37,6 +39,40 @@ except Exception:
 
 
 _WORKER = _SCRIPTS / "jobs" / "shorts_cut_upload_job.py"
+_WORKER_TIMEOUT_SEC = 2400
+_QUEUE_LOCK = Path.home() / "StateVerge" / "data" / "shorts_runtime" / ".nyc_long_shorts_queue.lock"
+
+
+@contextmanager
+def _queue_lock():
+    """Prevent overlapping launchd ticks from stacking hung workers."""
+    _QUEUE_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(_QUEUE_LOCK, "a+", encoding="utf-8")
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        print(
+            json.dumps(
+                {
+                    "status": "skipped",
+                    "reason": "nyc_long_shorts_queue_busy",
+                    "detail": "previous tick still running",
+                },
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )
+        yield False
+        return
+    try:
+        yield True
+    finally:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        fh.close()
 
 
 def main() -> int:
@@ -45,7 +81,12 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--privacy-status", choices=("private", "unlisted"), default="unlisted")
     ap.add_argument("--duration-seconds", type=float, default=30.0)
-    ap.add_argument("--asset-mode", choices=("auto", "video_only", "image_only"), default="video_only")
+    ap.add_argument(
+        "--asset-mode",
+        choices=("auto", "video_only", "image_only"),
+        default="auto",
+        help="auto = video or stills from full pool (default for long-channel Shorts).",
+    )
     ap.add_argument("--audio-mode", default="original", help="Default: keep source audio (no Suno/Envato BGM).")
     ap.add_argument("--music-category", default="rnb", help="Default: stateverge_suno/rnb on SV_TRANSFER.")
     ap.add_argument("--job-id", default="")
@@ -97,6 +138,8 @@ def main() -> int:
         str(args.music_category),
         "--asset-mode",
         str(args.asset_mode),
+        "--full-material-pool",
+        "--no-real-sound-gate",
     ]
     if args.upload:
         cmd.append("--upload")
@@ -104,8 +147,41 @@ def main() -> int:
     else:
         cmd.append("--dry-run")
 
-    print(json.dumps({"worker_cmd": cmd}, ensure_ascii=False))
-    r = subprocess.run(cmd, cwd=str(_SCRIPTS.parent))
+    print(json.dumps({"worker_cmd": cmd}, ensure_ascii=False), flush=True)
+
+    with _queue_lock() as acquired:
+        if not acquired:
+            return 11
+        try:
+            r = subprocess.run(
+                cmd,
+                cwd=str(_SCRIPTS.parent),
+                capture_output=True,
+                text=True,
+                timeout=_WORKER_TIMEOUT_SEC,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            print(
+                json.dumps(
+                    {
+                        "status": "failed",
+                        "error": "worker_timeout",
+                        "timeout_sec": _WORKER_TIMEOUT_SEC,
+                        "detail": repr(exc),
+                    },
+                    ensure_ascii=False,
+                ),
+                file=sys.stderr,
+                flush=True,
+            )
+            return 124
+
+    if r.stdout:
+        print(r.stdout, end="" if r.stdout.endswith("\n") else "\n", flush=True)
+    if r.stderr:
+        print(r.stderr, end="" if r.stderr.endswith("\n") else "\n", file=sys.stderr, flush=True)
+    print(json.dumps({"worker_exit": int(r.returncode)}, ensure_ascii=False), flush=True)
     return int(r.returncode)
 
 

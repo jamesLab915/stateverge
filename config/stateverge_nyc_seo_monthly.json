@@ -1,0 +1,72 @@
+{
+  "version": "stateverge_nyc_seo_monthly_v1",
+  "channel_id": "stateverge_nyc",
+  "youtube_channel_id": "UCqtKsGF2JGWQPYp0dgqB_hw",
+  "channel_title": "StateVerge NYC",
+  "review_cadence": "monthly",
+  "max_video_tweaks_per_month": 10,
+  "snapshot_path": "data/youtube_nyc_analytics/channel_videos_snapshot.json",
+  "strategy_path": "config/stateverge_nyc_channel_strategy_v1.json",
+  "title_templates_path": "config/stateverge_title_templates_v1.json",
+  "content_routing_path": "config/stateverge_content_routing_v1.json",
+  "channel_profile_path": "config/stateverge_nyc_channel_profile.json",
+  "output_dir": "data/youtube_nyc_analytics/monthly_seo_reviews",
+  "thresholds": {
+    "ctr_below_suggest_title": 0.03,
+    "views_28d_below_suggest_title": 200,
+    "min_impressions_for_ctr": 200,
+    "duplicate_title_min_count": 3
+  },
+  "seo_primary": [
+    "relaxing NYC drive",
+    "NYC night drive",
+    "POV New York City",
+    "Manhattan drive",
+    "real sound NYC",
+    "rainy NYC night drive",
+    "NYC ferry",
+    "NYC skyline"
+  ],
+  "seo_secondary": [
+    "NYC drive for sleep",
+    "no talking city drive",
+    "calm NYC streets",
+    "city ambience NYC",
+    "Uber POV NYC",
+    "Manhattan skyline ambience",
+    "Staten Island ferry"
+  ],
+  "seo_avoid": [
+    "1080p", "4K", "4k", "2160p", "RAW", ".mp4", ".mov",
+    "IMG_", "DSC_", "GH0", "PXL_",
+    "Vocals Removed", "Cleaned Ambience",
+    "walking tour", "documentary", "vlog", "montage", "compilation"
+  ],
+  "search_keywords_monthly_check": [
+    "relaxing NYC drive",
+    "NYC night drive",
+    "POV New York City",
+    "Manhattan drive for sleep",
+    "rainy NYC night drive",
+    "NYC ferry ride",
+    "no talking city drive"
+  ],
+  "competitor_channels": [
+    {
+      "label": "示例-请改成你的对标频道",
+      "youtube_channel_id": "",
+      "note": "同类型 POV / relaxing city drive 频道；YouTube 搜频道 → 关于 → 复制频道 ID（UC…）"
+    }
+  ],
+  "competitor_title_patterns": [
+    "场景 + 时段 + 用途词（例：Relaxing NYC Night Drive | City Lights for Sleep）",
+    "POV 前置 + 具体地标（例：POV: Driving Through Times Square at Night）",
+    "前 40-55 字内出现地理 + 体验词，避免技术参数/文件名残留"
+  ],
+  "apply_notes": [
+    "本报告仅建议，不会自动改 YouTube。",
+    "同一视频只在同一内容类别（driving/ferry/rain_night/skyline）内换模板，不新增未经证实的场景描述（遵循 stateverge_content_routing_v1.json 的 title_truth_rules）。",
+    "每月最多改：单支视频标题 10 支（YouTube Studio 手动改）。",
+    "channel_videos_snapshot.json 若超过 30 天未刷新，先用 scripts/nyc_auto/list_recent_uploads.py 或对应刷新脚本更新后再跑本报告。"
+  ]
+}

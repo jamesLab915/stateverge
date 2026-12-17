@@ -196,10 +196,30 @@ def merge_cli_overrides(
 
 def infer_package_video_type(package_dir: Path) -> str:
     s = str(package_dir).replace("\\", "/").lower()
-    if "publish_pack/shorts_uploads" in s or "/shorts_uploads/" in s or s.rstrip("/").endswith("shorts_uploads"):
+    if any(m in s for m in (
+        "publish_pack/shorts_uploads",
+        "/shorts_uploads/",
+        "music_shorts_deliverables",
+        "raw_shorts_deliverables",
+        "nyc_hook_shorts_deliverables",
+        "youtube_shorts_direct_upload_staging",
+        "nyc_long_short_upload_staging",
+    )):
+        return "short"
+    if s.rstrip("/").endswith("shorts_uploads"):
         return "short"
     if "manual_uploads" in s:
         return "manual"
+    sel = package_dir / "selected_video_path.txt"
+    if sel.is_file():
+        try:
+            from shorts_upload_helpers import infer_video_type
+
+            vp = Path(sel.read_text(encoding="utf-8").strip().splitlines()[0])
+            if infer_video_type(vp) == "short":
+                return "short"
+        except Exception:
+            pass
     return "long"
 
 
@@ -688,6 +708,7 @@ def generate_shorts_metadata(
 
     if title_theme == "ferry":
         tags = [
+            "Shorts",
             "NYC ferry Shorts",
             "Staten Island Ferry",
             "NYC waterfront",
@@ -698,6 +719,7 @@ def generate_shorts_metadata(
         ]
     else:
         tags = [
+            "Shorts",
             "NYC Shorts",
             "New York City Shorts",
             "Brooklyn night",

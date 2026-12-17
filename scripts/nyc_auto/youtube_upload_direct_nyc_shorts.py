@@ -67,6 +67,7 @@ def main() -> int:
     ap.add_argument("--client-secrets", type=Path, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force-reupload", action="store_true")
+    ap.add_argument("--publish-at", default="", help="ISO8601 UTC (e.g. 2026-06-22T13:00:00Z) to schedule publish.")
     args = ap.parse_args()
 
     if args.privacy == "public" and not args.allow_public:
@@ -134,6 +135,7 @@ def main() -> int:
         token_path_used=token_used,
         client_secrets_path_used=sec_used,
         channel_type="short",
+        publish_at=args.publish_at,
     )
 
     if res.ok:

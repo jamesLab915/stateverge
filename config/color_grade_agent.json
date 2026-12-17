@@ -1,0 +1,46 @@
+{
+  "version": "stateverge_color_grade_agent_v1",
+  "output_root": "/Volumes/SV_CACHE/mv素材_deliverables",
+  "deliverables_root": "/Volumes/SV_CACHE/mv素材_deliverables",
+  "cache_dir": "data/color_grade_agent",
+  "log_file": "logs/color_grade_agent.log",
+  "config_file": "config/color_grade.json",
+  "presets_file": "config/color_grade_presets.json",
+  "apple_log_to_rec709_lut": "config/luts/Apple_Log_to_Rec709.cube",
+  "restore": {
+    "method": "resolve_rcm",
+    "resolve_drx_template": "config/color_grade/templates/AppleLog_CST_Restore.drx",
+    "cst": {
+      "input_color_space": "Rec.2020",
+      "input_gamma": "Apple Log",
+      "output_color_space": "Rec.709",
+      "output_gamma": "Gamma 2.4",
+      "tone_mapping": false
+    }
+  },
+  "default_preset": "skyline_clear_punchy",
+  "prefer_resolve": true,
+  "extract_reference_frames": true,
+  "qc": {
+    "min_width": 1920,
+    "min_height": 1080,
+    "target_width": 3840,
+    "target_height": 2160,
+    "max_black_level": 0.08,
+    "min_highlight_headroom": 0.02,
+    "max_chroma_noise_delta": 0.15
+  },
+  "scene_rules": {
+    "sunset_hour_range": [17, 20],
+    "night_hour_threshold": 20,
+    "blue_hour_keywords": ["blue", "dusk", "twilight"],
+    "night_keywords": ["night", "21_", "22_", "23_"]
+  },
+  "pipeline": {
+    "node1_restore": "Resolve RCM: Rec.2020 Apple Log → Rec.709 Gamma 2.4 (tone mapping OFF)",
+    "node2_balance": "Exposure pivot + WB neutral (creative LUT toe only)",
+    "node3_look": "Scene preset (sunset / night / clear_punchy)",
+    "node4_polish": "NR → clarity → CAS sharpen (never sharpen before NR)",
+    "node5_output": "Rec.709 H.264 4K legalized"
+  }
+}

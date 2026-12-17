@@ -1,0 +1,7 @@
+{
+  "protected_paths": [
+    "/Volumes/StateVerge/私人别碰",
+    "/Volumes/SV_BACKUP/_OLD_SYSTEM_ARCHIVE_20260506_011425/私人别碰"
+  ],
+  "note": "StateVerge 自动化永不扫描、读取、复制、移动或删除这些路径下的任何内容。"
+}

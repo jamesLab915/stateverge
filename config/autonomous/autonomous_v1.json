@@ -4,8 +4,8 @@
   "db_path": "data/autonomous/stateverge_autonomous.db",
   "strategy_dir": "data/strategy",
   "inbox_dirs": [
-    "/Volumes/SV_CACHE/DJI_素材库",
-    "/Volumes/SV_BACKUP/DJI_素材库"
+    "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
+    "/Volumes/Stateverge/MASTER_IMPORT/FROM_4TB_SSD_1/DJI_素材库"
   ],
   "inbox_recursive": true,
   "video_exts": [".mp4", ".mov", ".m4v"],

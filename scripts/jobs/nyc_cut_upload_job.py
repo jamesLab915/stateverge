@@ -107,7 +107,6 @@ def _primary_source_dirs(cache: Path, xfer: Path) -> list[tuple[str, Path]]:
         ("staging_sources", xfer / "NYC_CUT_STAGING" / "sources"),
         ("staging_pool", xfer / "NYC_CUT_STAGING" / "staging"),
         ("selected_clips", xfer / "selected_clips"),
-        ("transfer_inbox_iphone", xfer / "00_INBOX" / "iphone"),
         ("transfer_inbox_airdrop", xfer / "00_INBOX" / "airdrop"),
         ("cache_inbox", cache / "inbox"),
         ("cache_inbox_iphone", cache / "inbox" / "iphone"),
@@ -463,10 +462,10 @@ def _discover_long_policy_sources(
     lines: list[str],
 ) -> tuple[list[tuple[Path, str, dict[str, Any] | None]], list[str]]:
     """Mon–Sat 05:00–18:00 driving pool only (see classifier); chronological order, no shuffle."""
+    _, cache = _paths()
     roots_checked: list[str] = [
         str(xfer / "media_index" / "nyc_long_driving_sources.json"),
-        str(xfer / "00_INBOX" / "iphone"),
-        str(Path("/Volumes/SV_CACHE") / "inbox"),
+        str(cache / "inbox"),
     ]
     pool = _load_long_driving_pool(xfer)
     if not pool:
@@ -606,7 +605,15 @@ def _discover_automatic_sources(
 def _pick_music_file(xfer: Path, category: str) -> tuple[Path | None, str, list[str]]:
     tried: list[str] = []
     cats = [category] + [c for c in MUSIC_FALLBACK_ORDER if c != category]
-    base = xfer / MUSIC_SUBDIR
+    try:
+        from utils.storage_paths import get_sv_audio_music_root  # type: ignore
+
+        music_base = get_sv_audio_music_root(verbose=False) / "nyc_long"
+    except Exception:
+        music_base = Path("/Volumes/SV_CACHE/04_AUDIO/music/nyc_long")
+    if not music_base.is_dir():
+        music_base = xfer / MUSIC_SUBDIR
+    base = music_base
     for cat in cats:
         d = base / cat
         tried.append(str(d))
@@ -1209,8 +1216,8 @@ def _select_long_sources(
     items = _load_media_index_videos(xfer)
     items.sort(key=_score_ambient_item, reverse=True)
     if not items:
-        # fallback: iphone inbox glob (still normalize; never concat MOV raw)
-        inbox = xfer / "00_INBOX" / "iphone"
+        # fallback: SV_CACHE inbox glob (still normalize; never concat MOV raw)
+        inbox = cache / "inbox"
         found: list[Path] = []
         if inbox.is_dir():
             try:

@@ -16,8 +16,8 @@ try:
 except Exception:
     _STATEVERGE_VOL = Path("/Volumes/StateVerge")
 
-# Input sources (iPhone video169)
-INBOX_VIDEO169_PRIMARY = Path("/Volumes/SV_TRANSFER/00_INBOX/iphone/video169")
+# Input sources (video169 under SV_CACHE inbox only; SV_TRANSFER iphone inbox removed)
+INBOX_VIDEO169_PRIMARY = Path("/Volumes/SV_CACHE/inbox/video169")
 INBOX_VIDEO169_SECONDARY = Path("/Volumes/SV_CACHE/inbox/video169")
 
 # Output inventory (renders + manifests — never ready_to_upload for DaVinci renders)
@@ -62,7 +62,7 @@ STUDIO_SUBDIRS = (
 )
 
 VIDEO_EXTS = frozenset({".mov", ".mp4", ".m4v"})
-IPHONE_VFR_MARKERS = ("/video169/", "/00_INBOX/iphone/", "/iphone/video169")
+IPHONE_VFR_MARKERS = ("/video169/",)
 
 MARKER_AGENT_READY = "PROFESSIONAL_DAVINCI_AGENT_READY=true"
 MARKER_API_READY = "DAVINCI_API_READY=true"

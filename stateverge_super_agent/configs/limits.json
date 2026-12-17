@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "decision_source": "CONFIG_DEFAULT",
+  "MAX_ACTIVE_AGENTS": 10,
+  "MAX_CHILDREN_PER_AGENT": 5,
+  "MAX_DEPTH": 3,
+  "BUDGET_PER_AGENT": 0.0,
+  "notes": "Mirror of agent_population + budget soft caps. Business code reads config only."
+}

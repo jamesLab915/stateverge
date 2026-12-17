@@ -1,14 +1,11 @@
 {
   "version": "nyc_long_daily_v1",
   "cadence": "daily_one",
-  "source_dir": "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
+  "source_dir": "/Volumes/Stateverge/VIDEO_LIBRARY/from_8tb/DJI_素材库",
   "source_dirs": [
-    "/Volumes/Stateverge/DJI_素材库",
-    "/Volumes/SV_BACKUP/DJI_素材库",
-    "/Volumes/SV_CACHE/DJI_素材库",
-    "/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/DJI_素材库",
-    "/Volumes/Stateverge/MASTER_IMPORT/FROM_4TB_SSD_1/DJI_素材库",
-    "/Volumes/SV_TRANSFER/01_ASSET_LIBRARY/DJI_素材库"
+    "/Volumes/Stateverge/VIDEO_LIBRARY/nas_root/DJI_素材库",
+    "/Volumes/Stateverge/VIDEO_LIBRARY/from_8tb/DJI_素材库",
+    "/Volumes/Stateverge/VIDEO_LIBRARY/from_4tb_1/DJI_素材库"
   ],
   "source_recursive": true,
   "default_audio_mode": "original",
@@ -34,8 +31,8 @@
   "autonomy_mode": "full",
   "auto_upload": false,
 
-  "music_root": "/Volumes/SV_CACHE/04_AUDIO/music",
-  "music_root_fallbacks": ["/Volumes/Stateverge/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music"],
+  "music_root": "/Volumes/Stateverge/MUSIC_LIBRARY/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music",
+  "music_root_fallbacks": ["/Volumes/Stateverge/MUSIC_LIBRARY/MASTER_IMPORT/FROM_8TB_M2/04_AUDIO/music"],
   "music_min_track_sec": 60,
   "music_state_path": "data/nyc_long_daily/used_music.json",
   "category_rotation": "round_robin",
@@ -81,8 +78,8 @@
   "mux_timeout_sec": 14400,
   "encode_hwaccel": true,
 
-  "output_dir": "/Volumes/SV_CACHE/long_daily_build",
-  "deliverables_dir": "/Volumes/SV_CACHE/deliverables/nyc_long_daily",
+  "output_dir": "/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/long_daily_build",
+  "deliverables_dir": "/Volumes/Stateverge/VIDEO_LIBRARY/sv_cache/deliverables/nyc_long_daily",
   "token_path": "data/youtube/token.json",
   "python_bin": ".venv/bin/python3",
 

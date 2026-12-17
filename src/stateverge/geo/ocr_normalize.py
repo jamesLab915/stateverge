@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from stateverge.geo.tags import normalize_tag
+from stateverge.geo.tags import CANONICAL, KEYWORD_MATCH_CONFIDENCE, normalize_tag
 
 ROUTE_RE = re.compile(r"\b(?:I|US|NY|NJ|CT|PA)[-\s]?(\d{1,3})\b", re.I)
 EXIT_RE = re.compile(r"\bEXIT\s*(\d+[A-Z]?)\b", re.I)
@@ -15,22 +15,16 @@ STREET_RE = re.compile(
     re.I,
 )
 
-LANDMARK_HINTS = [
-    "times square",
-    "empire state",
-    "world trade",
-    "brooklyn bridge",
-    "manhattan bridge",
-    "williamsburg bridge",
-    "verrazzano",
-    "queensboro",
-    "george washington",
-    "holland tunnel",
-    "lincoln tunnel",
-    "queens midtown",
-    "battery tunnel",
-    "jfk",
-    "laguardia",
+_BARE_ROUTE_CODE = re.compile(r"^i-?\d{1,3}$", re.I)
+
+# Longest key first so e.g. "george washington bridge" wins over "washington bridge".
+# Word-boundary regexes -- short codes like "ny"/"nj"/"usa"/"lga" would otherwise
+# false-positive inside unrelated words (e.g. "ny" inside "many"). Bare route codes
+# ("i-278") are excluded -- ROUTE_RE below owns those generically for any route number.
+_GAZETTEER_PATTERNS = [
+    (key, re.compile(r"\b" + re.escape(key) + r"\b", re.I))
+    for key in sorted(CANONICAL.keys(), key=len, reverse=True)
+    if not _BARE_ROUTE_CODE.match(key)
 ]
 
 
@@ -47,14 +41,15 @@ def normalize_ocr_text(raw: str) -> dict[str, Any]:
         return out
     low = text.lower()
 
-    for lm in LANDMARK_HINTS:
-        if lm in low:
-            n = normalize_tag(lm)
+    for key, pattern in _GAZETTEER_PATTERNS:
+        if pattern.search(low):
+            n = normalize_tag(key)
             if n:
-                out["detection_type"] = "landmark" if n["tag_type"] == "landmark" else n["tag_type"]
+                conf = KEYWORD_MATCH_CONFIDENCE.get(n["tag_type"], 0.6)
+                out["detection_type"] = n["tag_type"]
                 out["normalized_text"] = n["tag"]
-                out["candidates"].append({"tag": n["tag"], "tag_type": n["tag_type"], "confidence": 0.7})
-                out["confidence"] = 0.7
+                out["candidates"].append({"tag": n["tag"], "tag_type": n["tag_type"], "confidence": conf})
+                out["confidence"] = conf
                 return out
 
     m = ROUTE_RE.search(text)

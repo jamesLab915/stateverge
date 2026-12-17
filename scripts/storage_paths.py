@@ -81,7 +81,8 @@ def get_review_reports_dir() -> Path:
 
 
 def get_iphone_inbox_dir() -> Path:
-    return get_sv_transfer() / "00_INBOX" / "iphone"
+    """Legacy alias — raw inbox material lives under SV_CACHE/inbox (not SV_TRANSFER)."""
+    return get_cache_inbox_dir()
 
 
 def get_cache_inbox_dir() -> Path:

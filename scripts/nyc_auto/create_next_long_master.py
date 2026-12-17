@@ -428,6 +428,30 @@ def main() -> int:
         mono_source_type=mono_st,
         may15_ferry_only=may15_ferry_only,
     )
+    try:
+        from edit_decision_ledger import record_pick_cut
+
+        for src in picked or []:
+            if not isinstance(src, dict):
+                continue
+            sp = str(src.get("path") or "")
+            if not sp:
+                continue
+            record_pick_cut(
+                channel="nyc_long_master",
+                sku="ferry_master" if mono_st == "ferry" else "long_master",
+                source_path=sp,
+                cut_start=0.0,
+                duration=float(src.get("duration_sec") or 0),
+                pick_score=float(src.get("edit_pick_score") or 0) or None,
+                extra={
+                    "pick_note": pick_note,
+                    "source_type": src.get("source_type"),
+                    "prefer_date_match": src.get("prefer_date_match"),
+                },
+            )
+    except Exception as exc:  # noqa: BLE001
+        warnings.append(f"edit_ledger_skip:{exc!r}")
 
     ts = _utc_compact()
     out_suffix = ""

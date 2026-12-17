@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t('placement') }}{% endblock %}
+{% block body %}
+  <h1>{{ t('placement') }}</h1>
+  <p>{{ score }} / {{ total }}</p>
+  <p><strong>{{ result }}</strong></p>
+  <p class="disclaimer">{{ t('not_official') }}</p>
+  <p>{{ t('suggest') }}: {{ tracks[suggestion].zh if lang == 'zh' else tracks[suggestion].en }}</p>
+  <a class="button" href="/plan">{{ t('plan') }}</a>
+{% endblock %}

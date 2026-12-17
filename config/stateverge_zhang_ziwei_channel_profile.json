@@ -1,0 +1,8 @@
+{
+  "deprecated": true,
+  "superseded_by": "config/stateverge_light_youtube_channel_profile.json",
+  "youtube_channel_id": "UCPMR3ZdvTRb0BcJBTH1Olzg",
+  "title": "StateVerge Light",
+  "oauth_token_path": "data/youtube/token_shorts.json",
+  "note": "Former 国语音乐 profile — channel is StateVerge Light (formerly Real NYC Shorts)."
+}

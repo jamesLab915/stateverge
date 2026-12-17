@@ -17,8 +17,8 @@ THUMBNAILS_ROOT = STUDIO_ROOT / "thumbnails"
 # Per-source normalized segment cache (key = path + mtime + audio filter); never touches sources.
 NORMALIZE_CACHE_ROOT = STUDIO_ROOT / "normalize_cache"
 
-NYC_LONG_MUSIC_ROOT = Path("/Volumes/SV_TRANSFER/04_AUDIO/music/nyc_long")
-ENVATO_MUSIC_ROOT = Path("/Volumes/SV_TRANSFER/04_AUDIO/music")
+NYC_LONG_MUSIC_ROOT = Path("/Volumes/SV_CACHE/04_AUDIO/music/nyc_long")
+ENVATO_MUSIC_ROOT = Path("/Volumes/SV_CACHE/04_AUDIO/music")
 DRIVING_MUSIC_SUBDIRS = ("ambient", "calm_piano", "cinematic", "night_drive")
 
 VIDEO_EXTS = frozenset({".mov", ".mp4", ".m4v"})

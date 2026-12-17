@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NYC long music-first mix: suno/souno priority, very low ambient, CFR30 re-encode (no -c:v copy).
 
-Default music roots (via schedule): ``/Volumes/SV_CACHE/inbox/suno`` first (recursive, all subdirs),
+Default music roots (via schedule): ``/Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno`` first (recursive, all subdirs),
 then souno, then nyc_long library.
 """
 from __future__ import annotations
@@ -188,7 +188,7 @@ def main() -> int:
     ap.add_argument(
         "--music-library-root",
         default=None,
-        help="Pick newest audio recursively (e.g. /Volumes/SV_CACHE/inbox/suno; includes subdirs).",
+        help="Pick newest audio recursively (e.g. /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno; includes subdirs).",
     )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()

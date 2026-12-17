@@ -1,0 +1,62 @@
+channel_name: StateVerge Light
+tagline: Music for Quiet Minds
+channel_promise: config/music_channel_promise.yaml
+music_dir: /Volumes/SV_CACHE/04_AUDIO/music/stateverge_suno/03_vocal_albums
+video_sources:
+  - /Volumes/SV_CACHE/ferry
+video_sources_root_only:
+  - /Volumes/SV_CACHE/ferry
+output_dir: /Volumes/SV_CACHE/stateverge_music_output
+mix_output_dir: /Volumes/SV_CACHE/stateverge_music_output/mixes
+sleep_output_dir: /Volumes/SV_CACHE/stateverge_music_output/sleep
+thumbnail_output_dir: /Volumes/SV_CACHE/stateverge_music_output/thumbnails
+cache_dir: /Volumes/SV_CACHE/stateverge_music_cache
+review_queue_dir: /Volumes/SV_CACHE/stateverge_music_review
+lyrics_library_dir: /Volumes/SV_CACHE/stateverge_lyrics_library
+lyrics_library_index: /Volumes/SV_CACHE/stateverge_lyrics_library/lyrics_library_index.json
+missing_lyrics_csv: /Volumes/SV_CACHE/stateverge_music_review/missing_lyrics.csv
+lyrics_report_json: /Volumes/SV_CACHE/stateverge_music_review/lyrics_report.json
+lyrics_report_csv: /Volumes/SV_CACHE/stateverge_music_review/lyrics_report.csv
+# Production line "StateVerge Light" (healing MVs) → YouTube StateVerge Music (token_music.json)
+# YouTube StateVerge Light (Shorts, ex Real NYC Shorts) → token_shorts.json — see channels_registry.json
+youtube_token_path: /Users/ziweizhang/StateVerge/data/youtube/token_music.json
+youtube_client_secrets: /Users/ziweizhang/StateVerge/.secrets/youtube/client_secrets.json
+youtube_category_id: "10"
+schedule_daily_limit: 10
+schedule_timezone: America/New_York
+schedule_times: "07:00,08:30,10:00,11:30,13:00,14:30,16:00,17:30,19:00,20:30"
+crossfade_sec: 2.0
+default_duration_mode: song_length
+video_mode: real_footage_first
+ai_image_ratio: 0.3
+real_footage_ratio: 0.7
+subtitle_style: gentle_encouragement
+title_burn_enabled: true
+subtitle_burn_enabled: true
+inspiration_enabled: true
+inspiration_use_openai: false
+opening_inspiration_above_title: true
+opening_scripture_enabled: true
+upload_default_visibility: public
+subtitle_language: en
+lyrics_asr_enabled: true
+lyrics_asr_model: medium
+lyrics_asr_language: en
+lyrics_asr_initial_prompt: "English vocal song lyrics, clear singing voice."
+lyrics_asr_refresh: false
+lyrics_asr_prefetch_days: 2
+lyrics_asr_songs_per_day: 3
+mv_idle_prefetch_days: 2
+mv_idle_songs_per_day: 3
+subtitle_interval_min_sec: 8
+subtitle_interval_max_sec: 15
+title_burn_duration_sec: 10
+title_font_size: 96
+thumbnail_font_size: 72
+subtitle_font_size: 42
+inspiration_font_size: 64
+output_width: 1920
+output_height: 1080
+max_output_width: 3840
+music_volume: 1.0
+video_audio_muted: true

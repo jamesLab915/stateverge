@@ -1,0 +1,13 @@
+{
+  "version": "broker_agent_v1",
+  "robinhood_enabled": true,
+  "moomoo_enabled": true,
+  "real_trading_disabled": true,
+  "moomoo_trade_env": "SIMULATE",
+  "moomoo_opend_host": "127.0.0.1",
+  "moomoo_opend_port": 11111,
+  "moomoo_market": "US",
+  "default_quote_symbols": ["AAPL", "MSFT", "NVDA", "GOOGL", "META"],
+  "sync_write_reports": true,
+  "portfolio_snapshot_retention_days": 30
+}

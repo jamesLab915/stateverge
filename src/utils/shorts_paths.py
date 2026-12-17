@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from utils.footage_paths import footage_root_only, shorts_footage_roots
 from utils.storage_paths import code_root, get_sv_cache, get_sv_transfer
 
 
@@ -78,22 +79,36 @@ def shorts_police_clips_dir(*, verbose: bool = False) -> Path:
     return shorts_materials_dir(verbose=verbose) / "police_clips"
 
 
+def shorts_material_roots(*, verbose: bool = False) -> list[Path]:
+    """Shorts candidate pools (default: same DJI libs as NYC long, recursive)."""
+    return shorts_footage_roots(verbose=verbose)
+
+
 def shorts_materials_dir(*, verbose: bool = False) -> Path:
-    """Shorts candidate pool (default ``/Volumes/SV_CACHE/air``).
+    """Primary Shorts pool — first entry from ``shorts_material_roots``."""
+    roots = shorts_material_roots(verbose=verbose)
+    return roots[0] if roots else get_sv_cache(verbose=verbose) / "DJI_素材库"
 
-    Override with ``STATEVERGE_SHORTS_MATERIALS_DIR`` (env or ``config/storage_map.env``).
-    """
-    override = os.environ.get("STATEVERGE_SHORTS_MATERIALS_DIR", "").strip()
-    if not override:
-        try:
-            from utils.storage_paths import load_storage_map_from_file
 
-            override = (load_storage_map_from_file().get("STATEVERGE_SHORTS_MATERIALS_DIR") or "").strip()
-        except Exception:
-            pass
-    if override:
-        return Path(override).expanduser().resolve()
-    return get_sv_cache(verbose=verbose) / "air"
+def shorts_supplemental_material_roots(*, verbose: bool = False) -> list[Path]:
+    """Additional Shorts pools after the primary root."""
+    roots = shorts_material_roots(verbose=verbose)
+    return roots[1:] if len(roots) > 1 else []
+
+
+def shorts_material_root_only(root: Path) -> bool:
+    return footage_root_only(root)
+
+
+def iter_shorts_material_files(root: Path):
+    if not root.is_dir():
+        return
+    if shorts_material_root_only(root):
+        for p in sorted(root.iterdir()):
+            if p.is_file():
+                yield p
+    else:
+        yield from (p for p in root.rglob("*") if p.is_file())
 
 
 def shorts_portrait_only(*, verbose: bool = False) -> bool:

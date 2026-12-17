@@ -414,7 +414,6 @@ def main() -> int:
 
     generate_new = eligible_count == 0
     recommended_roots = [
-        str(xfer / "00_INBOX" / "iphone"),
         str(cache / "inbox"),
     ]
     if generate_new:

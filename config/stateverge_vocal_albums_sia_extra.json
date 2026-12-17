@@ -1,0 +1,154 @@
+[
+  {
+    "category": "fiona_sv_sia_ambient_anthem",
+    "title": "Ambient Anthem",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Ambient Anthem — Echoes of Your Name",
+        "song_title": "Echoes of Your Name",
+        "lyrics": "Kept your name in a glass bowl On the sill where the rain could touch Every crack held a little gold Every night I came back and brushed it My hands still run your shape In the dark, in the dark I fold the ache away But it leaves its mark",
+        "audio_file": "fiona_sv_sia_ambient_anthem_001.mp3"
+      },
+      {
+        "title": "Ambient Anthem — Whispers of Your Name",
+        "song_title": "Whispers of Your Name",
+        "lyrics": "I kept your name in a glass bowl On the sill where the rain could touch it Every crack held a little gold Every night I came back and brushed it My hands still learn your shape in the dark Hold the ache away, but it leaves its mark And I try to stand with stars to spin Hold my breath, it's every step And I try to...",
+        "audio_file": "fiona_sv_sia_ambient_anthem_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "fiona_sv_sia_core_burst",
+    "title": "Core Burst",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Core Burst — Waiting For The Wound",
+        "song_title": "Waiting For The Wound",
+        "lyrics": "I still set one plate, like you might come home Bloomed up by the sink Your old coat on the urn just silenced Second skin, now every room asks me Back with your name, I hold my breath and wait for the wound to close But it keeps on opening where the ha- Take my whole second dress",
+        "audio_file": "fiona_sv_sia_core_burst_001.mp3"
+      },
+      {
+        "title": "Core Burst — Echoes of Your Absence",
+        "song_title": "Echoes of Your Absence",
+        "lyrics": "still set one plate by the sink your old coat on learned your silence skin now every room asks me where your hands have been I hear it in the tire I hear it in the rain every little promise comes back with your oh my breath and wait for the moon to climb somewhere the chest too sharp in the shadows",
+        "audio_file": "fiona_sv_sia_core_burst_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "fiona_sv_sia_dark_gospel",
+    "title": "Dark Gospel",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Dark Gospel — Reaching Through the Darkness",
+        "song_title": "Reaching Through the Darkness",
+        "lyrics": "I came in torn at the seams Hands full of shattered dreams Hush, I've been praying so hard To a ceiling full of stars My knees hit the hardwood floor Still I keep asking for more If you can hear me tonight Pull me back into the light If I drown, be knockin' in Still I'm reachin' through",
+        "audio_file": "fiona_sv_sia_dark_gospel_001.mp3"
+      },
+      {
+        "title": "Dark Gospel — Pull Me Back Into The Light",
+        "song_title": "Pull Me Back Into The Light",
+        "lyrics": "I came and torn at the seams Hands full of shattered dreams Hush, I've been praying so hard To a ceiling full of stars My knees hit the hardwood Still I keep asking for more If you can hear me tonight Pull me back into the light I'm still here",
+        "audio_file": "fiona_sv_sia_dark_gospel_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "fiona_sv_sia_restrained_release",
+    "title": "Restrained Release",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Restrained Release — The Truth That Bleeds",
+        "song_title": "The Truth That Bleeds",
+        "lyrics": "I've kept your shirt in the back of the chair Still smells like rain and the smoke in the air And on my phone is a bruise I can't I reach for the truth and it bleeds into me I try to be small, I try to be still But the room keeps turning And I can't swallow this And I might break one more word On the tray, like a last little lie Up by the sink And the look in your eyes",
+        "audio_file": "fiona_sv_sia_restrained_release_001.mp3"
+      },
+      {
+        "title": "Restrained Release — Last Light By The Sink",
+        "song_title": "Last Light By The Sink",
+        "lyrics": "I kept your shirt in the back of the chair Still smells like rain and the smoke in the air Your name on my phone is a bruise I can't read I reach for the truth, it bleeds into me I try to be small, I try to be still But the room keeps turning and I can't swallow this One more night and I might break One more word and I'll crack You're passing my keys on the tray Like a last little light up by the sink",
+        "audio_file": "fiona_sv_sia_restrained_release_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "james_sv_sia_ambient_anthem",
+    "title": "Ambient Anthem",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Ambient Anthem — Breaking Open Again",
+        "song_title": "Breaking Open Again",
+        "lyrics": "my tongue hands full of all I had done fell to my knees on the stone thought I was too far it's cold but you stay right there in the shade my name I couldn't hide from the way so I called out anyway you can hear breaking open take what is dead and make it sing head down but every time that I",
+        "audio_file": "james_sv_sia_ambient_anthem_001.mp3"
+      },
+      {
+        "title": "Ambient Anthem — Breaking Open Somehow",
+        "song_title": "Breaking Open Somehow",
+        "lyrics": "My tongue, hands full of all I had done Filled to my knees on the stone Thought I was too far gone The room was cold, but you stayed Right there in the shame I made Out from the weight, so I called out anyway If you can hear me now I'm breaking open somehow",
+        "audio_file": "james_sv_sia_ambient_anthem_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "james_sv_sia_core_burst",
+    "title": "Core Burst",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Core Burst — Silence Inside My Heart",
+        "song_title": "Silence Inside My Heart",
+        "lyrics": "I still see your coat in the chair by the door Your key in the boat still bites me to the core You is half lit, dust on the old wood grave I sat where we prayed and said your name Hands won't stop shaking when the silence starts It sounds like you're in the walls of my heart",
+        "audio_file": "james_sv_sia_core_burst_001.mp3"
+      },
+      {
+        "title": "Core Burst — When Silence Starts",
+        "song_title": "When Silence Starts",
+        "lyrics": "I still see your coat in the chair by the door Key in the bowl still bites me Too pure is half lit Dust on the old wood brain I sat where we prayed And said your name again Don't stop shaking When the silence starts It sounds like you're leaving",
+        "audio_file": "james_sv_sia_core_burst_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "james_sv_sia_dark_gospel",
+    "title": "Dark Gospel",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Dark Gospel — From Stone To Song",
+        "song_title": "From Stone To Song",
+        "lyrics": "my tongue hands full of all I had done fell to my knees on the stone thought I was too far it's cold but you stay right there in the shade my name I couldn't hide from the way so I called out anyway you can hear breaking open take what is dead and make it sing head down but every time that I",
+        "audio_file": "james_sv_sia_dark_gospel_001.mp3"
+      },
+      {
+        "title": "Dark Gospel — Breaking Through The Shame",
+        "song_title": "Breaking Through The Shame",
+        "lyrics": "My tongue, hands full of all I had done Filled to my knees on the stone Thought I was too far gone The room was cold, but you stayed Right there in the shame I made Out from the weight, so I called out anyway If you can hear me now I'm breaking open somehow",
+        "audio_file": "james_sv_sia_dark_gospel_002.mp3"
+      }
+    ]
+  },
+  {
+    "category": "james_sv_sia_restrained_release",
+    "title": "Restrained Release",
+    "n_songs": 2,
+    "prompt_variants": [
+      {
+        "title": "Restrained Release — Winter Holds Your Name",
+        "song_title": "Winter Holds Your Name",
+        "lyrics": "I kept you cold by the door Like you might walk back in Hold the rain on the hallway floor My hands still shake again Your cup still has my red stain By the sink where we said goodbye I act like I'm doing fine Then I fold up when I try If I call your name Will the wall stay still If I reach too far It's all too cold hot And it hit me like winter snow Keeps the hold Don't stay still If I reach too far Love is just a",
+        "audio_file": "james_sv_sia_restrained_release_001.mp3"
+      },
+      {
+        "title": "Restrained Release — Love Is Just A Pain",
+        "song_title": "Love Is Just A Pain",
+        "lyrics": "I kept you cold by the door Like you might walk back in Old rain on the hallway floor And my hands still shake again Your cup still has my red stain By the sink where we said goodbye I act like I'm doing fine And I fold up and I try If I call your name Do the wall stay still If I reach too far will you break me still Where you laughed with your head down low Saw two kids with their sleeves rolled high And it hit me like winter Keeps the whole damn house Stay still love is just a pain",
+        "audio_file": "james_sv_sia_restrained_release_002.mp3"
+      }
+    ]
+  }
+]

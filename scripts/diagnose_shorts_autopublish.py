@@ -177,10 +177,10 @@ def _image_wh_sips(path: Path) -> tuple[int, int]:
         return 0, 0
 
 
-def scan_shorts_highlight_pool(iphone: Path, cinbox: Path, ledger_paths: set[str]) -> dict[str, Any]:
+def scan_shorts_highlight_pool(cinbox: Path, ledger_paths: set[str]) -> dict[str, Any]:
     video_paths: list[Path] = []
     image_paths: list[Path] = []
-    for root in (iphone, cinbox):
+    for root in (cinbox,):
         if not root.is_dir():
             continue
         try:
@@ -338,9 +338,8 @@ def main() -> int:
     ledger_p = shorts_used_assets_json(verbose=False)
     ensure_shorts_dirs(verbose=False)
 
-    iphone = xfer / "00_INBOX" / "iphone"
     cinbox = cache / "inbox"
-    src_total, src_cand = _count_videos_under([iphone, cinbox])
+    src_total, src_cand = _count_videos_under([cinbox])
 
     ledger_paths: set[str] = set()
     try:
@@ -352,7 +351,7 @@ def main() -> int:
     except (OSError, json.JSONDecodeError):
         pass
 
-    pool_stats = scan_shorts_highlight_pool(iphone, cinbox, ledger_paths)
+    pool_stats = scan_shorts_highlight_pool(cinbox, ledger_paths)
 
     audit_rows = run_audit()
     try:

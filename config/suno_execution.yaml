@@ -1,0 +1,20 @@
+# Suno execution policy — StateVerge default
+version: suno_execution_v1
+
+# Default: browser UI for submit + download (suno_batch_auto.py).
+# API generate (suno_auto_gen_dl.py) is opt-in only — token_validation often fails headless.
+mode: ui
+
+env_defaults:
+  SUNO_UI_ONLY: "1"              # force UI download; disable API download fallback
+  SUNO_HEADLESS: "0"             # headful Chrome — set 1 only for unattended servers
+  SUNO_PREFER_API_DOWNLOAD: "0"  # never skip UI download for API manifest match
+
+scripts:
+  primary: scripts/suno/suno_batch_auto.py
+  api_fallback: scripts/suno/suno_auto_gen_dl.py
+
+cli:
+  generate: "python3 scripts/trend_drive/run_pipeline.py suno-generate"
+  api_only: "python3 scripts/trend_drive/run_pipeline.py suno-generate --api --headless"
+  monthly: "python3 scripts/trend_drive/run_pipeline.py monthly-produce --execute-suno"

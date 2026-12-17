@@ -140,7 +140,7 @@ def build_today_plan(
     long_plan: dict[str, Any] | None = None
     today_long_ready = False
     allow_long = int(quota.get("allow_long") or 0)
-    special = is_special_long_day(d, int(cfg.get("long_special_every_days") or 3))
+    special = is_special_long_day(d, int(cfg.get("long_special_every_days", 3)))
 
     if allow_long > 0 and cfg.get("fallback_enabled", True):
         lvl, row = pick_long_level(long_by_level)

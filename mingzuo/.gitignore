@@ -1,0 +1,7 @@
+.env
+cache/
+output/
+assets/bgm/*.mp3
+assets/bgm/*.m4a
+__pycache__/
+*.pyc

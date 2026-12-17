@@ -1,0 +1,25 @@
+# StateVerge Music 国语 (Deep Sleep Sound) — channel promise
+channel_id: stateverge_music_zh
+brand: "原创华语情歌 · NYC 电影感 MV"
+tagline: "温柔 · 真实 · 克制 · 高级感"
+artists:
+  - James-SV
+  - Fiona-SV
+
+allowed:
+  tempo_bpm: [58, 82]
+  moods: [healing, nostalgic, romantic, peaceful, hopeful]
+  textures: [piano_ballad, acoustic, cinematic, ambient, soft_rock]
+  endings: [rest, hope, gratitude, gentle_faith]
+  languages: [zh-CN]
+  visuals: [nyc_cinematic, rain, ferry, skyline, quiet_streets]
+
+forbidden:
+  genres: [edm, rap, heavy_rock, comedy, political]
+  tones: [preachy, aggressive, explicit]
+  visuals: [dashcam_driving_only, police_chase]
+
+differentiation:
+  min_axis_diff_vs_recent: 3
+  recent_window: 24
+  axes: [singer, arc, scene, texture, tempo_key, focus]
