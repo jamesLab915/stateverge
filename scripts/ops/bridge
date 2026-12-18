@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../.."
+exec /opt/homebrew/opt/python@3.14/bin/python3.14 -BS -m stateverge_super_agent.core.bridge "$@"
