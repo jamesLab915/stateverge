@@ -26,3 +26,8 @@ codex mcp add stateverge -- "$PWD/scripts/ops/bridge" --state "$STATE" serve
 若具备资格，先批准单操作员 OAuth 配置和传输方案。接入受信任的授权服务器，校验签名、签发者、资源受众、有效期和主体，提供受保护资源发现信息。使用短期 sv.read，按需增加 sv.tasks。禁用记录请求头的日志。独立运行已验证的适配器和 worker。通过[官方连接流程](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/)选择 HTTPS 或[安全隧道](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)。优先出站隧道，需平台项目和工作区关联、隧道读取与使用权限、客户端安装及专用运行密钥。隧道不能替代用户认证。未完成验证前禁止暴露端点。
 在网页添加自定义 MCP，选择私有草稿、配置授权和资源地址、授权只读工具，再单独启用任务写入。新对话选中连接，执行上述首项任务并查询结果。记录脱敏 ID、摘要、拒绝越权结果和重连结果，验收后再考虑开放范围。撤销时先急停，再停专属测试连接，撤销授权和专用凭证，保留审计记录。
 若无资格，优先用本机 Codex 一个入口完成任务与报告查询。另一选择是自建 OpenAI API 客户端，需要独立计费和预算，不会接管现有 ChatGPT 对话。禁止自动订阅、计费或切换工作区。
+
+## 第五阶段沙箱
+scripts/ops/sandbox_service.py 使用 -IBS 运行，参数为专用 phase5 绝对目录。仅在授权完成、既有隧道空闲且核对专用 profile 后运行。仅回环 18784、18785，窗口 45 分钟，隧道最多启动五次。密钥仅传给隧道子进程。每 15 分钟刷新签名公钥，OAuth 用户续期仍由客户端处理。
+固定任务 project_status 调用 Codex 本地文件读取，自动复核散列、字段、传输和零成本。review 只查看 Git 概要。自主模式按状态文件摘要去重。禁止接受任意文本指令、外部路径或模型调用。仅注册 local-pro，Air 和 NAS 待验证后分别承担调度和归档。
+紧急停止使用 emergency_stop 或在 phase5 目录创建 STOP。保持停止标记和隔离库，确认子进程退出。回滚时恢复原只读进程的既有操作流程，切勿共用任务目录。授权失效时停止验收并重新登录，不自动放宽范围。
