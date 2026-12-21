@@ -1,11 +1,12 @@
 """Run the isolated test window. No installation or launchd registration."""
-import hashlib, os, signal, ssl, subprocess, sys, threading, time, urllib.request, urllib.error
+import argparse, fcntl, hashlib, os, signal, ssl, subprocess, sys, threading, time, urllib.request, urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=Path.home()/'Library/Application Support/StateVerge/Bridge'
 sys.path.insert(0,str(ROOT))
 from stateverge_super_agent.core import phase5
 from stateverge_super_agent.core.reconnect import ReconnectPolicy, RetryBudgetExceeded, parse_retry_after
+from stateverge_super_agent.core.dedicated_tunnel import PROFILE, read_readonly_id, build_profile, write_profile
 
 def prepare(home):
     if home.name!='phase5' or home.resolve()!=home or home.stat().st_mode&0o077 or home.stat().st_uid!=os.getuid():
@@ -31,8 +32,23 @@ def prepare(home):
     import oauth_runtime
     return oauth_runtime
 
-def run(home):
+def run(home, tunnel_id):
     rt=prepare(home)
+    readonly_id=read_readonly_id(BASE/'profiles/stateverge-readonly.yaml')
+    config=build_profile(tunnel_id, readonly_id, rt.RESOURCE, rt.ISSUER)
+    profile_dir=home/'dedicated-profiles'
+    write_profile(profile_dir, config)
+    # Keep the lock alive for the entire isolated service window. Separate
+    # process ownership and the fixed loopback ports prevent duplicate workers.
+    lock_fd=os.open(profile_dir/'service.lock', os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
+        _run(home, rt, profile_dir)
+    finally:
+        os.close(lock_fd)
+
+
+def _run(home, rt, profile_dir):
     stop=threading.Event()
     for sig in (signal.SIGINT,signal.SIGTERM):
         signal.signal(sig,lambda *_:stop.set())
@@ -56,9 +72,19 @@ def run(home):
         except urllib.error.HTTPError as e:
             if e.code!=401:raise
         else:raise PermissionError
-        secret=subprocess.check_output(['/usr/bin/security','find-generic-password','-a','stateverge-readonly',
+        secret=subprocess.check_output(['/usr/bin/security','find-generic-password','-a','stateverge-sandbox',
               '-s','local.stateverge.private-tunnel.verified','-w'],timeout=60).decode().strip()
         if not secret:raise PermissionError
+        client=BASE/'tunnel-v0.0.23/tunnel-client'
+        env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',
+                 CA_BUNDLE=str(BASE/'ca.pem'),CONTROL_PLANE_API_KEY=secret)
+        args=['--profile-dir',str(profile_dir),'--profile',PROFILE]
+        # Do not expose profile or credential data from doctor output.
+        result=subprocess.run([client,'doctor',*args,'--explain'],env=env,
+                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                              timeout=60)
+        if result.returncode:
+            raise RuntimeError('dedicated sandbox tunnel doctor failed')
         worker.start()
         refresh=time.monotonic()+900
         policy=ReconnectPolicy(max_attempts=5,base=2.0,cap=60.0,jitter=0.25,window_seconds=2700)
@@ -71,7 +97,7 @@ def run(home):
             out=subprocess.check_output(['/bin/ps','-ax','-o','pid=,command='],text=True)
             hits=[]
             for line in out.splitlines():
-                if 'tunnel-client' in line and 'run' in line:
+                if 'tunnel-client' in line and 'run' in line and PROFILE in line:
                     hits.append(line.strip().split(None,1)[0])
             if child and child.poll() is None:
                 hits=[pid for pid in hits if pid!=str(child.pid)]
@@ -117,12 +143,9 @@ def run(home):
                         raise RuntimeError('restart limit')
                     if delay is None or blocked():break
                 log_fh=client_log.open('ab')
-                child=subprocess.Popen([BASE/'tunnel-v0.0.23/tunnel-client','run','--profile-dir',home/'profiles',
-                    '--profile','stateverge-sandbox','--mcp.oauth-trusted-origin',
-                    'https://dev-3d2pz64zpx5c5hn7.us.auth0.com'],
-                    env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',
-                    CA_BUNDLE=str(BASE/'ca.pem'),CONTROL_PLANE_API_KEY=secret),
-                    stdout=log_fh,stderr=subprocess.STDOUT)
+                with log_fh:
+                    child=subprocess.Popen([client,'run',*args], env=env,
+                        stdout=log_fh,stderr=subprocess.STDOUT)
                 note('sandbox_tunnel_started attempt='+str(policy.attempts+1))
                 print('sandbox tunnel started',policy.attempts+1,flush=True)
             stop.wait(1)
@@ -139,4 +162,8 @@ def run(home):
 
 if __name__=='__main__':
     os.umask(0o077)
-    run(Path(sys.argv[1]))
+    parser=argparse.ArgumentParser(description='Run isolated sandbox on a dedicated tunnel')
+    parser.add_argument('home',type=Path)
+    parser.add_argument('--tunnel-id',required=True,help='approved dedicated Sandbox tunnel ID')
+    args=parser.parse_args()
+    run(args.home,args.tunnel_id)

@@ -91,7 +91,9 @@ def connections():
         'ports': {str(p): port_state(p) for p in (18764, 18765, 18784, 18785)},
         'readonly_profile': str(BRIDGE / 'profiles/stateverge-readonly.yaml'),
         'sandbox_profile': str(PHASE5 / 'profiles/stateverge-sandbox.yaml'),
-        'shared_tunnel': True,
+        'dedicated_sandbox_profile': str(PHASE5 / 'dedicated-profiles/stateverge-sandbox-dedicated.yaml'),
+        'dedicated_profile_present': (PHASE5 / 'dedicated-profiles/stateverge-sandbox-dedicated.yaml').is_file(),
+        'note': 'profile presence does not establish tunnel readiness',
     }
 
 
@@ -105,8 +107,12 @@ def main():
         'connections': connections(),
         'stop_bridge': (BRIDGE / 'STOP').exists(),
         'stop_phase5': (PHASE5 / 'STOP').exists(),
-        'keychain_item_present': subprocess.run(
+        'readonly_keychain_item_present': subprocess.run(
             ['/usr/bin/security', 'find-generic-password', '-a', 'stateverge-readonly',
+             '-s', 'local.stateverge.private-tunnel.verified'],
+            capture_output=True).returncode == 0,
+        'sandbox_keychain_item_present': subprocess.run(
+            ['/usr/bin/security', 'find-generic-password', '-a', 'stateverge-sandbox',
              '-s', 'local.stateverge.private-tunnel.verified'],
             capture_output=True).returncode == 0,
     }
