@@ -48,7 +48,9 @@ class Sandbox(unittest.TestCase):
         req=dict(jsonrpc='2.0',method='tools/list')
         names={t['name'] for t in p.rpc(self.q,req)['tools']}
         self.assertEqual(names,p.OPERATOR)
-        for name,args in [('approve_task',{}),('submit_task',dict(kind='publish',request_id='x')),('review_changes',dict(path='/'))]:
+        for name,args in [('approve_task',{}),('submit_task',dict(kind='publish',request_id='x')),('review_changes',dict(path='/')),
+                          ('write_ged_material',dict(name='../x.md',text='no')),
+                          ('collect_ged_resource',dict(source_id='https://ged.com/'))]:
             self.assertTrue(p.rpc(self.q,dict(req,method='tools/call',params=dict(name=name,arguments=args)))['isError'])
     def test_auto(self):
         p.remember(self.q)

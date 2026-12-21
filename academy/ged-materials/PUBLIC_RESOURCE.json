@@ -1,0 +1,16 @@
+{
+  "id": "cuny-2d-geometry-part1",
+  "title": "Two-Dimensional Geometry Fast Track GRASP Math Packet Part 1",
+  "url": "https://www.collectedny.org/wp-content/uploads/2023/06/Two-Dimensional-Geometry-Fast-Track-GRASP-Math-Packet-Part-1-v1.2-02.07.25.pdf",
+  "publisher": "CUNY Adult Literacy/HSE Program and NYSED",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "permission_basis": "CollectEdNY states the Fast Track GRASP Math Packets use CC BY-NC 4.0 and may be shared, copied, and redistributed with attribution.",
+  "filename": "cuny-2d-geometry-part1.pdf",
+  "bytes": 56480641,
+  "sha256": "50a7778c168bb593e4b7b9a5f14cd1bb79732c168163d8f332235d321cdae955",
+  "local_path": "academy/ged-materials/cuny-2d-geometry-part1.pdf",
+  "classification": "ged-math-packet",
+  "keep_local_only": true,
+  "redistribution_note": "License allows noncommercial redistribution with attribution. File is kept local; repository stores checksum record only."
+}

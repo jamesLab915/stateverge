@@ -1,0 +1,7 @@
+audit.jsonl
+GED_WRITE
+*.tmp
+STOP
+task-progress.json
+classifications.json
+*.pdf
