@@ -5,7 +5,8 @@
 允许的操作：
 
 - `collect_ged_resource`：仅从 `config/ged_materials.json` 列出的本地源复制
-- `write_ged_material`：需要目录内 `GED_WRITE` 权限文件
+- `write_ged_material`：仅写入本目录，需受控接口授权，匿名不可写
+- `collect_ged_video`：仅复制配置中的本地样例视频，拒绝私人目录与未授权来源
 - 路径必须是单层文件名，拒绝 `..` 与符号链接逃逸
 - 每次 collect / write / 拒绝都会追加 `audit.jsonl`
 

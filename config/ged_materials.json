@@ -1,6 +1,8 @@
 {
   "materials_dir": "academy/ged-materials",
+  "video_dir": "academy/ged-materials/videos",
   "allow_network_collect": false,
+  "max_video_bytes": 52428800,
   "authorized_local_sources": [
     {
       "id": "academy-l3-math-bill",
@@ -13,6 +15,14 @@
       "path": "academy/ged-materials/sources/source-pointers.md",
       "dest_name": "source-pointers.md",
       "note": "Bibliography pointers only. Pages are not fetched."
+    }
+  ],
+  "authorized_video_sources": [
+    {
+      "id": "ged-sample-video",
+      "path": "academy/ged-materials/sources/ged-sample.mp4",
+      "dest_name": "ged-sample.mp4",
+      "note": "Local TEST_ONLY sample copied into the GED sources directory. Not a personal library video."
     }
   ]
 }

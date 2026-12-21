@@ -11,7 +11,7 @@ def prepare(home):
     if home.name!='phase5' or home.resolve()!=home or home.stat().st_mode&0o077 or home.stat().st_uid!=os.getuid():
         raise PermissionError
     for file,digest,changes in [
-        ('gateway.py','0b7a39aacdd8358adcf1b11917719d604a3b3292ddbfcb71102b1262bef4bf2c',
+        ('gateway.py','cfb4a3964691f3806f143b298d0683d24555b8d67ed7731b209fdf277c65cefd',
          [('from read_six import bridge','from stateverge_super_agent.core import phase5 as bridge'),
           ('sv.project.status.read','sv.sandbox.tasks'),('bridge.open_store','bridge.connect')]),
         ('oauth_runtime.py','a6070a6957cc54e1dacb898de2d5f0d933854ac0b037fa6c16400e42ac29af9e',

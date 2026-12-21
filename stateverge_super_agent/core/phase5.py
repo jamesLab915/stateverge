@@ -14,10 +14,10 @@ READ = {'get_project_status','get_system_status','get_device_status','get_task_s
         'list_ged_materials','read_ged_material'}
 OPERATOR = READ | {'submit_task','cancel_task','pause_task','resume_task','request_approval',
                    'set_project_goal','set_autonomous_mode','emergency_stop',
-                   'collect_ged_resource','write_ged_material'}
+                   'collect_ged_resource','write_ged_material','collect_ged_video'}
 REVIEWER = READ | {'approve_task','reject_task','emergency_stop'}
 ROLES = {'reader':READ,'operator':OPERATOR,'reviewer':REVIEWER}
-GED = {'list_ged_materials','read_ged_material','collect_ged_resource','write_ged_material'}
+GED = {'list_ged_materials','read_ged_material','collect_ged_resource','write_ged_material','collect_ged_video'}
 DESCRIPTIONS = {
  'submit_task':'Queue an isolated check. Use project_status for a Codex read and automatic verification. Reuse request_id for retries.',
  'pause_task':'Pause an isolated task and invalidate its lease.',
@@ -31,8 +31,9 @@ DESCRIPTIONS = {
  'request_approval':'Request independent review of a proposal or an existing safe task. Supply one of risk or job_id.',
  'list_ged_materials':'List files in the allowlisted GED teaching-materials directory.',
  'read_ged_material':'Read one allowlisted GED teaching-material file by name.',
- 'collect_ged_resource':'Copy one authorized local GED source into the teaching-materials directory. Requires GED_WRITE.',
- 'write_ged_material':'Write one file inside the GED teaching-materials directory. Requires GED_WRITE.'}
+ 'collect_ged_resource':'Copy one authorized local GED source into the teaching-materials directory.',
+ 'write_ged_material':'Write one file inside the GED teaching-materials directory.',
+ 'collect_ged_video':'Copy one authorized local GED sample video into the teaching-materials video directory.'}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sandbox_settings(k TEXT PRIMARY KEY,v TEXT);
 CREATE TABLE IF NOT EXISTS decisions(id TEXT PRIMARY KEY, creator TEXT, risk TEXT,
@@ -80,7 +81,7 @@ def schema(name):
     if name=='write_ged_material':
         fields['name']={'type':'string','pattern':ged_materials.NAME}
         fields['text']={'type':'string','minLength':1,'maxLength':ged_materials.MAX_BYTES}
-    if name=='collect_ged_resource':
+    if name in ('collect_ged_resource','collect_ged_video'):
         fields['source_id']={'type':'string','pattern':r'^[a-zA-Z0-9_-]{1,48}$'}
         fields['dest_name']={'type':'string','pattern':ged_materials.NAME}
     required=[k for k in fields if k not in ('priority','dest_name') and not (name=='request_approval' and k in ('job_id','risk'))]
@@ -151,6 +152,8 @@ def apply(q,actor,name,args):
             return ged_materials.collect_local(args['source_id'],args.get('dest_name'),allow_write=True)
         if name=='write_ged_material':
             return ged_materials.write_material(args['name'],args['text'],allow_write=True)
+        if name=='collect_ged_video':
+            return ged_materials.collect_video(args['source_id'],args.get('dest_name'),allow_write=True)
         if name=='set_autonomous_mode':
             m=args['mode']
             q.db.execute("INSERT OR REPLACE INTO sandbox_settings VALUES('mode',?)",(m,))
