@@ -3,6 +3,7 @@
   "video_dir": "academy/ged-materials/videos",
   "allow_network_collect": false,
   "max_video_bytes": 52428800,
+  "max_download_bytes": 67108864,
   "authorized_local_sources": [
     {
       "id": "academy-l3-math-bill",
@@ -23,6 +24,16 @@
       "path": "academy/ged-materials/sources/ged-sample.mp4",
       "dest_name": "ged-sample.mp4",
       "note": "Local TEST_ONLY sample copied into the GED sources directory. Not a personal library video."
+    }
+  ],
+  "authorized_public_downloads": [
+    {
+      "id": "cuny-2d-geometry-part1",
+      "title": "Two-Dimensional Geometry Fast Track GRASP Math Packet Part 1",
+      "url": "https://www.collectedny.org/wp-content/uploads/2023/06/Two-Dimensional-Geometry-Fast-Track-GRASP-Math-Packet-Part-1-v1.2-02.07.25.pdf",
+      "license": "CC BY-NC 4.0",
+      "filename": "cuny-2d-geometry-part1.pdf",
+      "publisher": "CUNY/NYSED"
     }
   ]
 }

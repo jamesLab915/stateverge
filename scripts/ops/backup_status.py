@@ -28,15 +28,17 @@ def move_progress():
     counts = Counter(row.get('status') for row in rows)
     start = next((row for row in rows if row.get('status') == 'start'), {})
     moved = counts.get('moved', 0)
-    failed = sum(value for key, value in counts.items() if key not in ('start', 'moved'))
+    failed = counts.get('failed', 0) + counts.get('error', 0)
     planned = start.get('planned_files')
+    summary = next((row for row in reversed(rows) if row.get('status') == 'summary'), None)
     return {
         'log': str(MOVE_LOG),
         'mtime_local': time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(MOVE_LOG.stat().st_mtime)),
         'planned_files': planned,
         'moved': moved,
         'failed': failed,
-        'remaining': None if planned is None else planned - moved - failed,
+        'remaining': None if planned is None else max(0, planned - moved - failed),
+        'summary': {k: summary.get(k) for k in summary if k in ('status', 'moved', 'failed', 'planned_files', 'ok', 'errors')} if summary else None,
         'status_counts': dict(counts),
         'last_status': rows[-1].get('status') if rows else None,
         'last_ts': rows[-1].get('ts') if rows else None,

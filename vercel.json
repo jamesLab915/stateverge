@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "cursor/stateverge-phase5-fix-143d": false,
+      "fix/stabilization-20261217": false,
+      "cursor/*": false,
+      "fix/*": false
+    }
+  }
+}

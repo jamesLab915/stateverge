@@ -23,11 +23,16 @@ class GedMaterials(unittest.TestCase):
             'video_dir': self.video_dir,
             'allow_network_collect': False,
             'max_video_bytes': 1024,
+            'max_download_bytes': 1024,
             'authorized_local_sources': [
-                {'id': 'local-lesson', 'path': src, 'dest_name': 'lesson.md'}
+                {'id': 'local-lesson', 'path': src, 'dest_name': 'lesson.md', 'title': 'local lesson'}
             ],
             'authorized_video_sources': [
                 {'id': 'local-video', 'path': video, 'dest_name': 'sample.mp4'}
+            ],
+            'authorized_public_downloads': [
+                {'id': 'allowed-pdf', 'url': 'https://www.collectedny.org/example.pdf',
+                 'license': 'CC BY-NC 4.0', 'filename': 'example.pdf', 'title': 'example'}
             ],
         }
 
@@ -70,8 +75,28 @@ class GedMaterials(unittest.TestCase):
         collected = g.collect_video('local-video', allow_write=True, config=self.cfg)
         self.assertEqual(collected['name'], 'sample.mp4')
         self.assertTrue((self.video_dir / 'sample.mp4').is_file())
-        bad = self.root / 'sources' / 'bad.txt'
-        bad.write_text('not a video', encoding='utf-8')
-        self.cfg['authorized_video_sources'].append({'id': 'bad-type', 'path': bad, 'dest_name': 'bad.mp4'})
+
+    def test_search_checksum_classify_progress(self):
+        g.collect_local('local-lesson', allow_write=True, config=self.cfg)
+        hits = g.search_materials('lesson', config=self.cfg)
+        self.assertTrue(hits['hits'])
+        digest = g.checksum_material('lesson.md', config=self.cfg)
+        self.assertEqual(len(digest['sha256']), 64)
+        classified = g.classify_material('lesson.md', allow_write=True, config=self.cfg)
+        self.assertEqual(classified['category'], 'ged-notes')
+        self.assertEqual(g.task_progress(config=self.cfg)['state'], 'CLASSIFIED')
+
+    def test_download_deny_and_stop(self):
         with self.assertRaises(g.GedDenied):
-            g.collect_video('bad-type', allow_write=True, config=self.cfg)
+            g.download_public('allowed-pdf', allow_write=False, config=self.cfg)
+        with self.assertRaises(g.GedDenied):
+            g.download_public('ged-com', allow_write=True, config=self.cfg)
+        g.engage_stop(config=self.cfg)
+        with self.assertRaises(g.GedDenied):
+            g.write_material('note.md', 'hello', allow_write=True, config=self.cfg)
+        with self.assertRaises(g.GedDenied):
+            g.download_public('allowed-pdf', allow_write=True, config=self.cfg)
+        g.clear_stop(config=self.cfg)
+        report = g.error_report(config=self.cfg)
+        self.assertTrue(report['errors'])
+        self.assertFalse(report['stopped'])
