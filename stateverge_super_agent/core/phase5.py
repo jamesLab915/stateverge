@@ -3,18 +3,21 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from . import bridge, local_executor as executor
+from . import bridge, ged_materials, local_executor as executor
 from .operations import CAP, DONE, open_store, validate
 
 MODES = ('MANUAL', 'GOAL', 'AUTONOMOUS', 'PAUSED')
 SAFE = ('project_status', 'review')
 HIGH = ('deploy', 'spend', 'publish', 'account_change', 'sensitive_data', 'irreversible')
 READ = {'get_project_status','get_system_status','get_device_status','get_task_status',
-        'get_task_result','get_execution_logs','review_changes','list_tasks','get_autonomous_status'}
+        'get_task_result','get_execution_logs','review_changes','list_tasks','get_autonomous_status',
+        'list_ged_materials','read_ged_material'}
 OPERATOR = READ | {'submit_task','cancel_task','pause_task','resume_task','request_approval',
-                   'set_project_goal','set_autonomous_mode','emergency_stop'}
+                   'set_project_goal','set_autonomous_mode','emergency_stop',
+                   'collect_ged_resource','write_ged_material'}
 REVIEWER = READ | {'approve_task','reject_task','emergency_stop'}
 ROLES = {'reader':READ,'operator':OPERATOR,'reviewer':REVIEWER}
+GED = {'list_ged_materials','read_ged_material','collect_ged_resource','write_ged_material'}
 DESCRIPTIONS = {
  'submit_task':'Queue an isolated check. Use project_status for a Codex read and automatic verification. Reuse request_id for retries.',
  'pause_task':'Pause an isolated task and invalidate its lease.',
@@ -25,7 +28,11 @@ DESCRIPTIONS = {
  'get_autonomous_status':'Read modes, goals, heartbeat, capacity and outstanding decisions.',
  'set_autonomous_mode':'Select scheduling policy in this sandbox only.',
  'emergency_stop':'Stop this sandbox queue. Only a local operator can unlock it.',
- 'request_approval':'Request independent review of a proposal or an existing safe task. Supply one of risk or job_id.'}
+ 'request_approval':'Request independent review of a proposal or an existing safe task. Supply one of risk or job_id.',
+ 'list_ged_materials':'List files in the allowlisted GED teaching-materials directory.',
+ 'read_ged_material':'Read one allowlisted GED teaching-material file by name.',
+ 'collect_ged_resource':'Copy one authorized local GED source into the teaching-materials directory. Requires GED_WRITE.',
+ 'write_ged_material':'Write one file inside the GED teaching-materials directory. Requires GED_WRITE.'}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sandbox_settings(k TEXT PRIMARY KEY,v TEXT);
 CREATE TABLE IF NOT EXISTS decisions(id TEXT PRIMARY KEY, creator TEXT, risk TEXT,
@@ -68,7 +75,15 @@ def schema(name):
         fields['goal']={'type':'string','enum':['verify_project','review_changes']}
     if name=='set_autonomous_mode':
         fields['mode']={'type':'string','enum':list(MODES)}
-    required=[k for k in fields if k!='priority' and not (name=='request_approval' and k in ('job_id','risk'))]
+    if name=='read_ged_material':
+        fields['name']={'type':'string','pattern':ged_materials.NAME}
+    if name=='write_ged_material':
+        fields['name']={'type':'string','pattern':ged_materials.NAME}
+        fields['text']={'type':'string','minLength':1,'maxLength':ged_materials.MAX_BYTES}
+    if name=='collect_ged_resource':
+        fields['source_id']={'type':'string','pattern':r'^[a-zA-Z0-9_-]{1,48}$'}
+        fields['dest_name']={'type':'string','pattern':ged_materials.NAME}
+    required=[k for k in fields if k not in ('priority','dest_name') and not (name=='request_approval' and k in ('job_id','risk'))]
     return dict(name=name,description=DESCRIPTIONS[name],inputSchema=dict(type='object',properties=fields,
                 required=required,additionalProperties=False),annotations=dict(readOnlyHint=name in READ,
                 destructiveHint=name in ('reject_task','emergency_stop'),openWorldHint=False))
@@ -98,6 +113,9 @@ def dispatch(q,role,actor,name,args):
                 if type(v)!=int or not 0<=v<=100:raise ValueError
             elif 'enum' in f:
                 if v not in f['enum']:raise ValueError
+            elif name in GED:
+                if not isinstance(v,str) or not v or len(v)>ged_materials.MAX_BYTES:raise ValueError
+                if k!='text' and ('/' in v or '\\' in v or '..' in v):raise ValueError
             else:validate(v)
         result=apply(q,actor,name,args)
     except Exception:
@@ -110,6 +128,8 @@ def apply(q,actor,name,args):
     j=args.get('job_id')
     request=args.get('request_id')
     if name=='get_autonomous_status':return status(q)
+    if name=='list_ged_materials':return ged_materials.list_materials()
+    if name=='read_ged_material':return ged_materials.read_material(args['name'])
     if name in READ:
         if name=='get_execution_logs':q._job(j)
         data=bridge.invoke(q,name,args,False)
@@ -127,6 +147,10 @@ def apply(q,actor,name,args):
         return q.get(j)
     with q.change():
         if q.stopped():raise PermissionError
+        if name=='collect_ged_resource':
+            return ged_materials.collect_local(args['source_id'],args.get('dest_name'),allow_write=True)
+        if name=='write_ged_material':
+            return ged_materials.write_material(args['name'],args['text'],allow_write=True)
         if name=='set_autonomous_mode':
             m=args['mode']
             q.db.execute("INSERT OR REPLACE INTO sandbox_settings VALUES('mode',?)",(m,))
@@ -238,10 +262,14 @@ def worker(directory,stop):
         remember(q)
         last=-100
         while not stop.is_set():
-            if time.monotonic()-last>=10:
-                q.register('local-pro',['codex','git'])
-                last=time.monotonic()
-            if not step(q):stop.wait(.4)
+            try:
+                if time.monotonic()-last>=10:
+                    q.register('local-pro',['codex','git'])
+                    last=time.monotonic()
+                if not step(q):stop.wait(.4)
+            except Exception:
+                q.log(None,'recover','worker_exception')
+                stop.wait(1)
     finally:q.db.close()
 
 VERSIONS=bridge.VERSIONS

@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE=Path.home()/'Library/Application Support/StateVerge/Bridge'
 sys.path.insert(0,str(ROOT))
 from stateverge_super_agent.core import phase5
+from stateverge_super_agent.core.reconnect import ReconnectPolicy, RetryBudgetExceeded, parse_retry_after
 
 def prepare(home):
     if home.name!='phase5' or home.resolve()!=home or home.stat().st_mode&0o077 or home.stat().st_uid!=os.getuid():
@@ -59,24 +60,71 @@ def run(home):
               '-s','local.stateverge.private-tunnel.verified','-w'],timeout=60).decode().strip()
         if not secret:raise PermissionError
         worker.start()
-        end=time.monotonic()+2700
         refresh=time.monotonic()+900
-        attempts=0
-        while not blocked() and time.monotonic()<end:
-            if not worker.is_alive() or not api.is_alive():raise RuntimeError('service offline')
+        policy=ReconnectPolicy(max_attempts=5,base=2.0,cap=60.0,jitter=0.25,window_seconds=2700)
+        log_path=home/'tunnel-events.log'
+        def note(msg):
+            with log_path.open('a') as fh:
+                fh.write(time.strftime('%Y-%m-%dT%H:%M:%S')+' '+msg+'\n')
+        client_log=home/'tunnel-client.log'
+        def other_tunnel():
+            out=subprocess.check_output(['/bin/ps','-ax','-o','pid=,command='],text=True)
+            hits=[]
+            for line in out.splitlines():
+                if 'tunnel-client' in line and 'run' in line:
+                    hits.append(line.strip().split(None,1)[0])
+            if child and child.poll() is None:
+                hits=[pid for pid in hits if pid!=str(child.pid)]
+            return hits
+        def last_retry_after():
+            if not client_log.exists():
+                return None
+            text=client_log.read_text(errors='ignore')[-4000:]
+            if '429' not in text and 'Too Many' not in text:
+                return None
+            for token in text.replace(',',' ').split():
+                if token.lower().startswith('retry-after'):
+                    continue
+            import re
+            m=re.search(r'Retry-After:\s*([0-9]+(?:\.[0-9]+)?)', text, re.I)
+            return parse_retry_after(m.group(1) if m else None)
+        while not blocked() and not policy.expired():
+            if not worker.is_alive() or not api.is_alive():
+                note('service_offline')
+                raise RuntimeError('service offline')
             if time.monotonic()>=refresh:
-                rt.keys=rt.pubkeys()
-                if not rt.keys:raise PermissionError
+                try:
+                    rt.keys=rt.pubkeys()
+                    if not rt.keys:raise PermissionError
+                except Exception:
+                    note('jwks_refresh_failed')
+                    delay=policy.wait(stop)
+                    if delay is None or blocked():break
+                    continue
                 refresh=time.monotonic()+900
             if not child or child.poll()!=None:
-                if attempts>=5:raise RuntimeError('restart limit')
-                if attempts and (stop.wait(2**attempts) or blocked()):break
+                extras=other_tunnel()
+                if extras:
+                    note('duplicate_tunnel_blocked pids='+','.join(extras))
+                    raise RuntimeError('duplicate tunnel')
+                if child and child.poll() is not None:
+                    retry_after=last_retry_after()
+                    note('tunnel_exit code='+str(child.returncode)+(' retry_after='+str(retry_after) if retry_after else ''))
+                    try:
+                        delay=policy.wait(stop, retry_after=retry_after)
+                    except RetryBudgetExceeded:
+                        note('reconnect_budget_exhausted')
+                        raise RuntimeError('restart limit')
+                    if delay is None or blocked():break
+                log_fh=client_log.open('ab')
                 child=subprocess.Popen([BASE/'tunnel-v0.0.23/tunnel-client','run','--profile-dir',home/'profiles',
-                    '--profile','stateverge-sandbox'],env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',
+                    '--profile','stateverge-sandbox','--mcp.oauth-trusted-origin',
+                    'https://dev-3d2pz64zpx5c5hn7.us.auth0.com'],
+                    env=dict(HOME=str(Path.home()),PATH='/usr/bin:/bin',
                     CA_BUNDLE=str(BASE/'ca.pem'),CONTROL_PLANE_API_KEY=secret),
-                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                attempts+=1
-                print('sandbox tunnel started',attempts,flush=True)
+                    stdout=log_fh,stderr=subprocess.STDOUT)
+                note('sandbox_tunnel_started attempt='+str(policy.attempts+1))
+                print('sandbox tunnel started',policy.attempts+1,flush=True)
             stop.wait(1)
     finally:
         stop.set()

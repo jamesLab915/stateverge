@@ -31,3 +31,4 @@ codex mcp add stateverge -- "$PWD/scripts/ops/bridge" --state "$STATE" serve
 scripts/ops/sandbox_service.py 使用 -IBS 运行，参数为专用 phase5 绝对目录。仅在授权完成、既有隧道空闲且核对专用 profile 后运行。仅回环 18784、18785，窗口 45 分钟，隧道最多启动五次。密钥仅传给隧道子进程。每 15 分钟刷新签名公钥，OAuth 用户续期仍由客户端处理。
 固定任务 project_status 调用 Codex 本地文件读取，自动复核散列、字段、传输和零成本。review 只查看 Git 概要。自主模式按状态文件摘要去重。禁止接受任意文本指令、外部路径或模型调用。仅注册 local-pro，Air 和 NAS 待验证后分别承担调度和归档。
 紧急停止使用 emergency_stop 或在 phase5 目录创建 STOP。保持停止标记和隔离库，确认子进程退出。回滚时恢复原只读进程的既有操作流程，切勿共用任务目录。授权失效时停止验收并重新登录，不自动放宽范围。
+隧道重连使用带上限、抖动和次数预算的指数退避，并遵守 Retry-After。只读 profile 与沙箱 profile 共用同一条主隧道，禁止同时启动两个 tunnel-client。GED 教材读写仅限 academy/ged-materials，写入需要该目录中的 GED_WRITE，并追加 audit.jsonl。

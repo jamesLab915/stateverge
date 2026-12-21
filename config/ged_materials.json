@@ -1,0 +1,18 @@
+{
+  "materials_dir": "academy/ged-materials",
+  "allow_network_collect": false,
+  "authorized_local_sources": [
+    {
+      "id": "academy-l3-math-bill",
+      "path": "academy/ged-materials/sources/l3-math-bill.md",
+      "dest_name": "l3-math-bill.md",
+      "note": "Original Academy GED-prep lesson already stored locally. Not an official exam item."
+    },
+    {
+      "id": "academy-source-pointers",
+      "path": "academy/ged-materials/sources/source-pointers.md",
+      "dest_name": "source-pointers.md",
+      "note": "Bibliography pointers only. Pages are not fetched."
+    }
+  ]
+}
